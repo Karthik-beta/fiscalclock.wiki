@@ -1,1 +1,61 @@
-Welcome to the fiscalclock wiki!
+# Home
+
+Welcome to the fiscalclock wiki! This page says what fiscalclock is, where it stands today and where each topic is documented.
+
+Last reviewed: 31 Oct 2026
+
+## What fiscalclock is
+
+fiscalclock is an open-source fiscal calendar engine. You describe your organisation's fiscal calendar as a JSON definition, and fiscalclock tells you which fiscal year, quarter, period and week any date falls in, the bounds of every period, and the labels your organisation uses for them ([README](https://github.com/Karthik-beta/fiscalclock/blob/main/README.md)).
+
+- All logic lives in one Rust core, the crate `fiscalclock` in [`crates/core`](https://github.com/Karthik-beta/fiscalclock/blob/main/crates/core/README.md).
+- Thin Python and npm packages call the core's JSON API and return its JSON unchanged, so the same definition gives byte-identical results in Rust, Python and JavaScript. See [Architecture](Architecture).
+- There are no built-in calendars. Well-known calendars such as NRF 4-5-4 appear only as example definitions in the documentation and the test vectors ([ADR-0004](ADR-0004-calendar-as-data-no-presets)).
+- Results are used for financial reporting dates, so every behaviour is backed by a cited source or an independent check. See [Testing-Strategy](Testing-Strategy) and [Evidence](Evidence).
+
+Holidays, business days, working hours, pay periods and sprints are out of scope ([ADR-0015](ADR-0015-scope-boundaries)).
+
+## Status as of 31 Oct 2026
+
+- **Built and tested:** version 0.1.0 of the Rust crate, the Python package and the npm package. CI run [41222104138](https://github.com/Karthik-beta/fiscalclock/actions/runs/41222104138) passed on Linux, macOS and Windows, and the release dry run [41222111858](https://github.com/Karthik-beta/fiscalclock/actions/runs/41222111858) built every package and passed its smoke tests.
+- **Not yet published:** nothing is on crates.io, PyPI or npm. The [CHANGELOG](https://github.com/Karthik-beta/fiscalclock/blob/main/CHANGELOG.md) still lists 0.1.0 under "Unreleased", and the publish jobs in [`release.yml`](https://github.com/Karthik-beta/fiscalclock/blob/main/.github/workflows/release.yml) run only on a version tag, after the maintainer approves each one.
+- **Planned:** exceptions and table years (0.2), comparable periods and equivalent day (0.3), the CLI and MCP server (0.4). See [Roadmap](Roadmap).
+
+## Page map
+
+### Start
+
+| Page | What it covers |
+| --- | --- |
+| [Home](Home) | This page: what fiscalclock is, its status, and the page map. |
+| [Glossary](Glossary) | The terms every page uses, and the words to avoid. |
+| [Roadmap](Roadmap) | Six phases and the gate of checks that closes each one. |
+
+### Design
+
+| Page | What it covers |
+| --- | --- |
+| [Analysis](Analysis) | How fiscal calendars work in practice and what existing tools cover. |
+| [Evidence](Evidence) | The source or reproducible check behind each factual claim. |
+| [PDR](PDR) | Product design requirements: problem, goals, requirements and acceptance criteria. |
+| [Definition-Format](Definition-Format) | The five blocks of a definition, field by field, with validation codes and worked examples. |
+| [Semantics](Semantics) | Half-open intervals, labels, date inputs, the supported range and year numbering; planned comparison and proration rules. |
+| [Architecture](Architecture) | One Rust core and thin bindings, the JSON API boundary, the cross-binding check and the release pipeline. |
+| [Agents-and-MCP](Agents-and-MCP) | The planned agent contract: `describe`, `infer`, `explain`, the MCP tools and the registry. |
+| [Testing-Strategy](Testing-Strategy) | Conformance vectors, the differential test, property tests and what is still planned. |
+
+### Decisions
+
+| Page | What it covers |
+| --- | --- |
+| [ADR-Index](ADR-Index) | Every architecture decision record, with its status. |
+
+### Project
+
+| Page | What it covers |
+| --- | --- |
+| [Risks](Risks) | Known risks with likelihood, impact, mitigation and the phase that owns each one. |
+
+## How to help
+
+Report a wrong result, propose a calendar shape or suggest a documentation fix through the [issue forms](https://github.com/Karthik-beta/fiscalclock/issues/new/choose). Read [CONTRIBUTING.md](https://github.com/Karthik-beta/fiscalclock/blob/main/CONTRIBUTING.md) first. Real-world calendars with a cited source are especially useful as conformance vectors.
