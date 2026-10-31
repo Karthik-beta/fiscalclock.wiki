@@ -6,7 +6,7 @@ Last reviewed: 31 Oct 2026
 
 **Status of this page: Proposed.** The research proposal described six phases and five gates but did not include their content. The maintainer asked for this roadmap to be drafted so that 0.1.0 could be built and published, and it will be revised after 0.1.0 ships. Changes to a gate need an ADR (see [ADR-0001](ADR-0001-record-architecture-decisions)).
 
-Each phase will get a [milestone](https://github.com/Karthik-beta/fiscalclock/milestones) with the same title, and issues will be tracked on the [fiscalclock Roadmap project](https://github.com/users/Karthik-beta/projects). As of 31 Oct 2026 the milestones are not yet created and the project is not yet public. Terms follow the [Glossary](Glossary).
+Each phase has a [milestone](https://github.com/Karthik-beta/fiscalclock/milestones) with the same title, whose description is this page's theme and closing gate. Issues are tracked on the [fiscalclock Roadmap project](https://github.com/users/Karthik-beta/projects/6). As of 31 Oct 2026 the project is not yet public, so the project link works only for the maintainer. Terms follow the [Glossary](Glossary).
 
 ## Where things stand (31 Oct 2026)
 
