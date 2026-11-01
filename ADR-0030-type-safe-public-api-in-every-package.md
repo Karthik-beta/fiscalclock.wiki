@@ -6,7 +6,7 @@ Last reviewed: 1 Nov 2026
 
 ## Status
 
-**Proposed** on 1 Nov 2026 by the maintainer. Not accepted and not implemented. No release is scheduled. The tracking issue is linked under [Links](#links).
+**Proposed** on 1 Nov 2026 by the maintainer. Not accepted and not implemented. No release is scheduled. Discussed in [#38](https://github.com/Karthik-beta/fiscalclock/issues/38).
 
 ## Context
 
@@ -113,7 +113,7 @@ Bad:
 
 ## Links
 
-- Tracking issue: to be linked once it is opened.
+- Tracking issue: [#38](https://github.com/Karthik-beta/fiscalclock/issues/38). The Design decisions category of Discussions does not exist yet, so the issue is where this ADR is discussed ([ADR-Index](ADR-Index#how-to-propose-a-new-adr)).
 - [PDR](PDR#non-functional-requirements) (NFR-016), [ADR-Index](ADR-Index)
 - [`spec/api-v1.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/spec/api-v1.md)
 - Related: [ADR-0002](ADR-0002-single-rust-core-with-thin-bindings), [ADR-0009](ADR-0009-json-schema-from-rust-types), [ADR-0010](ADR-0010-structured-errors-ambiguity-is-an-error), [ADR-0019](ADR-0019-cross-language-conformance-by-json), [ADR-0020](ADR-0020-npm-build-with-wasm-bindgen)
