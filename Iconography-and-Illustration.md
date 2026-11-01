@@ -93,7 +93,7 @@ Both candidates below meet rules 1 to 3 as published. Licences were read from ea
 | Set | Licence (as of 1 Nov 2026) | Grid and stroke, as the set documents them | Note |
 | --- | --- | --- | --- |
 | Lucide | ISC; icons derived from Feather are under MIT. Both texts are in the [licence file](https://github.com/lucide-icons/lucide/blob/main/LICENSE). | 24 × 24 canvas, 2 px strokes, round joins ([icon specification](https://github.com/lucide-icons/lucide/blob/main/docs/contribute/icons/specification.md)) | The licence file lists which icons are under MIT, so a page using them must keep both notices. |
-| Tabler Icons | MIT ([licence file](https://github.com/tabler/tabler-icons/blob/main/LICENSE)) | "designed on a 24x24 grid with a 2px stroke" ([README](https://github.com/tabler/tabler-icons#readme)) | The package also ships filled icons; rule 2 allows only one style, so use the outline icons only. |
+| Tabler Icons | MIT ([licence file](https://github.com/tabler/tabler-icons/blob/main/LICENSE)) | "designed on a 24x24 grid with a 2px stroke" ([README](https://github.com/tabler/tabler-icons)) | The package also ships filled icons; rule 2 allows only one style, so use the outline icons only. |
 
 At 16 px, a 2-unit stroke on a 24-unit grid renders 2 × 16 / 24 ≈ 1.33 px wide. Check that it stays visible next to IBM Plex Sans at that size before choosing.
 
