@@ -2,11 +2,11 @@
 
 The npm package compiles the Rust core to WebAssembly with wasm-bindgen used directly, without wasm-pack, and adds a hand-written TypeScript layer.
 
-Last reviewed: 31 Oct 2026
+Last reviewed: 1 Nov 2026
 
 ## Status
 
-**Accepted** on 31 Oct 2026 under the maintainer's delegation; may be revisited. The research proposal left this open ("npm build: wasm-bindgen alone, or NAPI-RS v3 with a WASM fallback"), and the maintainer asked for the roadmap and 0.1.0 to be decided and built without them. **Built in 0.1.0**; the npm tarball is built by the release workflow but not yet published (as of 31 Oct 2026, the npm registry returns "Not found" for `fiscalclock`; see [Evidence](Evidence)).
+**Accepted** on 31 Oct 2026 under the maintainer's delegation; may be revisited. The research proposal left this open ("npm build: wasm-bindgen alone, or NAPI-RS v3 with a WASM fallback"), and the maintainer asked for the roadmap and 0.1.0 to be decided and built without them. **Built in 0.1.0**; the tarball built by release run [41227463510](https://github.com/Karthik-beta/fiscalclock/actions/runs/41227463510) was published to [npm](https://www.npmjs.com/package/fiscalclock) with provenance on 31 Oct 2026, by run [41228585052](https://github.com/Karthik-beta/fiscalclock/actions/runs/41228585052) after a path fix to the publish command.
 
 ## Context
 

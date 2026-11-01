@@ -2,7 +2,7 @@
 
 Every naming scheme must give consecutive fiscal years consecutive numbers across the supported range, and 0.1.0 includes `majority` year numbering for calendars where `start` and `end` cannot do that.
 
-Last reviewed: 31 Oct 2026
+Last reviewed: 1 Nov 2026
 
 ## Status
 
@@ -66,7 +66,7 @@ Option 2. As specified in [`spec/definition-v1.md`](https://github.com/Karthik-b
 
 ## Contradictions
 
-- **D2 (open).** The proposal's Nepal example uses `year_number: "table"`, which its block table does not list. It is reserved, not implemented, and decided with [ADR-0022](ADR-0022-table-years-with-period-boundaries).
+- **D2 (resolved).** The proposal's Nepal example uses `year_number: "table"`, which its block table does not list. [ADR-0022](ADR-0022-table-years-with-period-boundaries) (Accepted, 1 Nov 2026) drops it: table years are numbered by `naming` and `offset` like any other year.
 - **D10 (open).** Several naming claims in the proposal have no primary source: Thai government years in the Buddhist Era (CE + 543), "many Japanese companies" naming April to March years by start year, and "FY 2025-26" being common in the UK and Australia. They are **unverified** and appear on the [Evidence](Evidence) page as open questions. The proposal also calls the April 2025 to March 2026 year both FY 2025-26 and AY 2026-27 in Indian income tax. The evidence shows AY 2026-27 is the year after FY 2025-26, in which that year's income is assessed, not a second name for the same dates, and that "assessment year" was replaced by "tax year" from 1 April 2026 ([Evidence](Evidence)). None of this changes the uniqueness rule, but the proposal's India example is **illustrative**.
 
 ## Consequences

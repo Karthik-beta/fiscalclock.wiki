@@ -2,7 +2,7 @@
 
 fiscalclock is one Rust core with thin Python and npm bindings that return the core's JSON unchanged, and this page describes that structure as built in 0.1.0.
 
-Last reviewed: 31 Oct 2026
+Last reviewed: 1 Nov 2026
 
 The decision behind this structure is [ADR-0002](ADR-0002-single-rust-core-with-thin-bindings). The CLI and MCP server are planned for 0.4 and are not built (see [Agents-and-MCP](Agents-and-MCP)).
 
@@ -35,7 +35,7 @@ Solid arrows are calls. Dotted arrows are the test path: every package runs the 
 
 ## Packages
 
-All three packages are at version 0.1.0 and are built and tested. None is published as of 31 Oct 2026 (see the "Unreleased" heading in the [CHANGELOG](https://github.com/Karthik-beta/fiscalclock/blob/main/CHANGELOG.md)).
+All three packages were released at version 0.1.0 on 31 Oct 2026 ([v0.1.0](https://github.com/Karthik-beta/fiscalclock/releases/tag/v0.1.0)); see the [CHANGELOG](https://github.com/Karthik-beta/fiscalclock/blob/main/CHANGELOG.md).
 
 | Package | Built with | Accepts dates as | Distribution | Source |
 | --- | --- | --- | --- | --- |

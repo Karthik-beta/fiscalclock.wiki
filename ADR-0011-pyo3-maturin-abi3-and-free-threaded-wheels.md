@@ -2,11 +2,11 @@
 
 The Python package is a PyO3 extension built with maturin, shipped as one stable-ABI wheel per platform for CPython 3.10 and later plus a separate wheel for free-threaded CPython 3.14.
 
-Last reviewed: 31 Oct 2026
+Last reviewed: 1 Nov 2026
 
 ## Status
 
-**Accepted** on 31 Oct 2026. Decided by the research documents: the research proposal ("Ecosystem bindings") and finding 7 of the gap analysis, which added the free-threaded wheels. **Built in 0.1.0**; the wheels are built by the release workflow but not yet published to PyPI (as of 31 Oct 2026, PyPI's JSON API returns "Not Found" for `fiscalclock`; see [Evidence](Evidence)).
+**Accepted** on 31 Oct 2026. Decided by the research documents: the research proposal ("Ecosystem bindings") and finding 7 of the gap analysis, which added the free-threaded wheels. **Built in 0.1.0**; the stable-ABI and free-threaded wheels were published to [PyPI](https://pypi.org/project/fiscalclock/) by release run [41227463510](https://github.com/Karthik-beta/fiscalclock/actions/runs/41227463510) on 31 Oct 2026.
 
 ## Context
 

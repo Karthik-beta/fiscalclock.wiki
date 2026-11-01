@@ -2,7 +2,7 @@
 
 A definition has five blocks, `year`, `week`, `subdivision`, `naming` and `exceptions`, which are parsed and validated separately, and no field in one changes the meaning of a field in another unless the spec states the dependency.
 
-Last reviewed: 31 Oct 2026
+Last reviewed: 1 Nov 2026
 
 ## Status
 
@@ -61,7 +61,7 @@ The dependencies the 0.1.0 spec states are:
 - `calendar_months.month_start_day` must equal `year.start.day` (`SUBDIVISION_YEAR_MISMATCH`).
 - Year numbering is validated against the year boundaries ([ADR-0029](ADR-0029-unique-year-numbers-and-majority-naming)).
 
-Not every combination works in 0.1.0. `calendar_months` is valid only inside a `fixed_date` year, and `week_pattern` only inside a `week_based` year; other pairs are rejected with `UNSUPPORTED_COMBINATION`. Week-based periods inside a fixed-date year wait on `stub` semantics ([ADR-0024](ADR-0024-stub-semantics), **Proposed**).
+Not every combination works in 0.1.0. `calendar_months` is valid only inside a `fixed_date` year, and `week_pattern` only inside a `week_based` year; other pairs are rejected with `UNSUPPORTED_COMBINATION`. Week-based periods inside a fixed-date year wait for `stub`, decided in [ADR-0024](ADR-0024-stub-semantics) (Accepted, 1 Nov 2026) and planned for 0.2.
 
 ## Consequences
 

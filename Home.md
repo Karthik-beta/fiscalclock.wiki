@@ -2,7 +2,7 @@
 
 Welcome to the fiscalclock wiki! This page says what fiscalclock is, where it stands today and where each topic is documented.
 
-Last reviewed: 31 Oct 2026
+Last reviewed: 1 Nov 2026
 
 ## What fiscalclock is
 
@@ -18,7 +18,7 @@ Holidays, business days, working hours, pay periods and sprints are out of scope
 ## Status as of 31 Oct 2026
 
 - **Built and tested:** version 0.1.0 of the Rust crate, the Python package and the npm package. CI run [41222104138](https://github.com/Karthik-beta/fiscalclock/actions/runs/41222104138) passed on Linux, macOS and Windows, and the release dry run [41222111858](https://github.com/Karthik-beta/fiscalclock/actions/runs/41222111858) built every package and passed its smoke tests.
-- **Not yet published:** nothing is on crates.io, PyPI or npm. The [CHANGELOG](https://github.com/Karthik-beta/fiscalclock/blob/main/CHANGELOG.md) still lists 0.1.0 under "Unreleased", and the publish jobs in [`release.yml`](https://github.com/Karthik-beta/fiscalclock/blob/main/.github/workflows/release.yml) run only on a version tag, after the maintainer approves each one.
+- **Released:** 0.1.0 is on [crates.io](https://crates.io/crates/fiscalclock), [PyPI](https://pypi.org/project/fiscalclock/) and [npm](https://www.npmjs.com/package/fiscalclock) since 31 Oct 2026 ([v0.1.0](https://github.com/Karthik-beta/fiscalclock/releases/tag/v0.1.0)). Releases are published only by [`release.yml`](https://github.com/Karthik-beta/fiscalclock/blob/main/.github/workflows/release.yml) from a version tag, with trusted publishing and the maintainer's approval.
 - **Planned:** exceptions and table years (0.2), comparable periods and equivalent day (0.3), the CLI and MCP server (0.4). See [Roadmap](Roadmap).
 
 ## Page map

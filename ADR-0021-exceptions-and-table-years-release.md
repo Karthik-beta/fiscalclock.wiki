@@ -2,7 +2,7 @@
 
 `exceptions` (`overrides`, `history`, `transitions`) and `table` years are designed but not implemented in 0.1.0; they are rejected with `UNSUPPORTED_FEATURE` and planned for 0.2.
 
-Last reviewed: 31 Oct 2026
+Last reviewed: 1 Nov 2026
 
 ## Status
 
@@ -12,7 +12,7 @@ Last reviewed: 31 Oct 2026
 
 The proposal's format has a `table` year type (explicit year starts, for Nepal, Iran, published leap-week schedules and ERP imports) and an `exceptions` block (`overrides`, `history` keyed by effective date, and `transitions` for short or long years such as India's 15-month years). The proposal says these "make the library trustworthy for enterprises but double the validation surface". Its risk table also says to add `table`, `anchored` and `transitions` to the format "before v0.1", so that the format does not need a breaking change later.
 
-Two open questions sit inside these features: whether `table` years accept period boundaries ([ADR-0022](ADR-0022-table-years-with-period-boundaries), **Proposed**) and how `stub` works ([ADR-0024](ADR-0024-stub-semantics), **Proposed**). The Nepal example in the proposal is **illustrative**: its dates are marked to be filled from an official converter.
+Two questions sat inside these features: whether `table` years accept period boundaries ([ADR-0022](ADR-0022-table-years-with-period-boundaries)) and how `stub` works ([ADR-0024](ADR-0024-stub-semantics)). Both were decided on 1 Nov 2026. The Nepal example in the proposal is **illustrative**: its dates are marked to be filled from an official converter.
 
 ## Decision drivers
 
@@ -31,7 +31,7 @@ Pros:
 Cons:
 
 - Doubles validation work (`EXCEPTIONS_OVERLAP`, `TABLE_NOT_INCREASING`, `RULE_CONFLICT`) before any of it is tested.
-- Two of the designs depend on open ADRs (0022, 0024).
+- Two of the designs depend on ADRs 0022 and 0024, decided on 1 Nov 2026.
 
 ### Option 2: Reserve the fields in the 0.1.0 format and reject them; implement in 0.2 (chosen)
 
@@ -61,7 +61,7 @@ Option 2. [`spec/definition-v1.md`](https://github.com/Karthik-beta/fiscalclock/
 ## Contradictions
 
 - **D12 (resolved for 0.1.0).** The proposal's risk table says to add `table`, `anchored` and `transitions` to the format before v0.1, while v0.1 is described as calendar-month and week-based years, so it was unclear whether `anchored` and `special_periods` are implemented in v0.1. Decision: they are reserved in the 0.1.0 format and rejected, which satisfies "in the format" without implementing them.
-- **D2 (open).** The Nepal example uses `year_number: "table"` and `boundaries[].number`, but the proposal's block table lists neither (`year_number` is `start`, `end` or `majority`, and `boundaries` is a list of dates). `year_number: "table"` is reserved and rejected in 0.1.0; the shape of `boundaries` is decided with ADR-0022.
+- **D2 (resolved by ADR-0022).** The Nepal example uses `year_number: "table"` and `boundaries[].number`, but the proposal's block table lists neither (`year_number` is `start`, `end` or `majority`, and `boundaries` is a list of dates). `year_number: "table"` is reserved and rejected in 0.1.0; ADR-0022 makes `boundaries` a list of dates and drops `year_number: "table"`.
 - **D11 (open).** `RULE_CONFLICT`, planned for 0.2, will be tested with the Care.com rules. The divergent years depend on reading "closest and prior to December 31" as "on or before"; read strictly, 2022 also diverges, and the documents' list holds only for a 2019 to 2028 window (checks C16 and C17 in [`research/verification/`](https://github.com/Karthik-beta/fiscalclock/blob/main/research/verification/README.md)). Care.com itself moved to a calendar year during fiscal 2019, so the vector tests the two rules as written, not Care.com's current calendar ([Evidence](Evidence)).
 
 ## Consequences

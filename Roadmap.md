@@ -2,7 +2,7 @@
 
 fiscalclock is built in six phases, and each of the first five ends at a gate: a list of checks that must all pass before the next release is published. The gates measure correctness evidence, not feature counts. No dates are set.
 
-Last reviewed: 31 Oct 2026
+Last reviewed: 1 Nov 2026
 
 **Status of this page: Proposed.** The research proposal described six phases and five gates but did not include their content. The maintainer asked for this roadmap to be drafted so that 0.1.0 could be built and published, and it will be revised after 0.1.0 ships. Changes to a gate need an ADR (see [ADR-0001](ADR-0001-record-architecture-decisions)).
 
@@ -12,7 +12,7 @@ Each phase has a [milestone](https://github.com/Karthik-beta/fiscalclock/milesto
 
 - **Phase 0: Foundations** is complete apart from publishing the wiki. Gate A checks 1, 2, 3 and 5 pass in CI; check 4 is met by the [ADR-Index](ADR-Index) once the wiki is published.
 - **Phase 1: v0.1** is built. Version 0.1.0 of the Rust crate, the Python package and the npm package passed CI run [41222104138](https://github.com/Karthik-beta/fiscalclock/actions/runs/41222104138) and the release dry run [41222111858](https://github.com/Karthik-beta/fiscalclock/actions/runs/41222111858). Gate B checks 1 to 5 pass in CI. Check 6 is not met: nothing is published yet, and the release workflow attests and publishes only from a tag, after the maintainer approves each registry.
-- **0.1.0 is awaiting publish.** The [CHANGELOG](https://github.com/Karthik-beta/fiscalclock/blob/main/CHANGELOG.md) lists it under "Unreleased". The first publish needs the registry set-up described on [Risks](Risks) (R13).
+- **0.1.0 was released on 31 Oct 2026** ([v0.1.0](https://github.com/Karthik-beta/fiscalclock/releases/tag/v0.1.0)) to crates.io, PyPI and npm.
 
 Each gate check below is marked **Met**, **Partly met** or **Not met**, with the workflow job that shows it.
 
@@ -42,7 +42,7 @@ Scope:
 1. CI reruns `research/verification/verify_claims.py` and its output matches the committed output. **Met:** the `verification` job in [`docs.yml`](https://github.com/Karthik-beta/fiscalclock/blob/main/.github/workflows/docs.yml).
 2. Spec version 1 and API version 1 are merged on `main`. **Met:** [`spec/definition-v1.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/spec/definition-v1.md) and [`spec/api-v1.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/spec/api-v1.md).
 3. The conformance vector format is merged, with independently generated vectors for week-based years, NRF 4-5-4, ISO 8601 week years and fixed-date years, and one error vector for every validation code in the catalogue. **Met:** [`conformance/`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/README.md) holds 112 files with 4,070 cases, including error vectors for all 19 validation codes; the same `verification` job checks the vectors against their generators.
-4. Every ADR the 0.1.0 scope depends on has the status Accepted. **Met once the wiki is published:** see [ADR-Index](ADR-Index). The three Proposed ADRs (0022, 0024, 0027) concern 0.2 and later.
+4. Every ADR the 0.1.0 scope depends on has the status Accepted. **Met once the wiki is published:** see [ADR-Index](ADR-Index). ADRs 0022, 0024 and 0027, which concern 0.2 and later, were also Accepted on 1 Nov 2026.
 5. Documentation CI (Markdown lint, link check, British-English spelling, YAML and issue-form schema validation) passes on `main`. **Met:** `docs` run [41222104115](https://github.com/Karthik-beta/fiscalclock/actions/runs/41222104115) on 31 Oct 2026.
 
 ## Phase 1: v0.1
@@ -66,7 +66,7 @@ Out of 0.1.0 scope, and rejected with `UNSUPPORTED_FEATURE` so that no definitio
 3. Property tests pass: tiling, nesting, `shift(n).shift(-n)` round trips, `parse(format(p))` round trips, and for rule-only week-based definitions the 364/371-day and 71-in-400 properties. **Met:** the `rust` job runs [`properties.rs`](https://github.com/Karthik-beta/fiscalclock/blob/main/crates/core/tests/properties.rs).
 4. ISO 8601 oracle: week-based years starting on the Monday nearest 1 January match `date.isocalendar()` for every year from 1600 to 2399. **Met:** the vector [`iso-week-year.json`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/vectors/oracle/iso-week-year.json) locates 28 December and 4 January of every year from 1600 to 2399 against `date.isocalendar()`, in all three languages; check C15 compares the year bounds.
 5. Each binding rejects timestamp inputs (Python `datetime.datetime`, JavaScript `Date`) with `TIMESTAMP_REJECTED`, proven by tests. **Met:** [`test_api.py`](https://github.com/Karthik-beta/fiscalclock/blob/main/bindings/python/tests/test_api.py) and [`api.test.js`](https://github.com/Karthik-beta/fiscalclock/blob/main/bindings/js/test/api.test.js), run by the `python` and `js` jobs.
-6. Packages are built and published by the release workflow from a tagged commit, with build provenance attestations, and the published artefacts install and pass a smoke test on Linux, macOS and Windows. **Partly met:** the release dry run [41222111858](https://github.com/Karthik-beta/fiscalclock/actions/runs/41222111858) built every artefact from [`release.yml`](https://github.com/Karthik-beta/fiscalclock/blob/main/.github/workflows/release.yml) and installed and smoke-tested the built (not published) wheel and tarball on all three systems. Attestation and publishing run only from a tag and have not run yet.
+6. Packages are built and published by the release workflow from a tagged commit, with build provenance attestations, and the published artefacts install and pass a smoke test on Linux, macOS and Windows. **Met:** release run [41227463510](https://github.com/Karthik-beta/fiscalclock/actions/runs/41227463510) built every artefact from tag `v0.1.0`, smoke-tested them on all three systems, attested their provenance and published to crates.io and PyPI. Its npm job failed on a path bug, so the same attested tarball was published by run [41228585052](https://github.com/Karthik-beta/fiscalclock/actions/runs/41228585052). On 31 Oct 2026 each package was installed from its registry and passed the smoke test.
 
 ## Phase 2: v0.2
 

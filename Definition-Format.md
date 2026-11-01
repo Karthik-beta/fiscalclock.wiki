@@ -2,7 +2,7 @@
 
 A fiscalclock calendar is one JSON definition made of five independent blocks, and this page explains each field, the validation codes and four worked definitions.
 
-Last reviewed: 31 Oct 2026
+Last reviewed: 1 Nov 2026
 
 The normative text is [`spec/definition-v1.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/spec/definition-v1.md). This page explains it and adds the history behind it. Where the two disagree, the spec wins; please report the difference through the documentation issue form linked in the footer.
 
@@ -58,7 +58,7 @@ The anchor has no weekday field. The qualifying weekday for `edge: "end"` is the
 
 ### Table years (planned for 0.2)
 
-`type: "table"` will list year boundaries explicitly, for calendars that follow no rule. It is designed but not built ([ADR-0021](ADR-0021-exceptions-and-table-years-release)). Whether a table may also list period boundaries is open ([ADR-0022](ADR-0022-table-years-with-period-boundaries), **Proposed**).
+`type: "table"` will list year boundaries explicitly, for calendars that follow no rule. It is designed but not built ([ADR-0021](ADR-0021-exceptions-and-table-years-release)). [ADR-0022](ADR-0022-table-years-with-period-boundaries) (Accepted, 1 Nov 2026) decides the shape: `boundaries` is a list of dates, year numbers come from `naming`, and period boundaries that follow no rule go in a planned `subdivision.type: "table"`.
 
 ## `week`
 
@@ -156,7 +156,7 @@ The research proposal also lists codes that 0.1.0 does not have: `STUB_WITHOUT_F
 | --- | --- |
 | `year.type: "table"` | 0.2 |
 | `subdivision.type: "anchored"` (the broadcast calendar shape) | 0.2 |
-| `subdivision.stub` | 0.2, after [ADR-0024](ADR-0024-stub-semantics) is decided |
+| `subdivision.stub` | 0.2, as decided in [ADR-0024](ADR-0024-stub-semantics) |
 | `subdivision.special_periods` | 0.2 |
 | `extra_week.standalone`, `extra_week.by_year` | 0.2 |
 | `week.numbering: "first_full"` | 0.2 |
@@ -261,12 +261,12 @@ A year that starts on 1 April and is named by its start year, as in "FY 2025-26"
 
 ## Contradictions in the source documents and how spec version 1 resolved them
 
-The research proposal and the gap analysis contradict each other, or themselves, in several places. This wiki numbers them D1 to D12, and the [PDR](PDR) carries them as open questions. Those that touch the format are below.
+The research proposal and the gap analysis contradict each other, or themselves, in several places. This wiki numbers them D1 to D12, and the [PDR](PDR) records the status of each. Those that touch the format are below.
 
 | # | Contradiction | Resolution in spec version 1 |
 | --- | --- | --- |
-| D1 | `stub` is `first_and_last` in the block table but `{ "anchor": {...} }` in the Vishay example. | Not resolved. `stub` is reserved and rejected; the semantics are open in [ADR-0024](ADR-0024-stub-semantics) (**Proposed**). |
-| D2 | The Nepal example uses `year_number: "table"` and `boundaries[].number`, which the block table does not define. | Both are reserved for 0.2. The final shape of table boundaries is not yet specified. |
+| D1 | `stub` is `first_and_last` in the block table but `{ "anchor": {...} }` in the Vishay example. | Resolved by [ADR-0024](ADR-0024-stub-semantics) (Accepted, 1 Nov 2026): `stub` has a required `anchor` and `absorb: "first_and_last"`. Still reserved and rejected in 0.1.0; planned for 0.2. |
+| D2 | The Nepal example uses `year_number: "table"` and `boundaries[].number`, which the block table does not define. | Resolved by [ADR-0022](ADR-0022-table-years-with-period-boundaries) (Accepted, 1 Nov 2026): `boundaries` is a list of dates and `year_number: "table"` is dropped; numbers come from `naming` and `offset`. Planned for 0.2. |
 | D3 | The anchor has no weekday field, and the proposal never says which weekday the year ends on. | Resolved: the weekday derives from `week.starts_on` ([ADR-0028](ADR-0028-anchor-weekday-from-week-start)). |
 | D4 | What a `week_pattern` sums to inside a fixed-date year is unspecified. | Resolved for 0.1.0: that combination needs `stub`, so it is rejected with `UNSUPPORTED_COMBINATION`. |
 | D9 | The gap analysis says `is_long`; the proposal says `has_extra_week`. | `has_extra_week` is the output name (see [Glossary](Glossary)). |

@@ -2,7 +2,7 @@
 
 This page describes how software agents are meant to use fiscalclock: only `explain` and the structured errors exist in 0.1.0, and everything else here is planned for 0.4.
 
-Last reviewed: 31 Oct 2026
+Last reviewed: 1 Nov 2026
 
 The design comes from the research proposal's section on agents. The [Roadmap](Roadmap) schedules it as Phase 4: v0.4, closed by Gate E.
 
@@ -28,7 +28,7 @@ The proposal names four things an agent needs: a contract it can read, a way to 
 ### A way to get the right calendar
 
 - **`infer`** will take known dates (year ends, quarter ends, example labels) and return every definition that reproduces them, ranked, with the first date where each pair of candidates diverges. Year ends alone fix the anchor but not the subdivision, extra-week placement or naming, so several matches are expected with few inputs (see [Risks](Risks)). The proposal cites ThreeTen-Extra's count of about 8,064 configurations to argue the rule space is small enough to enumerate. The source states "approximately 7 x 2 x 12 x 4 x 12/13 x 2 = 8064", but that product evaluates to 16,128 or 17,472, so the figure is **disputed** (recorded on the [Evidence](Evidence) page).
-- **A definition registry kept outside the API:** a separate, versioned repository of community definitions for real companies and governments. Each entry quotes the filing sentence it encodes and is tested against that filer's reported period ends. The core stays free of presets ([ADR-0004](ADR-0004-calendar-as-data-no-presets)). Where the registry lives and who reviews entries is open ([ADR-0027](ADR-0027-registry-location-and-reviewers), **Proposed**).
+- **A definition registry kept outside the API:** a separate, versioned repository of community definitions for real companies and governments. Each entry quotes the filing sentence it encodes and is tested against that filer's reported period ends. The core stays free of presets ([ADR-0004](ADR-0004-calendar-as-data-no-presets)). [ADR-0027](ADR-0027-registry-location-and-reviewers) (Accepted, 1 Nov 2026) puts the registry in a separate repository under the `Karthik-beta` account, reviewed by CI against each filing's reported dates plus one human approval.
 - **Filing dates, not EDGAR frames:** each filing's own period start and end dates are the input, because SEC frames align facts to calendar periods and can mix different reporting periods.
 
 ### Answers it can check
