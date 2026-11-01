@@ -8,13 +8,11 @@ Last reviewed: 1 Nov 2026
 
 Each phase has a [milestone](https://github.com/Karthik-beta/fiscalclock/milestones) with the same title, whose description is this page's theme and closing gate. Issues are tracked on the [fiscalclock Roadmap project](https://github.com/users/Karthik-beta/projects/6). As of 31 Oct 2026 the project is not yet public, so the project link works only for the maintainer. Terms follow the [Glossary](Glossary).
 
-## Where things stand (31 Oct 2026)
+## Where things stand (1 Nov 2026)
 
-- **Phase 0: Foundations** is complete apart from publishing the wiki. Gate A checks 1, 2, 3 and 5 pass in CI; check 4 is met by the [ADR-Index](ADR-Index) once the wiki is published.
-- **Phase 1: v0.1** is built. Version 0.1.0 of the Rust crate, the Python package and the npm package passed CI run [41222104138](https://github.com/Karthik-beta/fiscalclock/actions/runs/41222104138) and the release dry run [41222111858](https://github.com/Karthik-beta/fiscalclock/actions/runs/41222111858). Gate B checks 1 to 5 pass in CI. Check 6 is not met: nothing is published yet, and the release workflow attests and publishes only from a tag, after the maintainer approves each registry.
-- **0.1.0 was released on 31 Oct 2026** ([v0.1.0](https://github.com/Karthik-beta/fiscalclock/releases/tag/v0.1.0)) to crates.io, PyPI and npm.
-
-Each gate check below is marked **Met**, **Partly met** or **Not met**, with the workflow job that shows it.
+- **Phase 0: Foundations is complete.** Every Gate A check passes on `main`, and the [Phase 0 tracking issue](https://github.com/Karthik-beta/fiscalclock/issues/1) and milestone are closed. The Vishay filing check ([#14](https://github.com/Karthik-beta/fiscalclock/issues/14)) moved to Phase 2, because its vector needs `stub`.
+- **Phase 1: v0.1 is complete.** Every Gate B check passes, and the [Phase 1 tracking issue](https://github.com/Karthik-beta/fiscalclock/issues/2) and milestone are closed. 0.1.0 was released on 31 Oct 2026 ([v0.1.0](https://github.com/Karthik-beta/fiscalclock/releases/tag/v0.1.0)) to crates.io, PyPI and npm, and all three registries now use trusted publishing.
+- **Phase 2: v0.2 is next.**
 
 ## Summary
 
@@ -42,7 +40,7 @@ Scope:
 1. CI reruns `research/verification/verify_claims.py` and its output matches the committed output. **Met:** the `verification` job in [`docs.yml`](https://github.com/Karthik-beta/fiscalclock/blob/main/.github/workflows/docs.yml).
 2. Spec version 1 and API version 1 are merged on `main`. **Met:** [`spec/definition-v1.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/spec/definition-v1.md) and [`spec/api-v1.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/spec/api-v1.md).
 3. The conformance vector format is merged, with independently generated vectors for week-based years, NRF 4-5-4, ISO 8601 week years and fixed-date years, and one error vector for every validation code in the catalogue. **Met:** [`conformance/`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/README.md) holds 112 files with 4,070 cases, including error vectors for all 19 validation codes; the same `verification` job checks the vectors against their generators.
-4. Every ADR the 0.1.0 scope depends on has the status Accepted. **Met once the wiki is published:** see [ADR-Index](ADR-Index). ADRs 0022, 0024 and 0027, which concern 0.2 and later, were also Accepted on 1 Nov 2026.
+4. Every ADR the 0.1.0 scope depends on has the status Accepted. **Met:** every ADR is Accepted; see [ADR-Index](ADR-Index). ADRs 0022, 0024 and 0027, which concern 0.2 and later, were also Accepted on 1 Nov 2026.
 5. Documentation CI (Markdown lint, link check, British-English spelling, YAML and issue-form schema validation) passes on `main`. **Met:** `docs` run [41222104115](https://github.com/Karthik-beta/fiscalclock/actions/runs/41222104115) on 31 Oct 2026.
 
 ## Phase 1: v0.1
