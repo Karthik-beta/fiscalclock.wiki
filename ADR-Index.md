@@ -39,6 +39,7 @@ ADRs follow the MADR layout described in [ADR-0001](ADR-0001-record-architecture
 | 0027 | [Definition registry location and reviewers](ADR-0027-registry-location-and-reviewers) | Accepted (delegation) | 0.4 |
 | 0028 | [The anchor weekday derives from `week.starts_on`](ADR-0028-anchor-weekday-from-week-start) | Accepted (delegation) | 0.1.0 (built) |
 | 0029 | [Year numbers must be unique; majority naming in 0.1.0](ADR-0029-unique-year-numbers-and-majority-naming) | Accepted (delegation) | 0.1.0 (built) |
+| 0030 | [Type-safe public API in every package](ADR-0030-type-safe-public-api-in-every-package) | Proposed | Not scheduled |
 
 ## Contradictions in the source documents
 

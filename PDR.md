@@ -164,6 +164,7 @@ Each requirement names its release (from the [Roadmap](Roadmap)) and whether it 
 | NFR-013 | **Platforms.** Linux, macOS and Windows. | CI matrices and release smoke tests on all three. | 0.1 | Yes |
 | NFR-014 | **Licence.** Dual MIT / Apache-2.0 ([ADR-0014](ADR-0014-dual-mit-apache-licence)). | Licence files; CI checks package copies match. | 0.1 | Yes |
 | NFR-015 | **Documented evidence.** Every factual claim in prose has a source or a reproducible check. | [Evidence](Evidence); [`research/verification/`](https://github.com/Karthik-beta/fiscalclock/blob/main/research/verification/README.md) rerun by the docs workflow. | 0.1 | Yes |
+| NFR-016 | **Type safety (Proposed).** Every package's public API is statically typed in its own language: no `Any`, `unknown` or bare `object` where `spec/` fixes the shape; levels and error codes are closed types; binding types come from or are checked against the core's Rust types; types do not replace runtime validation ([ADR-0030](ADR-0030-type-safe-public-api-in-every-package), Proposed). | A strict consumer-side type check per package in CI: Python with a strict type checker, TypeScript under `nodenext`, `bundler` and `node10` resolution, each with lines that must fail. No such check exists yet. | Not scheduled | Partly: the Rust API uses closed types; Python ships `py.typed` but returns `dict[str, Any]` in places; the npm declarations do not resolve under `node10` |
 
 ## Acceptance criteria
 
@@ -220,6 +221,7 @@ The research proposal is the source of truth and the gap analysis is supporting 
 1. Which release gets aggregate labels and template aliases (FR-035), the instant-to-date helper (FR-087), `upgrade()` (FR-088), Parquet output (FR-040) and an npm bundle-size budget (NFR-009)?
 2. What performance targets, if any, should NFR-008 set once benchmarks exist?
 3. [ADR-0022](ADR-0022-table-years-with-period-boundaries), [ADR-0024](ADR-0024-stub-semantics) and [ADR-0027](ADR-0027-registry-location-and-reviewers) were decided on 1 Nov 2026 under the maintainer's delegation and may be revisited. Their implementation is planned for 0.2 (0022, 0024) and 0.4 (0027).
+4. Should [ADR-0030](ADR-0030-type-safe-public-api-in-every-package) (type-safe public API in every package, NFR-016) be accepted, and in which release? The top-level npm `types` field could ship on its own before the rest.
 
 ## Traceability
 
@@ -269,3 +271,4 @@ Paths are on `main`. "Planned" means the test or vector does not exist yet.
 | NFR-013 | [ADR-0002](ADR-0002-single-rust-core-with-thin-bindings) | [`ci.yml`](https://github.com/Karthik-beta/fiscalclock/blob/main/.github/workflows/ci.yml), [`release.yml`](https://github.com/Karthik-beta/fiscalclock/blob/main/.github/workflows/release.yml) |
 | NFR-014 | [ADR-0014](ADR-0014-dual-mit-apache-licence) | [`LICENSE-MIT`](https://github.com/Karthik-beta/fiscalclock/blob/main/LICENSE-MIT), [`LICENSE-APACHE`](https://github.com/Karthik-beta/fiscalclock/blob/main/LICENSE-APACHE) |
 | NFR-015 | none | [`research/verification/`](https://github.com/Karthik-beta/fiscalclock/blob/main/research/verification/README.md), [Evidence](Evidence) |
+| NFR-016 | [ADR-0030](ADR-0030-type-safe-public-api-in-every-package) (Proposed) | Planned: consumer-side type checks per package |
