@@ -82,7 +82,7 @@ Maskable safe zone, checked from the drawing code: the symbol occupies a centred
 | [`readme-banner-dark.svg`](https://github.com/Karthik-beta/fiscalclock/blob/main/assets/brand/readme/readme-banner-dark.svg) | `viewBox` 840 × 150 | SVG, text as outlines, `#121212` background | Dark | GitHub README in the dark theme |
 | [`readme-banner.png`](https://github.com/Karthik-beta/fiscalclock/blob/main/assets/brand/readme/readme-banner.png) | 1680 × 300 px (2× the SVG) | PNG, opaque `#fdfdfc` background | Light; the fallback everywhere | The `<img>` inside `<picture>`; what PyPI and npm show; the wiki |
 
-Content: the lockup and the line "Fiscal calendar engine: compute any fiscal calendar from a JSON definition." (DD-025). The README does not use the banner yet.
+Content: the lockup and the line "Fiscal calendar engine: compute any fiscal calendar from a JSON definition." (DD-025). The repository's [README](https://github.com/Karthik-beta/fiscalclock/blob/main/README.md) opens with the banner, using the [markup below](#readme-banner-picture-element) with `main` as the ref; that README is shown only on GitHub, because each package publishes its own. The package READMEs do not use the banner yet.
 
 ## Social cards: `assets/brand/social/`
 
