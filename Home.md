@@ -50,6 +50,16 @@ Holidays, business days, working hours, pay periods and sprints are out of scope
 | --- | --- |
 | [ADR-Index](ADR-Index) | Every architecture decision record, with its status. |
 
+### Design system
+
+| Page | What it covers |
+| --- | --- |
+| [Design-System](Design-System) | The visual identity and design system: principles, every design page, and where the source files live. |
+| [Logo-Guidelines](Logo-Guidelines) | The `[ )` logo, its variants, clear space, minimum sizes and misuse. |
+| [Colour-System](Colour-System) and [Typography](Typography) | The palette, light and dark themes with contrast ratios, and the IBM Plex type system. |
+| [Design-Tokens](Design-Tokens) | The machine-readable design values in [`design/tokens/`](https://github.com/Karthik-beta/fiscalclock/tree/main/design/tokens) and how to build them. |
+| [Asset-Inventory](Asset-Inventory) | Every logo, icon, card and banner file, its sizes and where to use it. |
+
 ### Project
 
 | Page | What it covers |
