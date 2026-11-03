@@ -80,7 +80,7 @@ Scope:
 
 **Gate C**:
 
-1. Cited conformance vectors for Vishay, Costco, Kroger and Care.com pass, each quoting its filing; the Care.com vector expects `RULE_CONFLICT` with the affected years.
+1. Cited conformance vectors pass for the transition periods of Procter & Gamble Hygiene and Health Care (nine months to 31 March 2025), Siemens Limited (18 months to 31 March 2026, labelled "FY 2024-26") and Linde India (15 months to 31 March 2023), and for Vishay, Costco, Kroger and Care.com, each quoting its filing; the Care.com vector expects `RULE_CONFLICT` with the affected years.
 2. Proration properties pass in every binding: shares sum to exactly 1, allocated amounts sum to the input.
 3. The definition parser and label parser have been fuzzed for at least 24 CPU hours in total with no panic, hang or unbounded allocation.
 4. All Gate B checks still pass.

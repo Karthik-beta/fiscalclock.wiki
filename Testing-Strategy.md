@@ -98,7 +98,7 @@ Each language's conformance runner writes the raw JSON of every case to a transc
 | Fuzzing | Gate C (0.2) | The definition parser and label parser fuzzed with cargo-fuzz for at least 24 CPU hours in total, with no panic, hang or unbounded allocation. Today the test suite feeds malformed input to every operation and checks that it never panics ([core README](https://github.com/Karthik-beta/fiscalclock/blob/main/crates/core/README.md)), but that is not fuzzing. |
 | Benchmarks | 0.2 | Single-date latency and million-date throughput per binding, so the claim that the bulk path is faster is measured rather than assumed. |
 | Proration properties | Gate C (0.2) | Shares sum to exactly 1; allocated amounts sum to the input, in every binding. |
-| Cited filer vectors | Gate C (0.2) | Vishay, Costco, Kroger and Care.com, each quoting its filing; Care.com expects `RULE_CONFLICT` with the affected years. |
+| Cited filer vectors | Gate C (0.2) | The transition periods of Procter & Gamble Hygiene and Health Care, Siemens Limited and Linde India, and Vishay, Costco, Kroger and Care.com, each quoting its filing; Care.com expects `RULE_CONFLICT` with the affected years. |
 | Restatement and equivalent-day vectors | Gate D (0.3) | NRF's published restatement; both equivalent-day modes. |
 | Schema validation of every vector | 0.2 and Gate E | Every vector's definition validates against the JSON Schema generated from the Rust types. |
 | Second implementation | 1.0 | ThreeTen-Extra's AccountingChronology run as a differential test in CI. |
