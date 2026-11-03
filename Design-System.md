@@ -1,4 +1,4 @@
-<!-- cspell:words callouts DTCG Inkscape WCAG wordmark -->
+<!-- cspell:words callouts DTCG lockup Inkscape WCAG wordmark -->
 
 # Design system
 
@@ -12,10 +12,11 @@ A design system is the set of shared decisions (colours, type, spacing, the logo
 
 ## Status
 
-As of 1 Nov 2026:
+As of 3 Nov 2026:
 
 - **Decided:** the brand direction "Interval", with the `[ )` symbol, a deep teal accent and IBM Plex Sans and IBM Plex Mono ([DD-013](Design-Decisions)); the design tokens and their build ([DD-016](Design-Decisions)); the logo, icon, card and banner files ([DD-021 to DD-025](Design-Decisions)); the smallest lockup, underlined links, date style and no decorative illustration ([DD-026 to DD-029](Design-Decisions)).
-- **Not decided:** the website and docs stack ([DD-009](Design-Decisions)), which the tokens assume none of; an icon set; the default language tab in the docs; and terms for using the logo outside the project.
+- **Decided for the website:** Astro Starlight on Vercel, with Python as the first language tab ([DD-030 to DD-036](Design-Decisions)). On 3 Nov 2026 the site was moved towards a more modern look: a live date lookup as the first screen, Mona Sans for text with IBM Plex Mono for code and data, layered surfaces, and evidence written as linked sentences ([DD-037 to DD-042](Design-Decisions)). The logo and brand files did not change.
+- **Not decided:** an icon set, and terms for using the logo outside the project.
 - **Proposed:** no extra assets (slides, banners) beyond the brief for now ([DD-014](Design-Decisions)).
 
 ## Principles

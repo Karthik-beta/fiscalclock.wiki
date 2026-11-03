@@ -1,10 +1,10 @@
-<!-- cspell:words Plex WCAG monospaced wordmark -->
+<!-- cspell:words lockup Plex Mona WCAG monospaced wordmark -->
 
 # Typography
 
 This page describes fiscalclock's typefaces, type sizes, weights and line heights, the rules for setting numbers and dates, and how a site should load the fonts.
 
-Last reviewed: 1 Nov 2026
+Last reviewed: 3 Nov 2026
 
 ## What this is and why it matters
 
@@ -28,10 +28,19 @@ fiscalclock's output is dates, week numbers and period bounds, so the most impor
 
 | Role | Token | Typeface | Fallbacks, in order |
 | --- | --- | --- | --- |
-| Text and interface | `font.family.sans` | IBM Plex Sans | `system-ui`, `-apple-system`, `Segoe UI`, `Roboto`, `sans-serif` |
+| Text and interface | `font.family.sans` | Mona Sans on the website ([DD-039](Design-Decisions)); IBM Plex Sans in the lockup, banners and cards, which are outlines | `system-ui`, `-apple-system`, `Segoe UI`, `Roboto`, `sans-serif` |
 | Code, JSON definitions and command lines | `font.family.mono` | IBM Plex Mono | `ui-monospace`, `SFMono-Regular`, `Menlo`, `Consolas`, `monospace` |
 
 Both are published by IBM under the SIL Open Font License 1.1 ([IBM Plex `LICENSE.txt`](https://github.com/IBM/plex/blob/master/LICENSE.txt)), which meets the owner's rule of open-licence fonts only ([DD-010](Design-Decisions)). The fallbacks are used only if the Plex files fail to load; their figures may not be tabular, which is why the number rule below is written in CSS as well.
+
+### The website's typeface
+
+On 3 Nov 2026 the owner moved the website towards a more modern look ([DD-037](Design-Decisions)) and chose [Mona Sans](https://github.com/github/mona-sans), under the SIL Open Font License 1.1, for the site's text and headings ([DD-039](Design-Decisions)). IBM Plex Mono stays for code and data. The logo, icons, README banner and social cards are unchanged: their lettering is IBM Plex Sans converted to outlines, so it needs no font file.
+
+What changes with Mona Sans:
+
+- **Figures are proportional unless asked.** Its `1` is narrower than its `0` by default, and its `tnum` feature makes every digit the same width (measured in a browser on 3 Nov 2026). The site turns `tnum` on wherever numbers are compared, as the rule below requires.
+- **`I`, `l` and `1` are less distinct than in Plex.** Fiscal labels such as `FY2026 Q1`, `P11` and `W1` are data, so the site sets them in IBM Plex Mono, where the three characters differ.
 
 ### Why IBM Plex
 

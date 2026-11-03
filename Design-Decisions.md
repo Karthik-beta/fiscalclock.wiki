@@ -1,10 +1,10 @@
-<!-- cspell:words Canva DTCG Inkscape lockup Lockup opensource wordmark WCAG workclock -->
+<!-- cspell:words Canva CNAME Datasheet DTCG Fumadocs Geist Grotesk Hanken Rspress Inkscape lockup Lockup opensource wordmark WCAG workclock -->
 
 # Design decision log
 
 This page mirrors the design decision log, every decision about fiscalclock's visual identity and design system from DD-001 onwards, with the same IDs and tables as the repository file.
 
-Last reviewed: 1 Nov 2026
+Last reviewed: 3 Nov 2026
 
 > **Source:** [`design/DECISIONS.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/design/DECISIONS.md) in the repository is the source of this page. If the two differ, the repository file wins; update this page from it.
 
@@ -59,6 +59,33 @@ A decision log records each design question, the options that were considered, t
 | DD-027 | How links are told apart from body text | Colour only; colour and underline | **Underline every link in running text**, in the accent colour. | The accent against body text is 2.75:1 (light) and 1.72:1 (dark), below the 3:1 that WCAG technique [G183](https://www.w3.org/WAI/WCAG22/Techniques/general/G183) needs for colour alone, so colour cannot be the only cue (1.4.1). Basis. |
 | DD-028 | Date style in prose | ISO everywhere; ISO in data, day-month-year in prose | **ISO `YYYY-MM-DD` in code, tables, results and diagrams; "1 Nov 2026" in running prose**, as the README and wiki already write it. | Keeps data unambiguous and machine-readable, and matches the project's existing prose. Basis. |
 | DD-029 | Illustration | Decorative illustrations or stock imagery; none | **No decorative illustration.** The library's own diagrams, drawn to scale from verified dates, and real output are the imagery. | Finance experts judged sites mostly by rejecting flashy graphics, and decoration that does not inform reads as templated ([research](https://github.com/Karthik-beta/fiscalclock/blob/main/design/research/trust-and-credibility.md)). Basis. |
+
+### Phase 5: website (2 Nov 2026)
+
+Versions and terms below were checked on 2 Nov 2026.
+
+| ID | Question | Options considered | Choice | Why |
+| --- | --- | --- | --- | --- |
+| DD-030 | Website framework | Astro Starlight 0.42.8; Docusaurus 3.10.2; VitePress 1.6.4; Next.js with Fumadocs (excluded by DD-001); plain Astro; Rspress 2.0.23; Material for MkDocs or Zensical; mdBook | **Astro Starlight, pinned to an exact version.** | Owner, on research. Starlight has local search ([Pagefind](https://pagefind.app/docs/)) and language tabs that keep the reader's choice "across page navigations" ([Tabs](https://starlight.astro.build/components/tabs/)) built in, and loads JavaScript only for interactive components ([islands](https://docs.astro.build/en/concepts/islands/)). Its theme script sets `data-theme` on `<html>` before the first paint and its styles sit in a cascade layer, so `tokens.css` themes it without overrides (read in the 0.42.8 package source). It is before 1.0 and has no built-in versioning, so the version is pinned and versioned docs wait until 1.0. |
+| DD-031 | Hosting | Vercel Hobby; Vercel Pro; GitHub Pages; Cloudflare Pages | **Vercel Hobby**, a project in the maintainer's personal Vercel account, served at `fiscalclock.karthik.nz` through a CNAME record at Cloudflare set to DNS only. | Owner. Hobby is "restricted to non-commercial personal use only" ([fair use](https://vercel.com/docs/limits/fair-use-guidelines)); the site is unpaid, ad-free and takes no donations. Hobby cannot connect repositories owned by a GitHub organisation, and `Karthik-beta/fiscalclock` belongs to a user account. |
+| DD-032 | Which build of the library the site runs | Build the Rust core to WebAssembly during the site build; install the published npm package | **The published `fiscalclock` npm package, pinned to an exact version.** | Vercel's [build image](https://vercel.com/docs/builds/build-image) lists no Rust toolchain. The site then shows what users install, not unreleased work on `main`. The WebAssembly file is 121 KB compressed (measured on the 0.1.0 build). Basis. |
+| DD-033 | First-release scope | Landing page, spec, API reference and changelog only; plus a playground; plus files for AI agents; plus new guides; plus Vercel Web Analytics | **Landing page, guides (getting started in each language and a guide to the definition format), spec, API reference, changelog, a playground, and files for AI agents** (`llms.txt`, `llms-full.txt`, a Markdown copy of every page and a "copy page as Markdown" button). **No analytics.** | Owner. |
+| DD-034 | Language tab a first-time visitor sees | Python; JavaScript; Rust | **Python.** The reader's choice is then remembered across pages. | Owner. Python is the language most finance and analytics readers use. |
+| DD-035 | API reference | Three generated references (rustdoc, a Python generator, TypeDoc); one reference written from `spec/api-v1.md` with a tab per language | **One reference with Rust, Python and JavaScript tabs**, linking to docs.rs for Rust detail. | The bindings return the core's JSON unchanged and differ mainly in naming (`bindings/python/README.md`, `bindings/js/README.md`), so three generated references would repeat each other in three designs. docs.rs does not accept custom themes ([docs.rs](https://docs.rs/about)). Basis. |
+| DD-036 | Playground state and errors | Keep state on the page only; keep the definition in the URL | **The definition lives in the URL fragment**, so a playground state can be shared as a link. Dates are always entered, never read from the clock. Errors shown are fiscalclock's own error objects with their JSON path and hint. | Design rules 6 and 7 in `AGENTS.md`. No JSON Schema for definitions exists yet, so the library's own validation is the only complete check. Basis. |
+
+### Phase 6: website redesign (3 Nov 2026)
+
+The owner judged the first build of the site "over old" and asked for a modern design for the website only. The logo, icons, banners and cards stay as they are. The goal set by the owner is trust, credibility, usefulness and reach with developers and their AI agents. Versions below were checked on 3 Nov 2026.
+
+| ID | Question | Options considered | Choice | Why |
+| --- | --- | --- | --- | --- |
+| DD-037 | How modern the website looks | Keep DD-006's 2.5 on classic–modern; move the website only towards modern | **About 4 of 5 towards modern, for the website only.** DD-006 still applies to the brand files. DD-019 (no shadows) and DD-029 (no decorative illustration) still apply. | Owner, after seeing the first build. The first build read as old because of a heavy 700-weight heading, one flat surface for header, sidebar and content, stock Starlight chrome, a small year strip below the fold and no evidence above the fold. |
+| DD-038 | What the landing page's first screen is | A. Live engine: a working date lookup beside the headline; B. The year, drawn: a full-width strip that draws itself once; C. Datasheet: code beside its output with large counts | **A. Live engine.** A visitor enters a date, picks an example definition, and the published npm package's WebAssembly answers in the page. The answer's week is marked on the year strip. | Owner. It shows usefulness in the first seconds, and every value on screen is real output, not illustration (DD-029). It reuses the playground's code. |
+| DD-039 | Website typeface | Keep IBM Plex Sans, set with lighter headings and tighter spacing; a newer open-licence sans with IBM Plex Mono kept for code | **[Mona Sans](https://github.com/github/mona-sans) (SIL Open Font License 1.1, `@fontsource-variable/mona-sans` 5.3.0) for text and headings; IBM Plex Mono stays for code and data.** The lockup, banners and cards keep their IBM Plex outlines (DD-013, DD-023). | Owner chose from a specimen of IBM Plex Sans, Mona Sans, Geist and Hanken Grotesk in both themes beside the real lockup. Geist is Vercel's typeface and risked reading as a template; Hanken Grotesk is close to Plex in feel. All four have equal-width digits (measured), which DD-020 needs. Instrument Sans was not considered (DD-001). |
+| DD-040 | Theme on the landing page | Follow the system; dark-first landing | **Follow the system**, as DD-005 says. Both themes get the same design effort. | Owner. |
+| DD-041 | How evidence is shown on the landing page | Large counts with small labels; short sentences with the number inline and a link to the check | **Short sentences with the number inline, each linked to the file or workflow that proves it.** | Large counts with small labels are the default treatment on generated pages and say nothing about how a number was reached. A linked sentence lets a developer or an agent check the claim (evidence rule 1). |
+| DD-042 | Surfaces and corners | One flat surface; layered surfaces with borders | **Two surface levels**: the page, and raised panels (the live lookup, code blocks) on `color.bg.raised` with a border. **Corners by role**: 12 px for panels, 8 px for buttons and inputs, full for chips. | Layering gives hierarchy without shadows (DD-019). One radius on everything reads as a template kit; radius by role tells the reader what kind of thing each element is. |
 
 ## Links
 
