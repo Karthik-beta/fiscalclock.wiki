@@ -49,6 +49,8 @@ Every step is a multiple of 4 px ([`primitives.tokens.json`](https://github.com/
 | `radius.none` | `--fc-radius-none` | 0 | Tables and diagrams, whose boundaries are exact lines ([domain-visuals research, shared rule 1](https://github.com/Karthik-beta/fiscalclock/blob/main/design/research/domain-visuals.md#shared-rules)) |
 | `radius.sm` | `--fc-radius-sm` | 3 px | Inline code, small labels |
 | `radius.md` | `--fc-radius-md` | 6 px | Code blocks, callouts, menus, buttons |
+| `radius.lg` | `--fc-radius-lg` | 8 px | Buttons and inputs on the website ([DD-042](Design-Decisions)) |
+| `radius.xl` | `--fc-radius-xl` | 12 px | Raised panels on the website, such as the landing page's date lookup ([DD-042](Design-Decisions)) |
 | `radius.full` | `--fc-radius-full` | 9999 px | Fully rounded ends, such as a toggle switch |
 
 ## Border widths

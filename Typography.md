@@ -79,6 +79,7 @@ A *type scale* is the fixed set of sizes a design may use. Sizes are in `rem` so
 | `font.size.2xl` | `--fc-font-size-2xl` | 1.5rem | 24 | `type.heading-2` |
 | `font.size.3xl` | `--fc-font-size-3xl` | 2.25rem | 36 | `type.heading-1` |
 | `font.size.4xl` | `--fc-font-size-4xl` | 3rem | 48 | not used by a composite yet |
+| `font.size.5xl` | `--fc-font-size-5xl` | 3.75rem | 60 | `type.display` |
 
 The token file describes this as "a classical scale" of 12, 14, 16, 18, 21, 24, 36 and 48 px ([`primitives.tokens.json`](https://github.com/Karthik-beta/fiscalclock/blob/main/design/tokens/primitives.tokens.json)).
 
@@ -98,6 +99,7 @@ The variable versions of both faces cover weights 100 to 700 in one file, so the
 
 | Token | CSS custom property | Value | Used by |
 | --- | --- | --- | --- |
+| `font.line-height.display` | `--fc-font-line-height-display` | 1.05 | `type.display` |
 | `font.line-height.tight` | `--fc-font-line-height-tight` | 1.2 | `type.heading-1`, `type.heading-2` |
 | `font.line-height.snug` | `--fc-font-line-height-snug` | 1.4 | `type.heading-3`, `type.small` |
 | `font.line-height.body` | `--fc-font-line-height-body` | 1.6 | `type.body`, `type.code` |
@@ -110,9 +112,10 @@ A *composite* token bundles a family, size, weight, line height and letter spaci
 
 | Token | Family | Size | Weight | Line height | Letter spacing |
 | --- | --- | --- | --- | --- | --- |
-| `type.heading-1` | sans | `font.size.3xl` (36 px) | semibold (600) | 1.2 | 0 |
-| `type.heading-2` | sans | `font.size.2xl` (24 px) | semibold (600) | 1.2 | 0 |
-| `type.heading-3` | sans | `font.size.xl` (21 px) | semibold (600) | 1.4 | 0 |
+| `type.display` | sans | `font.size.5xl` (60 px) | semibold (600) | 1.05 | -0.14rem |
+| `type.heading-1` | sans | `font.size.3xl` (36 px) | semibold (600) | 1.2 | -0.06rem |
+| `type.heading-2` | sans | `font.size.2xl` (24 px) | semibold (600) | 1.2 | -0.03rem |
+| `type.heading-3` | sans | `font.size.xl` (21 px) | semibold (600) | 1.4 | -0.01rem |
 | `type.body` | sans | `font.size.md` (16 px) | regular (400) | 1.6 | 0 |
 | `type.small` | sans | `font.size.sm` (14 px) | regular (400) | 1.4 | 0 |
 | `type.code` | mono | `font.size.sm` (14 px) | regular (400) | 1.6 | 0 |

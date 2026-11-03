@@ -31,7 +31,7 @@ More terms are on the [Design-Glossary](Design-Glossary).
 | --- | --- | --- | --- | --- |
 | Primitive | `palette.*` colours, `font.*`, `space.*`, `radius.*`, `border-width.*`, `breakpoint.*`, `layout.*`, `duration.*`, `easing.*` | `primitives.tokens.json` | No | Yes for sizes, spacing and motion; **never** for `palette.*`, which would bypass the theme switch |
 | Semantic | `color.*`: backgrounds, text, borders, accent, focus, status, code, diagram and logo roles | `semantic.light.tokens.json`, `semantic.dark.tokens.json` | Yes: same names, different values | Yes, for every colour |
-| Composite typography | `type.*`: `body`, `small`, `heading-1`, `heading-2`, `heading-3`, `code` | `primitives.tokens.json` | No | Yes, for every text style |
+| Composite typography | `type.*`: `body`, `small`, `display`, `heading-1`, `heading-2`, `heading-3`, `code` | `primitives.tokens.json` | No | Yes, for every text style |
 
 Component tokens, such as a colour reserved for one button, do not exist. If a later phase needs them, they would alias semantic tokens, never primitives ([token research, section 6.1](https://github.com/Karthik-beta/fiscalclock/blob/main/design/research/design-tokens.md#61-tiers)).
 
@@ -234,6 +234,8 @@ Every value below is copied from [`generated/tokens.css`](https://github.com/Kar
 | `--fc-radius-none` | `radius.none` | `0` |
 | `--fc-radius-sm` | `radius.sm` | `3px` |
 | `--fc-radius-md` | `radius.md` | `6px` |
+| `--fc-radius-lg` | `radius.lg` | `8px` |
+| `--fc-radius-xl` | `radius.xl` | `12px` |
 | `--fc-radius-full` | `radius.full` | `9999px` |
 
 ### Border width
