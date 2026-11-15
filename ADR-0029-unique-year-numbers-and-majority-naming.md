@@ -66,6 +66,8 @@ Option 2. As specified in [`spec/definition-v1.md`](https://github.com/Karthik-b
 
 `year_number: "table"`, used by the proposal's Nepal example, is reserved for 0.2 and rejected with `UNSUPPORTED_FEATURE`.
 
+Note added 15 Nov 2026: [ADR-0031](ADR-0031-themed-releases) moved table years and the other reserved features to 0.3, so the reserved value's planned release is now 0.3. [ADR-0022](ADR-0022-table-years-with-period-boundaries) drops `year_number: "table"`: when table years ship, the value becomes `INVALID_VALUE`, and table years are numbered by `naming` and `offset` like any other year. [ADR-0032](ADR-0032-year-rule-history-and-transitions) amends this decision: a number may skip at a change of rule, and only there.
+
 ## Contradictions
 
 - **D2 (resolved).** The proposal's Nepal example uses `year_number: "table"`, which its block table does not list. [ADR-0022](ADR-0022-table-years-with-period-boundaries) (Accepted, 1 Nov 2026) drops it: table years are numbered by `naming` and `offset` like any other year.
@@ -81,7 +83,7 @@ Good:
 Bad:
 
 - Validation over the whole range costs more than per-block checks; it runs once per definition.
-- Users with `start` numbering on a boundary near 1 January must switch to `majority` or `end`, even if their organisation describes its years differently. If such a calendar is found, it needs explicit numbering, such as table year numbers in 0.2.
+- Users with `start` numbering on a boundary near 1 January must switch to `majority` or `end`, even if their organisation describes its years differently. If such a calendar is found, it needs explicit numbering, such as table year numbers in 0.2. (Note added 15 Nov 2026: [ADR-0031](ADR-0031-themed-releases) moved table years to 0.3, and [ADR-0022](ADR-0022-table-years-with-period-boundaries) numbers table years by `naming` and `offset`, not by a `year_number: "table"` value.)
 
 ## Links
 

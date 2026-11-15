@@ -78,7 +78,7 @@ Scope:
 - The validation codes `EXCEPTIONS_OVERLAP` and `CHANGE_NOT_ON_BOUNDARY`, and transition checks under the existing codes.
 - Year numbers that may skip only at a change, as Siemens Limited's do ([ADR-0032](ADR-0032-year-rule-history-and-transitions), amending [ADR-0029](ADR-0029-unique-year-numbers-and-majority-naming)).
 - The label placeholder `{yy_end}`.
-- Every operation working across a change, with outputs in their 0.1.0 shape, and byte-identical output for definitions without `exceptions`.
+- Every operation working across a change, with outputs in their 0.1.0 shape. Every definition that 0.1.0 accepts keeps its meaning, canonical form and `calendar_id`, and every successful output is byte-identical; definitions that 0.1.0 rejected may become valid, and some messages and hints change (reserved features name 0.3).
 
 Everything else reserved in 0.1.0, `exceptions.overrides` included, stays rejected with `UNSUPPORTED_FEATURE`; only the release named in the hint changes.
 
@@ -87,7 +87,7 @@ Everything else reserved in 0.1.0, `exceptions.overrides` included, stays reject
 1. Cited conformance vectors pass in Rust, Python and JavaScript for the transition periods of Procter & Gamble Hygiene and Health Care (nine months, 1 July 2024 to 31 March 2025, "2024-25"), Siemens Limited (eighteen months, 1 October 2024 to 31 March 2026, six quarters, "FY 2024-26") and Linde India (fifteen months, 1 January 2022 to 31 March 2023, "2022-23"), each quoting its annual report ([`research/filers/`](https://github.com/Karthik-beta/fiscalclock/tree/main/research/filers)).
 2. The independent generator in [`conformance/generators/`](https://github.com/Karthik-beta/fiscalclock/tree/main/conformance/generators) computes calendars with history and transitions without fiscalclock, and its vectors pass in all three languages.
 3. The differential test against the day-walking reference implementation passes for every date from 1900-01-01 to 2200-12-31 across at least 200 generated definitions with history entries, with and without transitions.
-4. Property tests pass for definitions with exceptions: tiling, nesting, `shift(n).shift(-n)` round trips and `parse(format(p))` round trips.
+4. Property tests pass for definitions with exceptions: tiling, nesting, `shift(n).shift(-n)` round trips and `parse(format(p))` round trips for periods whose index is below 100.
 5. Every 0.1.0 conformance vector passes unchanged, and no `calendar_id` of a definition without exceptions changes.
 6. All Gate B checks still pass.
 

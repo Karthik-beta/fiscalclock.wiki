@@ -117,7 +117,7 @@ Each scheme:
 
 `year_number` has no default ([ADR-0029](ADR-0029-unique-year-numbers-and-majority-naming)). Templates use the placeholders `{yyyy}`, `{yy}`, `{yy_next}`, `{q}`, `{pp}` and `{ww}`. 0.2 adds `{yy_end}`, the last two digits of the calendar year in which the fiscal year's last day falls, whatever `year_number` and `offset` say; like `{yy_next}`, it needs `{yyyy}` or `{yy}` in the same template ([ADR-0032](ADR-0032-year-rule-history-and-transitions)). `FY {yyyy}-{yy_end}` with `year_number: "start"` gives "FY 2024-26" for Siemens Limited's eighteen-month transition, and for a twelve-month April to March year with `offset` 0 it gives the same digits as `{yy_next}`. Every template must contain a year placeholder, and a quarter, period or week template must contain its index placeholder; otherwise `INVALID_TEMPLATE`.
 
-Validation numbers every fiscal year in the supported range under every scheme. It rejects a scheme that gives two years the same number or skips one (`YEAR_NUMBER_COLLISION`), and a `majority` scheme where some year has exactly half its days in each of two calendar years (`MAJORITY_TIE`). [Semantics](Semantics#year-numbering) explains why.
+Validation numbers every fiscal year in the supported range under every scheme. It rejects a scheme that gives two years the same number or skips one (`YEAR_NUMBER_COLLISION`), except that from 0.2 a number may skip at a change of rule ([ADR-0032](ADR-0032-year-rule-history-and-transitions)), and a `majority` scheme where some year has no calendar year that holds more than half of its days (`MAJORITY_TIE`); for a year of at most 371 days, that means exactly half its days in each of two calendar years. [Semantics](Semantics#year-numbering) explains why.
 
 ## `exceptions` (planned for 0.2)
 
@@ -237,8 +237,8 @@ All codes below are built in 0.1.0 and listed in the [error catalogue](https://g
 | `DEFAULT_SCHEME_MISSING` | `naming.default` is not a scheme name. |
 | `INVALID_TEMPLATE` | A template lacks a year or index placeholder, or has an unknown or misplaced placeholder or unbalanced braces. |
 | `CENTURY_PIVOT_MISSING` | A two-digit year template has no `century_pivot`. |
-| `YEAR_NUMBER_COLLISION` | A scheme gives two fiscal years the same number, or skips one. |
-| `MAJORITY_TIE` | A `majority` scheme meets a year split evenly between two calendar years. |
+| `YEAR_NUMBER_COLLISION` | A scheme gives two fiscal years the same number, or skips one. From 0.2, a skip at a change of rule is allowed, and a number that does not increase across a change is this error ([ADR-0032](ADR-0032-year-rule-history-and-transitions)). |
+| `MAJORITY_TIE` | A `majority` scheme meets a year in which no calendar year holds more than half of the days, such as one split evenly between two calendar years. |
 
 The research proposal also lists codes that 0.1.0 does not have: `STUB_WITHOUT_FIXED_YEAR`, `TABLE_NOT_INCREASING`, `EXCEPTIONS_OVERLAP`, `RULE_CONFLICT` and `TEMPLATES_AMBIGUOUS`. `EXCEPTIONS_OVERLAP` is planned for 0.2, together with the new `CHANGE_NOT_ON_BOUNDARY` ([ADR-0032](ADR-0032-year-rule-history-and-transitions)); the others belong to features planned for 0.3 (see [Roadmap](Roadmap)). The proposal's `TEMPLATE_LEVEL_MISSING` is covered in 0.1.0 by `UNKNOWN_FIELD` for an unknown template level. The proposal says older spec versions are upgraded by an `upgrade()` function; 0.1.0 has only version 1 and no `upgrade()`.
 

@@ -25,7 +25,7 @@ In the examples below, a "Do" in quotation marks is real fiscalclock text and li
 | Write `as of <date>` for anything that can change | "Status as of 31 Oct 2026" ([Home](Home)) | "The latest version is 0.1.0." | Evidence rule 2 |
 | Mark illustrative or unverified material where it appears | "It is an example, not a built-in: fiscalclock has no named calendars." ([README](https://github.com/Karthik-beta/fiscalclock/blob/main/README.md#what-a-definition-looks-like)) | An example definition with no label | Evidence rule 4 |
 | Plain verbs | "fiscalclock tells you which fiscal year, quarter, period and week any date falls in" ([README](https://github.com/Karthik-beta/fiscalclock/)) | "fiscalclock empowers teams to leverage fiscal insights" | Evidence rule 5; [personality](Brand-Foundation#personality) |
-| Say what is built and what is planned | "A command-line interface and an MCP server are planned for 0.4.0." ([README](https://github.com/Karthik-beta/fiscalclock/blob/main/README.md#packages)) | "Comes with a CLI and MCP server." | [Glossary](Glossary#project-process): "built" and "planned" |
+| Say what is built and what is planned | "A command-line interface and an MCP server are planned for 0.6.0" ([README](https://github.com/Karthik-beta/fiscalclock/blob/main/README.md#packages)) | "Comes with a CLI and MCP server." | [Glossary](Glossary#project-process): "built" and "planned" |
 
 ## Dates and numbers
 

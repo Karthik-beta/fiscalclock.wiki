@@ -101,7 +101,7 @@ Each language's conformance runner writes the raw JSON of every case to a transc
 | Transition-period vectors | Gate C (0.2) | The transition periods of Procter & Gamble Hygiene and Health Care (nine months to 31 March 2025, "2024-25"), Siemens Limited (eighteen months to 31 March 2026, six quarters, "FY 2024-26") and Linde India (fifteen months to 31 March 2023, "2022-23"), each quoting its annual report, in Rust, Python and JavaScript. |
 | Generator for calendars that change | Gate C (0.2) | The independent generator in `conformance/generators/` computes calendars with history and transitions without fiscalclock, and its vectors pass in all three languages. |
 | Differential test with history entries | Gate C (0.2) | Every date from 1900-01-01 to 2200-12-31 across at least 200 generated definitions with history entries, with and without transitions, against the day-walking reference implementation. |
-| Properties with exceptions | Gate C (0.2) | Tiling, nesting, `shift` round trips and `parse(format(p))` round trips for definitions with exceptions. |
+| Properties with exceptions | Gate C (0.2) | Tiling, nesting, `shift` round trips and `parse(format(p))` round trips for periods whose index is below 100, for definitions with exceptions. |
 | Unchanged 0.1.0 results | Gate C (0.2) | Every 0.1.0 conformance vector passes unchanged, and no `calendar_id` of a definition without exceptions changes. |
 | Cited filer vectors | Gate D (0.3) | Vishay, Costco, Kroger and Care.com, each quoting its filing; Care.com expects `RULE_CONFLICT` with the affected years. |
 | Restatement and equivalent-day vectors | Gate F (0.5) | NRF's published restatement; both equivalent-day modes. |

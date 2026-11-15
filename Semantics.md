@@ -94,12 +94,12 @@ None of the rules in this section is built in 0.1.0. They are designed in the re
 
 ### Calendars that change (planned for 0.2)
 
-This needs no mode: every date it depends on is written in the definition. A definition with `exceptions.history` has a sequence of fiscal years in which the year rule changes on given dates, possibly through one transition year per change ([ADR-0032](ADR-0032-year-rule-history-and-transitions)). Validation rejects a change that does not fall on a year boundary of both the old and the new rule, and never picks a date for the user.
+This needs no mode: every date it depends on is written in the definition. A definition with `exceptions.history` has a sequence of fiscal years in which the year rule changes on given dates, possibly through one transition year per change ([ADR-0032](ADR-0032-year-rule-history-and-transitions)). Validation rejects a change that does not fall on year boundaries of both rules: with a transition, `transition.start` must be a boundary of the old rule and `from` a boundary of the new rule; without one, `from` must be a boundary of both. Validation never picks a date for the user.
 
 - Each fiscal year has its own subdivision, so quarter and period counts can differ from year to year. Siemens Limited's eighteen-month transition has six quarters ([`siemens-india.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/research/filers/siemens-india.md)).
 - Year numbers are consecutive within one rule and may skip only at a change. `period` with a skipped number is `PERIOD_NOT_FOUND`; `shift` moves along the sequence of fiscal years, not by year number.
 - `has_extra_week` is false in every transition.
-- For a definition without `exceptions`, every output is byte-identical to 0.1.0.
+- Every definition that 0.1.0 accepts keeps its meaning, canonical form and `calendar_id`, and every successful output is byte-identical. Definitions that 0.1.0 rejected may now be valid (`exceptions`, `{yy_end}`), and some messages and hints changed (reserved features now name 0.3).
 
 ### Comparable periods (planned for 0.5)
 
