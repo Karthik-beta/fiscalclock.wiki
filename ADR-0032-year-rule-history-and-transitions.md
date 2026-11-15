@@ -8,7 +8,7 @@ Last reviewed: 15 Nov 2026
 
 **Accepted** on 15 Nov 2026 by the maintainer, in the session that planned 0.2.0; the pull request that implements it will be linked here. **Planned for 0.2** ([ADR-0031](ADR-0031-themed-releases)); not built as of 15 Nov 2026. It amends [ADR-0029](ADR-0029-unique-year-numbers-and-majority-naming) (skipped year numbers) and [ADR-0021](ADR-0021-exceptions-and-table-years-release) (the reserved name `exceptions.transitions` is not used). The normative text will be the `exceptions` section of [`spec/definition-v1.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/spec/definition-v1.md) and the matching parts of [`spec/api-v1.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/spec/api-v1.md); where this page and the spec disagree, the spec wins.
 
-Implemented in: pull request to be linked.
+Implemented in: [pull request 79](https://github.com/Karthik-beta/fiscalclock/pull/79).
 
 ## Context
 

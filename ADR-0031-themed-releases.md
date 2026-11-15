@@ -8,7 +8,7 @@ Last reviewed: 15 Nov 2026
 
 **Accepted** on 15 Nov 2026 by the maintainer, in the session that planned 0.2.0; the pull request that implements it will be linked here. It changes the [Roadmap](Roadmap)'s phases and gates, which needs an ADR ([ADR-0001](ADR-0001-record-architecture-decisions)). The format for 0.2.0 is decided separately in [ADR-0032](ADR-0032-year-rule-history-and-transitions). As of 15 Nov 2026 the GitHub [milestones](https://github.com/Karthik-beta/fiscalclock/milestones) still carry the old phase titles and descriptions; the maintainer will rename them.
 
-Implemented in: pull request to be linked.
+Implemented in: [pull request 79](https://github.com/Karthik-beta/fiscalclock/pull/79).
 
 ## Context
 
