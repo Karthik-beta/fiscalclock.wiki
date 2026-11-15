@@ -2,9 +2,9 @@
 
 fiscalclock is one Rust core with thin Python and npm bindings that return the core's JSON unchanged, and this page describes that structure as built in 0.1.0.
 
-Last reviewed: 1 Nov 2026
+Last reviewed: 15 Nov 2026
 
-The decision behind this structure is [ADR-0002](ADR-0002-single-rust-core-with-thin-bindings). The CLI and MCP server are planned for 0.4 and are not built (see [Agents-and-MCP](Agents-and-MCP)).
+The decision behind this structure is [ADR-0002](ADR-0002-single-rust-core-with-thin-bindings). The CLI and MCP server are planned for 0.6 and are not built (see [Agents-and-MCP](Agents-and-MCP)).
 
 ## Overview
 
@@ -45,7 +45,7 @@ All three packages were released at version 0.1.0 on 31 Oct 2026 ([v0.1.0](https
 
 Sources for the table: the wheel matrix in [`release.yml`](https://github.com/Karthik-beta/fiscalclock/blob/main/.github/workflows/release.yml), the exports in [`package.json`](https://github.com/Karthik-beta/fiscalclock/blob/main/bindings/js/package.json), and the package READMEs. The wheel choices follow [ADR-0011](ADR-0011-pyo3-maturin-abi3-and-free-threaded-wheels): [PEP 803](https://peps.python.org/pep-0803/) states that "The Stable ABI is currently not available for free-threaded builds", and its `abi3t` variant targets Python 3.15 (status Final as of 31 Oct 2026). The npm toolchain is [ADR-0020](ADR-0020-npm-build-with-wasm-bindgen). The minimum versions are [ADR-0025](ADR-0025-minimum-supported-versions), and the `msrv` job in [`ci.yml`](https://github.com/Karthik-beta/fiscalclock/blob/main/.github/workflows/ci.yml) builds the core with Rust 1.85.
 
-The core has its own date type and no date-crate dependency ([ADR-0003](ADR-0003-own-date-type)). The proposal's optional `chrono`, `jiff` and `time` conversions are planned for 0.2.
+The core has its own date type and no date-crate dependency ([ADR-0003](ADR-0003-own-date-type)). The proposal's optional `chrono`, `jiff` and `time` conversions are planned for 0.4.
 
 ## The JSON API boundary
 
@@ -101,6 +101,6 @@ Every action is pinned to a full commit SHA, and each job gets only the permissi
 | --- | --- | --- |
 | `crates/core` | Parsing, validation, all arithmetic, labels, the JSON API | I/O, a clock, global state, named calendars |
 | `bindings/python`, `bindings/js` | Type conversion and the JSON pass-through | Calendar arithmetic or validation |
-| `cli` (planned for 0.4) | The command-line interface and MCP server | Logic not reachable through the core's JSON API |
+| `cli` (planned for 0.6) | The command-line interface and MCP server | Logic not reachable through the core's JSON API |
 
 The full map is in [AGENTS.md](https://github.com/Karthik-beta/fiscalclock/blob/main/AGENTS.md).

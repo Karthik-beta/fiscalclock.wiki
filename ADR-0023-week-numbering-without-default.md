@@ -1,8 +1,8 @@
 # ADR-0023: Week numbering has no default; 0.1.0 supports contains_start only
 
-`week.numbering` is required in every definition, and 0.1.0 implements only `contains_start`, with `first_full` reserved for 0.2.
+`week.numbering` is required in every definition, and 0.1.0 implements only `contains_start`, with `first_full` reserved for 0.3.
 
-Last reviewed: 31 Oct 2026
+Last reviewed: 15 Nov 2026
 
 ## Status
 
@@ -51,7 +51,7 @@ Pros:
 
 Cons:
 
-- Users whose organisation uses full weeks cannot use week numbers in fixed-date years until 0.2.
+- Users whose organisation uses full weeks cannot use week numbers in fixed-date years until 0.3.
 - Even week-based definitions must write `"numbering": "contains_start"`, although there is only one meaningful rule for them.
 
 ## Decision
@@ -75,7 +75,7 @@ Good:
 Bad:
 
 - In fixed-date years, `week` children of a quarter or period are `LEVEL_NOT_NESTED`, because weeks cross month boundaries there.
-- `first_full` users wait for 0.2.
+- `first_full` users wait for 0.3 (0.2 until [ADR-0031](ADR-0031-themed-releases)).
 
 ## Links
 

@@ -1,18 +1,18 @@
 # Roadmap
 
-fiscalclock is built in six phases, and each of the first five ends at a gate: a list of checks that must all pass before the next release is published. The gates measure correctness evidence, not feature counts. No dates are set.
+fiscalclock is built in eight phases, Phase 0 to Phase 7, and each of the first seven ends at a gate: a list of checks that must all pass before the next release is published. Each release from 0.2.0 has one theme. The gates measure correctness evidence, not feature counts. No dates are set.
 
-Last reviewed: 1 Nov 2026
+Last reviewed: 15 Nov 2026
 
-**Status of this page: Proposed.** The research proposal described six phases and five gates but did not include their content. The maintainer asked for this roadmap to be drafted so that 0.1.0 could be built and published, and it will be revised after 0.1.0 ships. Changes to a gate need an ADR (see [ADR-0001](ADR-0001-record-architecture-decisions)).
+**Status of this page: Proposed.** The research proposal described six phases and five gates but did not include their content. The maintainer asked for this roadmap to be drafted so that 0.1.0 could be built and published, and it will be revised after 0.1.0 ships. Changes to a gate need an ADR (see [ADR-0001](ADR-0001-record-architecture-decisions)). [ADR-0031](ADR-0031-themed-releases) (Accepted by the maintainer on 15 Nov 2026) split the old Phase 2 into three themed releases, set Gate C, and moved the later phases back by two numbers.
 
-Each phase has a [milestone](https://github.com/Karthik-beta/fiscalclock/milestones) with the same title, whose description is this page's theme and closing gate. Issues are tracked on the [fiscalclock Roadmap project](https://github.com/users/Karthik-beta/projects/6). As of 31 Oct 2026 the project is not yet public, so the project link works only for the maintainer. Terms follow the [Glossary](Glossary).
+Each phase has a [milestone](https://github.com/Karthik-beta/fiscalclock/milestones) with the same title, whose description is this page's theme and closing gate. As of 15 Nov 2026 the milestones still carry the titles and descriptions from before ADR-0031; the maintainer will rename them and add the two new ones. Issues are tracked on the [fiscalclock Roadmap project](https://github.com/users/Karthik-beta/projects/6). As of 31 Oct 2026 the project is not yet public, so the project link works only for the maintainer. Terms follow the [Glossary](Glossary).
 
-## Where things stand (1 Nov 2026)
+## Where things stand (15 Nov 2026)
 
-- **Phase 0: Foundations is complete.** Every Gate A check passes on `main`, and the [Phase 0 tracking issue](https://github.com/Karthik-beta/fiscalclock/issues/1) and milestone are closed. The Vishay filing check ([#14](https://github.com/Karthik-beta/fiscalclock/issues/14)) moved to Phase 2, because its vector needs `stub`.
+- **Phase 0: Foundations is complete.** Every Gate A check passes on `main`, and the [Phase 0 tracking issue](https://github.com/Karthik-beta/fiscalclock/issues/1) and milestone are closed. The Vishay filing check ([#14](https://github.com/Karthik-beta/fiscalclock/issues/14)) moved to Phase 2, because its vector needs `stub`; since ADR-0031 it belongs to Phase 3.
 - **Phase 1: v0.1 is complete.** Every Gate B check passes, and the [Phase 1 tracking issue](https://github.com/Karthik-beta/fiscalclock/issues/2) and milestone are closed. 0.1.0 was released on 31 Oct 2026 ([v0.1.0](https://github.com/Karthik-beta/fiscalclock/releases/tag/v0.1.0)) to crates.io, PyPI and npm, and all three registries now use trusted publishing.
-- **Phase 2: v0.2 is next.**
+- **Phase 2: v0.2 is next.** Its theme is calendars that change: a definition whose year rule changes on a date, with an optional transition period, as decided in [ADR-0032](ADR-0032-year-rule-history-and-transitions) (Accepted, 15 Nov 2026). None of it is on `main` as of 15 Nov 2026.
 
 ## Summary
 
@@ -20,10 +20,12 @@ Each phase has a [milestone](https://github.com/Karthik-beta/fiscalclock/milesto
 | --- | --- | --- | --- |
 | Phase 0: Foundations | none | Repository, evidence, spec, conformance format | Gate A |
 | Phase 1: v0.1 | 0.1.0 | Fixed-date and week-based years, labels, date dimension, explain; Rust, Python and npm packages | Gate B |
-| Phase 2: v0.2 | 0.2.0 | Exceptions and table years, anchored periods, range operations, proration, bulk paths | Gate C |
-| Phase 3: v0.3 | 0.3.0 | Comparable periods, equivalent day, cross-calendar mapping | Gate D |
-| Phase 4: v0.4 | 0.4.0 | Agent tooling: CLI, MCP server, `describe`, `infer`, published schema, registry | Gate E |
-| Phase 5: v1.0 | 1.0.0 | Stability: format freeze, second implementation in CI, complete documentation | none |
+| Phase 2: v0.2 | 0.2.0 | Calendars that change: year-rule history with optional transition periods | Gate C |
+| Phase 3: v0.3 | 0.3.0 | Irregular shapes: table years, `stub`, anchored periods, special periods, other extra-week placements, `first_full`, eras, overrides | Gate D |
+| Phase 4: v0.4 | 0.4.0 | Ranges and amounts: range operations, proration, bulk paths, benchmarks, JSON Schema | Gate E |
+| Phase 5: v0.5 | 0.5.0 | Comparable periods, equivalent day, cross-calendar mapping | Gate F |
+| Phase 6: v0.6 | 0.6.0 | Agent tooling: CLI, MCP server, `describe`, `infer`, published schema, registry | Gate G |
+| Phase 7: v1.0 | 1.0.0 | Stability: format freeze, second implementation in CI, complete documentation | none |
 
 ## Phase 0: Foundations
 
@@ -40,7 +42,7 @@ Scope:
 1. CI reruns `research/verification/verify_claims.py` and its output matches the committed output. **Met:** the `verification` job in [`docs.yml`](https://github.com/Karthik-beta/fiscalclock/blob/main/.github/workflows/docs.yml).
 2. Spec version 1 and API version 1 are merged on `main`. **Met:** [`spec/definition-v1.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/spec/definition-v1.md) and [`spec/api-v1.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/spec/api-v1.md).
 3. The conformance vector format is merged, with independently generated vectors for week-based years, NRF 4-5-4, ISO 8601 week years and fixed-date years, and one error vector for every validation code in the catalogue. **Met:** [`conformance/`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/README.md) holds 112 files with 4,070 cases, including error vectors for all 19 validation codes; the same `verification` job checks the vectors against their generators.
-4. Every ADR the 0.1.0 scope depends on has the status Accepted. **Met:** every ADR is Accepted; see [ADR-Index](ADR-Index). ADRs 0022, 0024 and 0027, which concern 0.2 and later, were also Accepted on 1 Nov 2026.
+4. Every ADR the 0.1.0 scope depends on has the status Accepted. **Met:** every ADR is Accepted; see [ADR-Index](ADR-Index). ADRs 0022, 0024 and 0027, which concern later releases, were also Accepted on 1 Nov 2026.
 5. Documentation CI (Markdown lint, link check, British-English spelling, YAML and issue-form schema validation) passes on `main`. **Met:** `docs` run [41222104115](https://github.com/Karthik-beta/fiscalclock/actions/runs/41222104115) on 31 Oct 2026.
 
 ## Phase 1: v0.1
@@ -68,47 +70,85 @@ Out of 0.1.0 scope, and rejected with `UNSUPPORTED_FEATURE` so that no definitio
 
 ## Phase 2: v0.2
 
+Theme: calendars that change. Decided by [ADR-0031](ADR-0031-themed-releases); the format is [ADR-0032](ADR-0032-year-rule-history-and-transitions).
+
 Scope:
 
-- `exceptions` (`overrides`, `history`, `transitions`) and `table` years, subject to [ADR-0021](ADR-0021-exceptions-and-table-years-release) and [ADR-0022](ADR-0022-table-years-with-period-boundaries).
-- `anchored` subdivision (broadcast calendar), `stub` semantics ([ADR-0024](ADR-0024-stub-semantics)), special periods, `extra_week.standalone` and `by_year`, `first_full` numbering, eras, `TEMPLATES_AMBIGUOUS` and `RULE_CONFLICT` validation.
+- `exceptions.history`: entries that change the year rule and subdivision on a date, each with an optional transition period between the old and the new rule, and its own subdivision.
+- The validation codes `EXCEPTIONS_OVERLAP` and `CHANGE_NOT_ON_BOUNDARY`, and transition checks under the existing codes.
+- Year numbers that may skip only at a change, as Siemens Limited's do ([ADR-0032](ADR-0032-year-rule-history-and-transitions), amending [ADR-0029](ADR-0029-unique-year-numbers-and-majority-naming)).
+- The label placeholder `{yy_end}`.
+- Every operation working across a change, with outputs in their 0.1.0 shape, and byte-identical output for definitions without `exceptions`.
+
+Everything else reserved in 0.1.0, `exceptions.overrides` included, stays rejected with `UNSUPPORTED_FEATURE`; only the release named in the hint changes.
+
+**Gate C** (all must pass before 0.2.0 is published):
+
+1. Cited conformance vectors pass in Rust, Python and JavaScript for the transition periods of Procter & Gamble Hygiene and Health Care (nine months, 1 July 2024 to 31 March 2025, "2024-25"), Siemens Limited (eighteen months, 1 October 2024 to 31 March 2026, six quarters, "FY 2024-26") and Linde India (fifteen months, 1 January 2022 to 31 March 2023, "2022-23"), each quoting its annual report ([`research/filers/`](https://github.com/Karthik-beta/fiscalclock/tree/main/research/filers)).
+2. The independent generator in [`conformance/generators/`](https://github.com/Karthik-beta/fiscalclock/tree/main/conformance/generators) computes calendars with history and transitions without fiscalclock, and its vectors pass in all three languages.
+3. The differential test against the day-walking reference implementation passes for every date from 1900-01-01 to 2200-12-31 across at least 200 generated definitions with history entries, with and without transitions.
+4. Property tests pass for definitions with exceptions: tiling, nesting, `shift(n).shift(-n)` round trips and `parse(format(p))` round trips.
+5. Every 0.1.0 conformance vector passes unchanged, and no `calendar_id` of a definition without exceptions changes.
+6. All Gate B checks still pass.
+
+## Phase 3: v0.3
+
+Theme: irregular shapes ([ADR-0031](ADR-0031-themed-releases)).
+
+Scope:
+
+- `table` years and the `table` subdivision ([ADR-0022](ADR-0022-table-years-with-period-boundaries)). With them, `year_number: "table"` becomes `INVALID_VALUE`, as ADR-0022 decides.
+- `stub` semantics ([ADR-0024](ADR-0024-stub-semantics)), the `anchored` subdivision (broadcast calendar), special periods, `extra_week.standalone` and `by_year`, `first_full` week numbering and eras.
+- `exceptions.overrides`.
+- `RULE_CONFLICT` and `TEMPLATES_AMBIGUOUS` validation.
+
+**Gate D**:
+
+1. Cited conformance vectors pass for Vishay, Costco, Kroger and Care.com, each quoting its filing; the Care.com vector expects `RULE_CONFLICT` with the affected years.
+2. The definition parser and label parser have been fuzzed for at least 24 CPU hours in total with no panic, hang or unbounded allocation.
+3. All earlier gate checks still pass.
+
+## Phase 4: v0.4
+
+Theme: ranges and amounts ([ADR-0031](ADR-0031-themed-releases)).
+
+Scope:
+
 - Range operations: periods overlapping a range, period-to-date ranges, trailing N periods.
 - Proration: `split` with a required basis and `allocate` by largest remainder.
 - Bulk paths: the Arrow PyCapsule Interface in Python and typed arrays in JavaScript; optional `chrono`, `jiff` and `time` conversions in Rust.
 - Benchmarks per binding for single-date latency and million-date throughput.
 - The JSON Schema for definitions generated from the Rust types ([ADR-0009](ADR-0009-json-schema-from-rust-types)), with every conformance vector's definition validated against it.
 
-**Gate C**:
+**Gate E**:
 
-1. Cited conformance vectors pass for the transition periods of Procter & Gamble Hygiene and Health Care (nine months to 31 March 2025), Siemens Limited (18 months to 31 March 2026, labelled "FY 2024-26") and Linde India (15 months to 31 March 2023), and for Vishay, Costco, Kroger and Care.com, each quoting its filing; the Care.com vector expects `RULE_CONFLICT` with the affected years.
-2. Proration properties pass in every binding: shares sum to exactly 1, allocated amounts sum to the input.
-3. The definition parser and label parser have been fuzzed for at least 24 CPU hours in total with no panic, hang or unbounded allocation.
-4. All Gate B checks still pass.
+1. Proration properties pass in every binding: shares sum to exactly 1, allocated amounts sum to the input.
+2. All earlier gate checks still pass.
 
-## Phase 3: v0.3
+## Phase 5: v0.5
 
-Scope: `comparable` (fiscal, truncated and restated modes with a stated target year), `equivalent_day` (`same_position` and `same_weekday`, no default; `same_date` for fixed-date years), and cross-calendar `map`.
+Scope: `comparable` (fiscal, truncated and restated modes with a stated target year), `equivalent_day` (`same_position` and `same_weekday`, no default; `same_date` for fixed-date years), and cross-calendar `map`. This was Phase 3 until [ADR-0031](ADR-0031-themed-releases).
 
-**Gate D**:
+**Gate F**:
 
 1. Restated-view vectors reproduce NRF's published restatement for every 53-week year from 2009 to 2028 that NRF documents.
 2. Equivalent-day vectors cover both modes, including `NO_COUNTERPART` for week 53 under `same_position`.
 3. Mapping vectors cover calendars with different year types and confirm that overlap days sum to the period's length.
 4. All earlier gate checks still pass.
 
-## Phase 4: v0.4
+## Phase 6: v0.6
 
-Scope: the CLI and the MCP server (shipped through the npm and PyPI packages), `describe`, `infer`, the JSON Schema published at a versioned URL, `llms.txt`, the definition registry in a separate repository ([ADR-0027](ADR-0027-registry-location-and-reviewers)), the `fiscalyear` compatibility module and a pandas accessor. The gap analysis put the compatibility module in v0.1, while the proposal gives it no release (contradiction D7); placing it in Phase 4 is this page's proposal.
+Scope: the CLI and the MCP server (shipped through the npm and PyPI packages), `describe`, `infer`, the JSON Schema published at a versioned URL, `llms.txt`, the definition registry in a separate repository ([ADR-0027](ADR-0027-registry-location-and-reviewers)), the `fiscalyear` compatibility module and a pandas accessor. The gap analysis put the compatibility module in v0.1, while the proposal gives it no release (contradiction D7); placing it in this phase is this page's proposal. This was Phase 4 until [ADR-0031](ADR-0031-themed-releases).
 
-**Gate E**:
+**Gate G**:
 
 1. The MCP server passes the conformance checks of the MCP specification revision current at release, and every tool's output validates against its output schema.
 2. `infer` ranks the correct definition first for every registry entry, given that entry's reported period end dates.
 3. Every conformance vector's definition validates against the published JSON Schema.
 4. All earlier gate checks still pass.
 
-## Phase 5: v1.0
+## Phase 7: v1.0
 
-Scope: freeze spec version 1 and API version 1; run a second implementation (ThreeTen-Extra's AccountingChronology) as a differential test in CI; complete the user documentation and cookbook; security review of the parsers.
+Scope: freeze spec version 1 and API version 1; run a second implementation (ThreeTen-Extra's AccountingChronology) as a differential test in CI; complete the user documentation and cookbook; security review of the parsers. This was Phase 5 until [ADR-0031](ADR-0031-themed-releases).
 
-There is no gate after Phase 5; 1.0.0 is published when every earlier gate check passes and the maintainers agree, through an ADR, that the format can be frozen.
+There is no gate after Phase 7; 1.0.0 is published when every earlier gate check passes and the maintainers agree, through an ADR, that the format can be frozen.

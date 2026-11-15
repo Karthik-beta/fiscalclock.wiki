@@ -2,7 +2,7 @@
 
 Every public function that takes a date accepts only a civil date, with no time or zone, and every binding rejects timestamps with `TIMESTAMP_REJECTED`.
 
-Last reviewed: 31 Oct 2026
+Last reviewed: 15 Nov 2026
 
 ## Status
 
@@ -79,7 +79,7 @@ Good:
 Bad:
 
 - The zone-aware helper (`fromInstant(date, zone)` in the proposal) is not built in 0.1.0, so users convert timestamps with their own tools. Its release is not yet scheduled on the [Roadmap](Roadmap); this is an open question.
-- Accepting chrono, jiff or time dates in Rust waits on the optional conversions planned for 0.2 ([ADR-0003](ADR-0003-own-date-type)).
+- Accepting chrono, jiff or time dates in Rust waits on the optional conversions planned for 0.4 ([ADR-0003](ADR-0003-own-date-type)).
 
 ## Links
 

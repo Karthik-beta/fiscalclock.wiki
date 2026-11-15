@@ -2,7 +2,7 @@
 
 A fiscalclock calendar is one JSON definition made of five independent blocks, and this page explains each field, the validation codes and four worked definitions.
 
-Last reviewed: 1 Nov 2026
+Last reviewed: 15 Nov 2026
 
 The normative text is [`spec/definition-v1.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/spec/definition-v1.md). This page explains it and adds the history behind it. Where the two disagree, the spec wins; please report the difference through the documentation issue form linked in the footer.
 
@@ -11,7 +11,7 @@ The normative text is [`spec/definition-v1.md`](https://github.com/Karthik-beta/
 | Part | Status |
 | --- | --- |
 | `year` types `fixed_date` and `week_based`; `calendar_months` and `week_pattern` subdivisions; the `week` block with `contains_start`; naming schemes with `start`, `end` and `majority` | **Built in 0.1.0.** |
-| `table` years, `anchored` subdivision, `stub`, special periods, other extra-week placements, `first_full` numbering, eras, `exceptions` | **Planned for 0.2.** Rejected today with `UNSUPPORTED_FEATURE`, so a definition is never silently misread. |
+| `table` years, `anchored` subdivision, `stub`, special periods, other extra-week placements, `first_full` numbering, eras, `exceptions.overrides` | **Planned for 0.3** ([ADR-0031](ADR-0031-themed-releases)). Rejected today with `UNSUPPORTED_FEATURE`, so a definition is never silently misread. |
 
 The decision to keep the blocks separate is [ADR-0005](ADR-0005-independent-definition-blocks). The decision to have no built-in calendars is [ADR-0004](ADR-0004-calendar-as-data-no-presets).
 
@@ -56,7 +56,7 @@ A start day of 29 to 31 without `short_month` gives `SHORT_MONTH_POLICY_MISSING`
 
 The anchor has no weekday field. The qualifying weekday for `edge: "end"` is the day before `week.starts_on`, and for `edge: "start"` it is `week.starts_on` itself ([ADR-0028](ADR-0028-anchor-weekday-from-week-start)). The `last` and `nearest` rules follow the two 52-53-week rules in [IRS Publication 538](https://www.irs.gov/publications/p538); `first` and `edge: "start"` are fiscalclock's generalisation.
 
-### Table years (planned for 0.2)
+### Table years (planned for 0.3)
 
 `type: "table"` will list year boundaries explicitly, for calendars that follow no rule. It is designed but not built ([ADR-0021](ADR-0021-exceptions-and-table-years-release)). [ADR-0022](ADR-0022-table-years-with-period-boundaries) (Accepted, 1 Nov 2026) decides the shape: `boundaries` is a list of dates, year numbers come from `naming`, and period boundaries that follow no rule go in a planned `subdivision.type: "table"`.
 
@@ -65,7 +65,7 @@ The anchor has no weekday field. The qualifying weekday for `edge: "end"` is the
 | Field | Required | Meaning |
 | --- | --- | --- |
 | `starts_on` | yes | First day of every week at every level. |
-| `numbering` | yes | `contains_start` in 0.1.0. `first_full` is reserved for 0.2. |
+| `numbering` | yes | `contains_start` in 0.1.0. `first_full` is reserved for 0.3. |
 
 `numbering` has no default ([ADR-0023](ADR-0023-week-numbering-without-default)).
 
@@ -108,11 +108,11 @@ Each scheme:
 
 | Field | Required | Meaning |
 | --- | --- | --- |
-| `year_number` | yes | `start`, `end` or `majority`: the calendar year of the fiscal year's first day, of its last day, or that holds more than half its days. `table` is reserved for 0.2. |
+| `year_number` | yes | `start`, `end` or `majority`: the calendar year of the fiscal year's first day, of its last day, or that holds more than half its days. `table` is reserved for 0.3. |
 | `offset` | no, default 0 | Added to the year number, between -1,000,000,000 and 1,000,000,000. |
 | `century_pivot` | when a template uses `{yy}` without `{yyyy}` | Resolves two-digit years when parsing. Missing gives `CENTURY_PIVOT_MISSING`. |
 | `templates` | yes | Label templates keyed by `year`, `quarter`, `period` and `week`. At least one. |
-| `eras` | no | Reserved for 0.2. |
+| `eras` | no | Reserved for 0.3. |
 
 `year_number` has no default ([ADR-0029](ADR-0029-unique-year-numbers-and-majority-naming)). Templates use the placeholders `{yyyy}`, `{yy}`, `{yy_next}`, `{q}`, `{pp}` and `{ww}`. Every template must contain a year placeholder, and a quarter, period or week template must contain its index placeholder; otherwise `INVALID_TEMPLATE`.
 
@@ -154,13 +154,13 @@ The research proposal also lists codes that 0.1.0 does not have: `STUB_WITHOUT_F
 
 | Field or value | Planned release |
 | --- | --- |
-| `year.type: "table"` | 0.2 |
-| `subdivision.type: "anchored"` (the broadcast calendar shape) | 0.2 |
-| `subdivision.stub` | 0.2, as decided in [ADR-0024](ADR-0024-stub-semantics) |
-| `subdivision.special_periods` | 0.2 |
-| `extra_week.standalone`, `extra_week.by_year` | 0.2 |
-| `week.numbering: "first_full"` | 0.2 |
-| `year_number: "table"`, `eras` | 0.2 |
+| `year.type: "table"` | 0.3 |
+| `subdivision.type: "anchored"` (the broadcast calendar shape) | 0.3 |
+| `subdivision.stub` | 0.3, as decided in [ADR-0024](ADR-0024-stub-semantics) |
+| `subdivision.special_periods` | 0.3 |
+| `extra_week.standalone`, `extra_week.by_year` | 0.3 |
+| `week.numbering: "first_full"` | 0.3 |
+| `year_number: "table"`, `eras` | 0.3; `year_number: "table"` then becomes `INVALID_VALUE` ([ADR-0022](ADR-0022-table-years-with-period-boundaries)) |
 | `exceptions` (`overrides`, `history`, `transitions`) | 0.2 |
 
 ## Worked definitions
@@ -255,9 +255,9 @@ A year that starts on 1 April and is named by its start year, as in "FY 2025-26"
 
 ### Examples from the proposal that 0.1.0 cannot express
 
-- **Vishay** (a 31 December year with 13-week quarters) needs `stub`, reserved for 0.2. The proposal's Q1 anchor, the Saturday nearest 31 March, is **illustrative**: the filing does not name it. Vishay's reported Q1 ends of 1 Apr 2023 and 30 Mar 2024 are consistent with it (recorded on the [Evidence](Evidence) page), but the definition has not been checked against every reported quarter end.
+- **Vishay** (a 31 December year with 13-week quarters) needs `stub`, reserved for 0.3. The proposal's Q1 anchor, the Saturday nearest 31 March, is **illustrative**: the filing does not name it. Vishay's reported Q1 ends of 1 Apr 2023 and 30 Mar 2024 are consistent with it (recorded on the [Evidence](Evidence) page), but the definition has not been checked against every reported quarter end.
 - **Nepal** needs `table` years. The boundary dates in the proposal are **illustrative**, and the proposal itself says to fill them from an official Bikram Sambat converter. The source for "16, 17 or 18 July" is a user forum comment and is unverified.
-- **The broadcast calendar** needs the `anchored` subdivision, planned for 0.2. Its month and quarter lengths are reproduced by checks C10 to C14.
+- **The broadcast calendar** needs the `anchored` subdivision, planned for 0.3. Its month and quarter lengths are reproduced by checks C10 to C14.
 
 ## Contradictions in the source documents and how spec version 1 resolved them
 
@@ -265,11 +265,11 @@ The research proposal and the gap analysis contradict each other, or themselves,
 
 | # | Contradiction | Resolution in spec version 1 |
 | --- | --- | --- |
-| D1 | `stub` is `first_and_last` in the block table but `{ "anchor": {...} }` in the Vishay example. | Resolved by [ADR-0024](ADR-0024-stub-semantics) (Accepted, 1 Nov 2026): `stub` has a required `anchor` and `absorb: "first_and_last"`. Still reserved and rejected in 0.1.0; planned for 0.2. |
-| D2 | The Nepal example uses `year_number: "table"` and `boundaries[].number`, which the block table does not define. | Resolved by [ADR-0022](ADR-0022-table-years-with-period-boundaries) (Accepted, 1 Nov 2026): `boundaries` is a list of dates and `year_number: "table"` is dropped; numbers come from `naming` and `offset`. Planned for 0.2. |
+| D1 | `stub` is `first_and_last` in the block table but `{ "anchor": {...} }` in the Vishay example. | Resolved by [ADR-0024](ADR-0024-stub-semantics) (Accepted, 1 Nov 2026): `stub` has a required `anchor` and `absorb: "first_and_last"`. Still reserved and rejected in 0.1.0; planned for 0.3. |
+| D2 | The Nepal example uses `year_number: "table"` and `boundaries[].number`, which the block table does not define. | Resolved by [ADR-0022](ADR-0022-table-years-with-period-boundaries) (Accepted, 1 Nov 2026): `boundaries` is a list of dates and `year_number: "table"` is dropped; numbers come from `naming` and `offset`. Planned for 0.3. |
 | D3 | The anchor has no weekday field, and the proposal never says which weekday the year ends on. | Resolved: the weekday derives from `week.starts_on` ([ADR-0028](ADR-0028-anchor-weekday-from-week-start)). |
 | D4 | What a `week_pattern` sums to inside a fixed-date year is unspecified. | Resolved for 0.1.0: that combination needs `stub`, so it is rejected with `UNSUPPORTED_COMBINATION`. |
 | D9 | The gap analysis says `is_long`; the proposal says `has_extra_week`. | `has_extra_week` is the output name (see [Glossary](Glossary)). |
-| D12 | Whether `anchored` and `special_periods` are in v0.1 is unclear. | Both are reserved for 0.2 and rejected in 0.1.0. |
+| D12 | Whether `anchored` and `special_periods` are in v0.1 is unclear. | Both are reserved for 0.3 and rejected in 0.1.0. |
 
 Spec version 1 also narrows the proposal in two places. The proposal allows `anchor.day` 1 to 31; the spec allows 1 to 28 or `"last"`, because days 29 to 31 do not exist in every month. The proposal says any subdivision works inside any year type; in 0.1.0 `calendar_months` needs a fixed-date year and `week_pattern` needs a week-based year.

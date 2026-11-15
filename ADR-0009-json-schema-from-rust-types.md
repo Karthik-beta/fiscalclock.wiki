@@ -2,11 +2,11 @@
 
 The JSON Schema for definitions and outputs will be generated from the core's Rust types, not written by hand, and every conformance vector's definition will be validated against it.
 
-Last reviewed: 31 Oct 2026
+Last reviewed: 15 Nov 2026
 
 ## Status
 
-**Accepted** on 31 Oct 2026. Decided by the research documents: the research proposal ("Built for AI agents") and the gap analysis ("Schema drift"). **Implementation planned for 0.2** on the [Roadmap](Roadmap); publication at a versioned URL is planned for 0.4. **Not built in 0.1.0.**
+**Accepted** on 31 Oct 2026. Decided by the research documents: the research proposal ("Built for AI agents") and the gap analysis ("Schema drift"). **Implementation planned for 0.4** on the [Roadmap](Roadmap); publication at a versioned URL is planned for 0.6 (0.2 and 0.4 until [ADR-0031](ADR-0031-themed-releases)). **Not built in 0.1.0.**
 
 ## Context
 
@@ -62,7 +62,7 @@ Option 2. The schema is generated from the core's types and checked against ever
 Good:
 
 - The schema cannot silently drift from the core.
-- Gate E on the [Roadmap](Roadmap) requires every vector's definition to validate against the published schema.
+- Gate G on the [Roadmap](Roadmap) requires every vector's definition to validate against the published schema.
 
 Bad:
 

@@ -2,7 +2,7 @@
 
 fiscalclock's results are checked by several independent methods whose expected values never come from fiscalclock itself, and this page lists what runs today and what is planned.
 
-Last reviewed: 31 Oct 2026
+Last reviewed: 15 Nov 2026
 
 The rules behind this page are in [AGENTS.md](https://github.com/Karthik-beta/fiscalclock/blob/main/AGENTS.md) ("Correctness workflow"). Every check marked **built** runs in CI on every pull request; the workflows are [`ci.yml`](https://github.com/Karthik-beta/fiscalclock/blob/main/.github/workflows/ci.yml) and [`docs.yml`](https://github.com/Karthik-beta/fiscalclock/blob/main/.github/workflows/docs.yml).
 
@@ -18,8 +18,8 @@ The rules behind this page are in [AGENTS.md](https://github.com/Karthik-beta/fi
 | Cross-binding byte identity | Built | Any binding or platform returning different JSON |
 | Timestamp rejection tests | Built | A binding accepting a timestamp as a date |
 | Claim verification script | Built | A date-arithmetic claim in the documents that does not hold |
-| Fuzzing | Planned, Gate C | Panics, hangs or unbounded allocation on malformed input |
-| Benchmarks | Planned, 0.2 | An unmeasured performance claim |
+| Fuzzing | Planned, Gate D | Panics, hangs or unbounded allocation on malformed input |
+| Benchmarks | Planned, 0.4 | An unmeasured performance claim |
 | Second implementation | Planned, 1.0 | Errors shared by fiscalclock and its own generators |
 
 ## Built in 0.1.0
@@ -47,7 +47,7 @@ An oracle is an independent source of expected results.
 | --- | --- | --- |
 | ISO 8601 week dates (Python `date.isocalendar()`) | Built | [`iso-week-year.json`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/vectors/oracle/iso-week-year.json) locates 28 December and 4 January for every year from 1600 to 2399; check C15 compares year bounds for the same 800 years. |
 | NRF published calendar | Built | [`nrf-53-week-years.json`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/vectors/cited/nrf-53-week-years.json), citing [NRF](https://nrf.com/resources/4-5-4-calendar). |
-| SEC filings | Partly built | Apple only. Vishay, Costco, Kroger and Care.com vectors are planned for Gate C. |
+| SEC filings | Partly built | Apple only. Vishay, Costco, Kroger and Care.com vectors are planned for Gate D. |
 | Independent Python generator | Built | [`fiscal_oracle.py`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/generators/fiscal_oracle.py) recomputes week-based and fixed-date calendars without sharing code with the core. |
 | pandas `FY5253`, `fiscalyear`, broadcast calendar | Planned | Named as oracles in the research proposal; not yet wired in. |
 | ThreeTen-Extra AccountingChronology | Planned, 1.0 | See "Second implementation" below. |
@@ -68,7 +68,7 @@ The reference stays slow and obvious and shares no code with the core's boundary
 - **Round trips:** `shift(n)` then `shift(-n)` returns the same period, for `n` from -120 to 120; `parse(format(p))` returns `p`.
 - **Week-based rules only:** every year has 364 or 371 days, `has_extra_week` is true exactly for 371-day years, and any 400 consecutive years hold exactly 71 long years.
 
-The 364/371 and 400-year properties hold only for rule-only week-based definitions, because 400 Gregorian years are exactly 20,871 weeks (checks C01 and C02). They will not apply to definitions with exceptions or table years when those arrive in 0.2; such definitions will be tested for tiling and agreement with their listed boundaries instead.
+The 364/371 and 400-year properties hold only for rule-only week-based definitions, because 400 Gregorian years are exactly 20,871 weeks (checks C01 and C02). They will not apply to definitions with exceptions (planned for 0.2) or table years (planned for 0.3). Gate C tests definitions with exceptions for tiling, nesting and round trips instead, and table years will be tested for tiling and agreement with their listed boundaries.
 
 The proposal also plans the same properties in Hypothesis (Python) and fast-check (JavaScript). In 0.1.0 the property tests run in Rust only; the bindings are covered by the conformance vectors and byte identity.
 
@@ -95,10 +95,15 @@ Each language's conformance runner writes the raw JSON of every case to a transc
 
 | Method | Planned for | Plan |
 | --- | --- | --- |
-| Fuzzing | Gate C (0.2) | The definition parser and label parser fuzzed with cargo-fuzz for at least 24 CPU hours in total, with no panic, hang or unbounded allocation. Today the test suite feeds malformed input to every operation and checks that it never panics ([core README](https://github.com/Karthik-beta/fiscalclock/blob/main/crates/core/README.md)), but that is not fuzzing. |
-| Benchmarks | 0.2 | Single-date latency and million-date throughput per binding, so the claim that the bulk path is faster is measured rather than assumed. |
-| Proration properties | Gate C (0.2) | Shares sum to exactly 1; allocated amounts sum to the input, in every binding. |
-| Cited filer vectors | Gate C (0.2) | The transition periods of Procter & Gamble Hygiene and Health Care, Siemens Limited and Linde India, and Vishay, Costco, Kroger and Care.com, each quoting its filing; Care.com expects `RULE_CONFLICT` with the affected years. |
-| Restatement and equivalent-day vectors | Gate D (0.3) | NRF's published restatement; both equivalent-day modes. |
-| Schema validation of every vector | 0.2 and Gate E | Every vector's definition validates against the JSON Schema generated from the Rust types. |
+| Fuzzing | Gate D (0.3) | The definition parser and label parser fuzzed with cargo-fuzz for at least 24 CPU hours in total, with no panic, hang or unbounded allocation. Today the test suite feeds malformed input to every operation and checks that it never panics ([core README](https://github.com/Karthik-beta/fiscalclock/blob/main/crates/core/README.md)), but that is not fuzzing. |
+| Benchmarks | 0.4 | Single-date latency and million-date throughput per binding, so the claim that the bulk path is faster is measured rather than assumed. |
+| Proration properties | Gate E (0.4) | Shares sum to exactly 1; allocated amounts sum to the input, in every binding. |
+| Transition-period vectors | Gate C (0.2) | The transition periods of Procter & Gamble Hygiene and Health Care (nine months to 31 March 2025, "2024-25"), Siemens Limited (eighteen months to 31 March 2026, six quarters, "FY 2024-26") and Linde India (fifteen months to 31 March 2023, "2022-23"), each quoting its annual report, in Rust, Python and JavaScript. |
+| Generator for calendars that change | Gate C (0.2) | The independent generator in `conformance/generators/` computes calendars with history and transitions without fiscalclock, and its vectors pass in all three languages. |
+| Differential test with history entries | Gate C (0.2) | Every date from 1900-01-01 to 2200-12-31 across at least 200 generated definitions with history entries, with and without transitions, against the day-walking reference implementation. |
+| Properties with exceptions | Gate C (0.2) | Tiling, nesting, `shift` round trips and `parse(format(p))` round trips for definitions with exceptions. |
+| Unchanged 0.1.0 results | Gate C (0.2) | Every 0.1.0 conformance vector passes unchanged, and no `calendar_id` of a definition without exceptions changes. |
+| Cited filer vectors | Gate D (0.3) | Vishay, Costco, Kroger and Care.com, each quoting its filing; Care.com expects `RULE_CONFLICT` with the affected years. |
+| Restatement and equivalent-day vectors | Gate F (0.5) | NRF's published restatement; both equivalent-day modes. |
+| Schema validation of every vector | 0.4 and Gate G (0.6) | Every vector's definition validates against the JSON Schema generated from the Rust types. |
 | Second implementation | 1.0 | ThreeTen-Extra's AccountingChronology run as a differential test in CI. |

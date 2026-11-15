@@ -2,11 +2,11 @@
 
 `equivalent_day` takes a required named mode and `split` takes a required proration basis, with no default for either.
 
-Last reviewed: 31 Oct 2026
+Last reviewed: 15 Nov 2026
 
 ## Status
 
-**Accepted** on 31 Oct 2026. Decided by the research documents: design principle 5 and "Semantics in detail" in the research proposal, and finding 4 of the gap analysis. **Proration is planned for 0.2 and equivalent day for 0.3** on the [Roadmap](Roadmap). **Neither is built in 0.1.0.**
+**Accepted** on 31 Oct 2026. Decided by the research documents: design principle 5 and "Semantics in detail" in the research proposal, and finding 4 of the gap analysis. **Proration is planned for 0.4 and equivalent day for 0.5** on the [Roadmap](Roadmap) (0.2 and 0.3 until [ADR-0031](ADR-0031-themed-releases)). **Neither is built in 0.1.0.**
 
 ## Context
 
@@ -63,7 +63,7 @@ The planned modes, from the proposal:
 
 Business-day bases are out of scope ([ADR-0015](ADR-0015-scope-boundaries)).
 
-**Contradiction D6.** The gap analysis puts `equivalent_day` in v0.1; the proposal's feature table puts it in v0.3. The roadmap follows the proposal, which is the source of truth, so equivalent day is planned for 0.3. This is a choice between the two documents, recorded here, not a silent resolution.
+**Contradiction D6.** The gap analysis puts `equivalent_day` in v0.1; the proposal's feature table puts it in v0.3. The roadmap follows the proposal, which is the source of truth, so equivalent day was planned for 0.3, after proration; [ADR-0031](ADR-0031-themed-releases) renumbered that release 0.5 without changing the order. This is a choice between the two documents, recorded here, not a silent resolution.
 
 ## Consequences
 

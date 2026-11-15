@@ -2,11 +2,11 @@
 
 Every calendar is a JSON definition the user supplies, no package names a calendar in its API, and cited real-world definitions are planned for a separate registry.
 
-Last reviewed: 1 Nov 2026
+Last reviewed: 15 Nov 2026
 
 ## Status
 
-**Accepted** on 31 Oct 2026. Decided by the research documents: design principle 1 of the research proposal, and finding 10 of the gap analysis, which adds the separate registry. **The no-presets rule is built in 0.1.0. The registry is planned for 0.4**, and [ADR-0027](ADR-0027-registry-location-and-reviewers) (Accepted, 1 Nov 2026) decides where it lives.
+**Accepted** on 31 Oct 2026. Decided by the research documents: design principle 1 of the research proposal, and finding 10 of the gap analysis, which adds the separate registry. **The no-presets rule is built in 0.1.0. The registry is planned for 0.6** (0.4 until [ADR-0031](ADR-0031-themed-releases)), and [ADR-0027](ADR-0027-registry-location-and-reviewers) (Accepted, 1 Nov 2026) decides where it lives.
 
 ## Context
 
@@ -72,7 +72,7 @@ Good:
 
 Bad:
 
-- Until the registry exists (planned for 0.4), users find definitions only in the documentation and the vectors.
+- Until the registry exists (planned for 0.6), users find definitions only in the documentation and the vectors.
 - Registry entries must be reviewed against filings, which needs reviewers; [ADR-0027](ADR-0027-registry-location-and-reviewers) is still open.
 
 ## Links

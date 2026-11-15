@@ -4,7 +4,7 @@
 
 This page sets out why fiscalclock's identity exists, who it serves, how it should feel, where it stands among other tools, and the one idea the whole identity is built on.
 
-Last reviewed: 1 Nov 2026
+Last reviewed: 15 Nov 2026
 
 ## What this is and why it matters
 
@@ -69,7 +69,7 @@ Every fiscalclock period is a **half-open interval**, written `[start, end_exclu
 | Neutral surfaces with one teal accent | Gradients, glows, shadows or a rainbow of colours | [DD-013](Design-Decisions), [DD-019](Design-Decisions) |
 | Evidence first: counts, commands, sources and review dates | Superlatives, logo walls or hero statistics without a citation | [trust research](https://github.com/Karthik-beta/fiscalclock/blob/main/design/research/trust-and-credibility.md#the-rules-in-one-table) |
 | Equal in light and dark themes | A light design with a dark mode added later | [DD-005](Design-Decisions) |
-| Usable by agents through structured errors and `explain` today, with an MCP server planned for 0.4 | "AI-powered" or "built for the AI era" | [Agents-and-MCP](Agents-and-MCP) |
+| Usable by agents through structured errors and `explain` today, with an MCP server planned for 0.6 | "AI-powered" or "built for the AI era" | [Agents-and-MCP](Agents-and-MCP) |
 | An independent project with its own identity | A variant of the sibling project workclock | [DD-001](Design-Decisions) |
 
 ## Links

@@ -2,11 +2,13 @@
 
 A fixed-date year with week-based periods states its week grid with an explicit `stub.anchor` that ends the first period, states with a required `stub.absorb` that the first and last periods take the partial weeks, and keeps a week pattern that sums to 52.
 
-Last reviewed: 1 Nov 2026
+Last reviewed: 15 Nov 2026
 
 ## Status
 
 **Accepted** on 1 Nov 2026 under the maintainer's delegation; may be revisited. The research proposal left this open ("Exact semantics of `stub` for fixed-date years with week-based periods, checked against Vishay's reported quarter ends"), and the maintainer asked for the open Phase 0 decisions to be completed without them ([issue #11](https://github.com/Karthik-beta/fiscalclock/issues/11)). **Not built**: in 0.1.0 `subdivision.stub` is rejected with `UNSUPPORTED_FEATURE`, and `week_pattern` inside a `fixed_date` year is rejected with `UNSUPPORTED_COMBINATION`. This decision is implemented in 0.2.
+
+**Release moved by [ADR-0031](ADR-0031-themed-releases)** (Accepted, 15 Nov 2026): `stub` is implemented in 0.3, not 0.2, and the cited Vishay vector belongs to Gate D, not Gate C. The decision is unchanged; where this page says 0.2 or Gate C, read 0.3 or Gate D.
 
 ## Context
 

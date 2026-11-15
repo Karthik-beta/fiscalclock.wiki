@@ -2,7 +2,7 @@
 
 The npm package compiles the Rust core to WebAssembly with wasm-bindgen used directly, without wasm-pack, and adds a hand-written TypeScript layer.
 
-Last reviewed: 1 Nov 2026
+Last reviewed: 15 Nov 2026
 
 ## Status
 
@@ -77,9 +77,9 @@ Good:
 
 Bad:
 
-- Node.js users get WebAssembly speed, not native speed. If benchmarks planned for 0.2 show this matters, NAPI-RS can be reconsidered in a new ADR.
+- Node.js users get WebAssembly speed, not native speed. If benchmarks planned for 0.4 show this matters, NAPI-RS can be reconsidered in a new ADR.
 - The bundle-size budget the proposal asks for is not yet in CI.
-- The bulk path with `Int32Array` day numbers is planned for 0.2, not built.
+- The bulk path with `Int32Array` day numbers is planned for 0.4, not built.
 
 ## Links
 

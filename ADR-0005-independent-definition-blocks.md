@@ -2,11 +2,11 @@
 
 A definition has five blocks, `year`, `week`, `subdivision`, `naming` and `exceptions`, which are parsed and validated separately, and no field in one changes the meaning of a field in another unless the spec states the dependency.
 
-Last reviewed: 1 Nov 2026
+Last reviewed: 15 Nov 2026
 
 ## Status
 
-**Accepted** on 31 Oct 2026. Decided by the research documents: design principle 2 of the research proposal and finding 2 of the gap analysis. **Built in 0.1.0 for the four blocks it implements**; `exceptions` is reserved for 0.2 ([ADR-0021](ADR-0021-exceptions-and-table-years-release)).
+**Accepted** on 31 Oct 2026. Decided by the research documents: design principle 2 of the research proposal and finding 2 of the gap analysis. **Built in 0.1.0 for the four blocks it implements**; `exceptions` is reserved: `history` is planned for 0.2 and `overrides` for 0.3 ([ADR-0021](ADR-0021-exceptions-and-table-years-release), [ADR-0031](ADR-0031-themed-releases)).
 
 ## Context
 
@@ -61,13 +61,13 @@ The dependencies the 0.1.0 spec states are:
 - `calendar_months.month_start_day` must equal `year.start.day` (`SUBDIVISION_YEAR_MISMATCH`).
 - Year numbering is validated against the year boundaries ([ADR-0029](ADR-0029-unique-year-numbers-and-majority-naming)).
 
-Not every combination works in 0.1.0. `calendar_months` is valid only inside a `fixed_date` year, and `week_pattern` only inside a `week_based` year; other pairs are rejected with `UNSUPPORTED_COMBINATION`. Week-based periods inside a fixed-date year wait for `stub`, decided in [ADR-0024](ADR-0024-stub-semantics) (Accepted, 1 Nov 2026) and planned for 0.2.
+Not every combination works in 0.1.0. `calendar_months` is valid only inside a `fixed_date` year, and `week_pattern` only inside a `week_based` year; other pairs are rejected with `UNSUPPORTED_COMBINATION`. Week-based periods inside a fixed-date year wait for `stub`, decided in [ADR-0024](ADR-0024-stub-semantics) (Accepted, 1 Nov 2026) and planned for 0.3.
 
 ## Consequences
 
 Good:
 
-- New year types and subdivisions (`table`, `anchored`) can be added in 0.2 without changing the existing blocks.
+- New year types and subdivisions (`table`, `anchored`) can be added in 0.3 without changing the existing blocks.
 - Error paths name one block, such as `subdivision.periods`, which makes errors easier to fix.
 
 Bad:

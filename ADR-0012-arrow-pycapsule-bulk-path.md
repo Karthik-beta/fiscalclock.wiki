@@ -2,15 +2,15 @@
 
 The Python package will offer one bulk path for whole columns of dates, through the Arrow PyCapsule Interface, instead of separate NumPy and Arrow code paths.
 
-Last reviewed: 31 Oct 2026
+Last reviewed: 15 Nov 2026
 
 ## Status
 
-**Accepted** on 31 Oct 2026. Decided by the research documents: the research proposal ("Ecosystem bindings") and the gap analysis ("Binding and platform risks"). **Planned for 0.2** on the [Roadmap](Roadmap). **Not built in 0.1.0**, where every Python call handles one value.
+**Accepted** on 31 Oct 2026. Decided by the research documents: the research proposal ("Ecosystem bindings") and the gap analysis ("Binding and platform risks"). **Planned for 0.4** on the [Roadmap](Roadmap) (0.2 until [ADR-0031](ADR-0031-themed-releases)). **Not built in 0.1.0**, where every Python call handles one value.
 
 ## Context
 
-Data engineers apply a calendar to millions of dates at once. The proposal argues that most of the time for a single date goes into crossing the language boundary, so a bulk path is where a compiled core should pay off. That is a claim to be measured by the per-binding benchmarks planned for 0.2; it is not measured yet.
+Data engineers apply a calendar to millions of dates at once. The proposal argues that most of the time for a single date goes into crossing the language boundary, so a bulk path is where a compiled core should pay off. That is a claim to be measured by the per-binding benchmarks planned for 0.4; it is not measured yet.
 
 The gap analysis recommended one path through the Arrow PyCapsule Interface rather than separate NumPy and Arrow paths. Its source, the Polars user guide, lists "No required dependency on pyarrow." among the benefits for library maintainers ([Polars](https://docs.pola.rs/user-guide/misc/arrow/)). The research documents quoted this in lower case; the source capitalises it ([Evidence](Evidence)). The documents also say the interface works with Polars, pyarrow, DuckDB and Arrow-backed pandas; the Polars page does not name DuckDB or pandas, so that part is **unverified**.
 

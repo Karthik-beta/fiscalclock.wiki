@@ -2,7 +2,7 @@
 
 Every period is the half-open interval `[start, end_exclusive)`, and `last_day` is derived from it.
 
-Last reviewed: 31 Oct 2026
+Last reviewed: 15 Nov 2026
 
 ## Status
 
@@ -10,7 +10,7 @@ Last reviewed: 31 Oct 2026
 
 ## Context
 
-Periods are joined, split and compared constantly: a year is the union of its quarters, a dimension table covers a range of days, and range operations planned for 0.2 split a range across periods. With inclusive ends, every join needs a "plus one day" and every length needs a "plus one", which is where off-by-one errors come from. Finance users still think in last days ("the quarter ends on 3 February"), so that value must be available too.
+Periods are joined, split and compared constantly: a year is the union of its quarters, a dimension table covers a range of days, and range operations planned for 0.4 split a range across periods. With inclusive ends, every join needs a "plus one day" and every length needs a "plus one", which is where off-by-one errors come from. Finance users still think in last days ("the quarter ends on 3 February"), so that value must be available too.
 
 ## Decision drivers
 

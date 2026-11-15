@@ -2,11 +2,11 @@
 
 The core uses its own compact civil `Date` type and does not depend on chrono, jiff or time, which may later be supported only as optional conversions.
 
-Last reviewed: 31 Oct 2026
+Last reviewed: 15 Nov 2026
 
 ## Status
 
-**Accepted** on 31 Oct 2026. Decided by the research documents: the research proposal ("Ecosystem bindings") and the gap analysis, which says to keep the plan of an own `Date` type with chrono, jiff and time behind feature flags. **The own type is built in 0.1.0; the optional conversions are planned for 0.2** ([Roadmap](Roadmap)).
+**Accepted** on 31 Oct 2026. Decided by the research documents: the research proposal ("Ecosystem bindings") and the gap analysis, which says to keep the plan of an own `Date` type with chrono, jiff and time behind feature flags. **The own type is built in 0.1.0; the optional conversions are planned for 0.4** ([Roadmap](Roadmap); 0.2 until [ADR-0031](ADR-0031-themed-releases)).
 
 ## Context
 
@@ -68,7 +68,7 @@ Cons:
 
 ## Decision
 
-Option 4. `fiscalclock::Date` is a proleptic Gregorian civil date in the years 0001 to 9999, stored as an `i32` day number, with `from_ymd` and strict `YYYY-MM-DD` parsing. Conversions from chrono, jiff and time dates are planned behind cargo features in 0.2; they are not in 0.1.0.
+Option 4. `fiscalclock::Date` is a proleptic Gregorian civil date in the years 0001 to 9999, stored as an `i32` day number, with `from_ymd` and strict `YYYY-MM-DD` parsing. Conversions from chrono, jiff and time dates are planned behind cargo features in 0.4; they are not in 0.1.0.
 
 ## Consequences
 

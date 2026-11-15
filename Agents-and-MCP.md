@@ -1,10 +1,10 @@
 # Agents-and-MCP
 
-This page describes how software agents are meant to use fiscalclock: only `explain` and the structured errors exist in 0.1.0, and everything else here is planned for 0.4.
+This page describes how software agents are meant to use fiscalclock: only `explain` and the structured errors exist in 0.1.0, and everything else here is planned for 0.6.
 
-Last reviewed: 1 Nov 2026
+Last reviewed: 15 Nov 2026
 
-The design comes from the research proposal's section on agents. The [Roadmap](Roadmap) schedules it as Phase 4: v0.4, closed by Gate E.
+The design comes from the research proposal's section on agents. The [Roadmap](Roadmap) schedules it as Phase 6: v0.6, closed by Gate G (Phase 4: v0.4 and Gate E before [ADR-0031](ADR-0031-themed-releases)).
 
 ## What exists in 0.1.0
 
@@ -15,13 +15,13 @@ The design comes from the research proposal's section on agents. The [Roadmap](R
 | `calendar_id` | **Built.** A content hash of the canonical form, so an agent can refer to a calendar across calls and check that two definitions are the same. | [ADR-0008](ADR-0008-canonical-json-and-calendar-id) |
 | No hidden clock | **Built.** Every "current" question takes the date as an argument, so repeated runs agree. | [ADR-0017](ADR-0017-pure-deterministic-core) |
 
-## The planned agent contract (0.4)
+## The planned agent contract (0.6)
 
 The proposal names four things an agent needs: a contract it can read, a way to get the right calendar, answers it can check, and errors it can correct itself from. The last is built; the rest is planned.
 
 ### A machine-readable contract
 
-- **JSON Schema** for every definition and output, generated from the Rust types and published at a versioned URL ([ADR-0009](ADR-0009-json-schema-from-rust-types), implementation planned for 0.2, publication for 0.4). Definitions can carry `$schema`, which the engine already ignores.
+- **JSON Schema** for every definition and output, generated from the Rust types and published at a versioned URL ([ADR-0009](ADR-0009-json-schema-from-rust-types), implementation planned for 0.4, publication for 0.6). Definitions can carry `$schema`, which the engine already ignores.
 - **The same names everywhere:** an operation means the same thing in Rust, Python, JavaScript, the CLI and the MCP tools.
 - **[llms.txt](https://llmstxt.org/)** and Markdown copies of the documentation.
 
@@ -36,11 +36,11 @@ The proposal names four things an agent needs: a contract it can read, a way to 
 - **`describe`** will turn a definition into one plain-English paragraph that an agent can show the user to confirm it understood the calendar. The proposal's example: "The fiscal year ends on the Saturday nearest 31 January; the 53rd week is added to period 12; years are named by the calendar year in which they start."
 - **`explain`** exists today (see above).
 
-## The MCP server and CLI (planned for 0.4)
+## The MCP server and CLI (planned for 0.6)
 
 The server will ship inside the npm and PyPI packages, so it runs with `npx` or `uvx` and needs no separate install ([ADR-0013](ADR-0013-mcp-server-in-npm-and-pypi-packages)). Every tool will be read-only and pure, so clients can auto-approve them. Results will carry structured content that matches each tool's output schema, plus the same JSON as text. The CLI will expose the same commands for scripts.
 
-The latest MCP specification revision is 2026-07-28 as of 31 Oct 2026 ([specification](https://modelcontextprotocol.io/specification)). The proposal targets that revision; Gate E requires the server to pass the conformance checks of the revision that is current when 0.4 is released, which may be a later one.
+The latest MCP specification revision is 2026-07-28 as of 31 Oct 2026 ([specification](https://modelcontextprotocol.io/specification)). The proposal targets that revision; Gate G requires the server to pass the conformance checks of the revision that is current when 0.6 is released, which may be a later one.
 
 | Tool | Input | Output |
 | --- | --- | --- |
@@ -54,9 +54,9 @@ The latest MCP specification revision is 2026-07-28 as of 31 Oct 2026 ([specific
 | `comparable_period` | Definition, period, target year, mode | Comparable period, its bounds and excluded dates |
 | `map_period` | Two definitions and a period in the first | Overlapping periods in the second, with overlap days |
 
-The proposal folds label parsing and formatting into `get_period` to keep the list to nine tools. `split_range` depends on proration (0.2), and `comparable_period` and `map_period` depend on 0.3 features (see [Semantics](Semantics#planned-semantics)).
+The proposal folds label parsing and formatting into `get_period` to keep the list to nine tools. `split_range` depends on proration (0.4), and `comparable_period` and `map_period` depend on 0.5 features (see [Semantics](Semantics#planned-semantics)).
 
-## Gate E
+## Gate G
 
 From the [Roadmap](Roadmap) (status **Proposed**):
 

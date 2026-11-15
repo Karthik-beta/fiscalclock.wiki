@@ -2,11 +2,11 @@
 
 The registry of cited real-world definitions lives in a separate repository under the maintainer's account, and each entry merges only after automated checks against its cited period ends pass and one human reviewer approves the citation.
 
-Last reviewed: 1 Nov 2026
+Last reviewed: 15 Nov 2026
 
 ## Status
 
-**Accepted** on 1 Nov 2026 under the maintainer's delegation; may be revisited. The research proposal left this open ("Where the definition registry lives and who reviews entries"), and the maintainer asked for the open Phase 0 decisions to be completed without them ([issue #12](https://github.com/Karthik-beta/fiscalclock/issues/12)). **Not built**: no registry repository exists yet. This decision is implemented with the registry work in 0.4 on the [Roadmap](Roadmap).
+**Accepted** on 1 Nov 2026 under the maintainer's delegation; may be revisited. The research proposal left this open ("Where the definition registry lives and who reviews entries"), and the maintainer asked for the open Phase 0 decisions to be completed without them ([issue #12](https://github.com/Karthik-beta/fiscalclock/issues/12)). **Not built**: no registry repository exists yet. This decision is implemented with the registry work in 0.6 on the [Roadmap](Roadmap) (0.4 until [ADR-0031](ADR-0031-themed-releases)).
 
 ## Context
 
@@ -16,7 +16,7 @@ On location, both documents already lean one way. The proposal describes a "sepa
 
 The proposal also says to use each filing's own period start and end dates as inputs, not SEC EDGAR frames, because frames align facts to calendar periods within about 30 days and can mix reporting periods. The SEC quote behind this matched in an excerpt check but is not raw-verified ([Evidence](Evidence)).
 
-Gate E on the [Roadmap](Roadmap) requires `infer` to rank the correct definition first for every registry entry, so the registry also becomes test data.
+Gate G on the [Roadmap](Roadmap) requires `infer` to rank the correct definition first for every registry entry, so the registry also becomes test data.
 
 ## Decision drivers
 
@@ -41,7 +41,7 @@ Gate E on the [Roadmap](Roadmap) requires `infer` to rank the correct definition
 
 ## Decision
 
-**Location: a separate repository under the maintainer's account** (`Karthik-beta`), created when the 0.4 registry work starts. Its name is not decided here.
+**Location: a separate repository under the maintainer's account** (`Karthik-beta`), created when the 0.6 registry work starts. Its name is not decided here.
 
 **Reviewers: automated checks plus one human approval**, with these rules:
 
@@ -71,10 +71,10 @@ Bad:
 - Entering reported period dates by hand is error-prone; the reviewer must check them against the filing.
 - Until a second maintainer joins, most entries carry the not-independently-reviewed marker.
 
-What 0.4 must implement:
+What 0.6 must implement:
 
 - The registry repository, its entry format (definition, citation, verbatim sentence, reported period dates, review marker) and its CI, as described on the [Agents-and-MCP](Agents-and-MCP) page.
-- A test in this repository for Gate E that runs `infer` against every registry entry.
+- A test in this repository for Gate G that runs `infer` against every registry entry.
 - A section on registry review in [CONTRIBUTING.md](https://github.com/Karthik-beta/fiscalclock/blob/main/CONTRIBUTING.md) and [GOVERNANCE.md](https://github.com/Karthik-beta/fiscalclock/blob/main/GOVERNANCE.md), and a contributing guide in the registry repository.
 
 Not decided here:

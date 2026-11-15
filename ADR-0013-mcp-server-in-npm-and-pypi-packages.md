@@ -2,11 +2,11 @@
 
 The CLI and Model Context Protocol server will be reachable through the existing npm and PyPI packages, so agents can run them with `npx` or `uvx` without a separate install.
 
-Last reviewed: 31 Oct 2026
+Last reviewed: 15 Nov 2026
 
 ## Status
 
-**Accepted** on 31 Oct 2026. Decided by the research documents: the research proposal ("MCP server and CLI") and the gap analysis ("Agent and data-team gaps"). **Planned for 0.4** on the [Roadmap](Roadmap). **Not built in 0.1.0**; [`cli/`](https://github.com/Karthik-beta/fiscalclock/blob/main/cli/README.md) holds only a README.
+**Accepted** on 31 Oct 2026. Decided by the research documents: the research proposal ("MCP server and CLI") and the gap analysis ("Agent and data-team gaps"). **Planned for 0.6** on the [Roadmap](Roadmap) (0.4 until [ADR-0031](ADR-0031-themed-releases)). **Not built in 0.1.0**; [`cli/`](https://github.com/Karthik-beta/fiscalclock/blob/main/cli/README.md) holds only a README.
 
 ## Context
 
@@ -63,11 +63,11 @@ Option 2. The server and CLI are built against the MCP revision current at relea
 Good:
 
 - Agents get the same results as library users, because both call the same core.
-- Gate E requires the server to pass the MCP specification's conformance checks for the revision current at release.
+- Gate G requires the server to pass the MCP specification's conformance checks for the revision current at release.
 
 Bad:
 
-- The MCP revision may change before 0.4; "current at release" means the target moves. The 2026-07-28 revision is a fact as of 31 Oct 2026, not a commitment.
+- The MCP revision may change before 0.6; "current at release" means the target moves. The 2026-07-28 revision is a fact as of 31 Oct 2026, not a commitment.
 - `describe` and `infer`, which several tools need, are not designed in detail yet.
 
 ## Links

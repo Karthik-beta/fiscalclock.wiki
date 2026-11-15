@@ -2,7 +2,7 @@
 
 All calendar logic lives in one Rust crate, and the Python and npm packages only convert values at the edge and call the core's JSON API.
 
-Last reviewed: 31 Oct 2026
+Last reviewed: 15 Nov 2026
 
 ## Status
 
@@ -12,7 +12,7 @@ Last reviewed: 31 Oct 2026
 
 The proposal's goal is one engine that gives identical answers in Rust, Python and JavaScript. The existing tools it surveys each live in one ecosystem: ThreeTen-Extra in Java, Fiscal5253 in Perl, `fiscalyear` and pandas in Python, retail-calendar in JavaScript (see [Analysis](Analysis)). Fiscal calendar arithmetic has many edge cases (start days 29 to 31, the extra week, year numbers near 1 January), and every separate implementation is another place for them to go wrong.
 
-The proposal also argues for a batch path: each operation is cheap, so for single dates most of the time goes into crossing the language boundary, and a compiled core taking whole arrays is where it expects the gain. That claim is to be measured by per-binding benchmarks, planned for 0.2 on the [Roadmap](Roadmap); it is not yet measured.
+The proposal also argues for a batch path: each operation is cheap, so for single dates most of the time goes into crossing the language boundary, and a compiled core taking whole arrays is where it expects the gain. That claim is to be measured by per-binding benchmarks, planned for 0.4 on the [Roadmap](Roadmap) (0.2 until [ADR-0031](ADR-0031-themed-releases)); it is not yet measured.
 
 ## Decision drivers
 
@@ -78,8 +78,8 @@ Good:
 
 Bad:
 
-- Every binding pays a JSON round trip per call. The bulk paths that would amortise it ([ADR-0012](ADR-0012-arrow-pycapsule-bulk-path), typed arrays in JavaScript) are planned for 0.2, not built.
-- The CLI and MCP server planned for 0.4 must also go through the core's JSON API ([ADR-0013](ADR-0013-mcp-server-in-npm-and-pypi-packages)); the repository map forbids CLI logic that the JSON API cannot reach.
+- Every binding pays a JSON round trip per call. The bulk paths that would amortise it ([ADR-0012](ADR-0012-arrow-pycapsule-bulk-path), typed arrays in JavaScript) are planned for 0.4, not built.
+- The CLI and MCP server planned for 0.6 must also go through the core's JSON API ([ADR-0013](ADR-0013-mcp-server-in-npm-and-pypi-packages)); the repository map forbids CLI logic that the JSON API cannot reach.
 
 ## Links
 

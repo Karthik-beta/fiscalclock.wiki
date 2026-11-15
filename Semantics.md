@@ -1,8 +1,8 @@
 # Semantics
 
-This page states the rules that decide whether two systems built on fiscalclock agree: what is built in 0.1.0, and what is planned for 0.2 and 0.3.
+This page states the rules that decide whether two systems built on fiscalclock agree: what is built in 0.1.0, and what is planned for later releases.
 
-Last reviewed: 31 Oct 2026
+Last reviewed: 15 Nov 2026
 
 The normative texts are [`spec/definition-v1.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/spec/definition-v1.md) and [`spec/api-v1.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/spec/api-v1.md). The field-by-field format is on [Definition-Format](Definition-Format).
 
@@ -54,7 +54,7 @@ Two-digit years (`{yy}` without `{yyyy}`) resolve only through the scheme's `cen
 
 Planned, not in 0.1.0:
 
-- `TEMPLATES_AMBIGUOUS`, which would reject at validation time a scheme whose templates can produce the same string for different periods, is planned for 0.2 ([Roadmap](Roadmap)). Today the ambiguity is reported when such a label is parsed.
+- `TEMPLATES_AMBIGUOUS`, which would reject at validation time a scheme whose templates can produce the same string for different periods, is planned for 0.3 ([Roadmap](Roadmap)). Today the ambiguity is reported when such a label is parsed.
 - The proposal's built-in template aliases ("Q3 FY26", "3Q26") and aggregate labels that parse to ranges (H1, 9M, YTD, LTM) are not scheduled for any release yet.
 
 ### Date inputs: civil dates only
@@ -92,7 +92,7 @@ No operation reads the clock, the environment or any global state ([ADR-0017](AD
 
 None of the rules in this section is built in 0.1.0. They are designed in the research proposal and scheduled on the [Roadmap](Roadmap). Each needs a mode or basis that the caller must name: there is no default ([ADR-0016](ADR-0016-required-modes-equivalent-day-and-proration), the required-mode rule). Leaving the mode out will be an error, because different organisations give different answers and a silent default would hide that.
 
-### Comparable periods (planned for 0.3)
+### Comparable periods (planned for 0.5)
 
 A 53-week year is compared differently depending on which year it is compared with. `comparable(period, target_year, mode)` will return the comparable period with its own bounds, and the dates it excluded, so totals reconcile with the fiscal view.
 
@@ -102,9 +102,9 @@ A 53-week year is compared differently depending on which year it is compared wi
 | `truncated` | A 53-week year with the 52-week year before it | The extra week is left out and returned as excluded dates. |
 | `restated` | The year after a 53-week year with the 53-week year | NRF's method of "pushing each week of the 53-week year back one week, thereby ignoring the first week of the fiscal year" ([NRF](https://nrf.com/resources/4-5-4-calendar)). The research proposal quoted this sentence cut short. For 2017 the first comparable week moves from 29 Jan to 4 Feb, to 5 to 11 Feb (check C08). |
 
-Gate D requires restated-view vectors that reproduce NRF's published restatement.
+Gate F requires restated-view vectors that reproduce NRF's published restatement.
 
-### Equivalent day (planned for 0.3)
+### Equivalent day (planned for 0.5)
 
 | Mode | Rule |
 | --- | --- |
@@ -112,9 +112,9 @@ Gate D requires restated-view vectors that reproduce NRF's published restatement
 | `same_weekday` | Always 364 days back. In the year after a 53-week year this lands one fiscal week later: NRF fiscal 2024 starts on 4 Feb 2024, and 364 days earlier is 5 Feb 2023, in week 2 of fiscal 2023 (check C06). |
 | `same_date` | Fixed-date years only: the same month and day. |
 
-Contradiction D6: the gap analysis puts equivalent day in v0.1, while the research proposal's feature table puts it in v0.3. The proposal is the source of truth, so this wiki follows it.
+Contradiction D6: the gap analysis puts equivalent day in v0.1, while the research proposal's feature table puts it in v0.3. The proposal is the source of truth, so this wiki follows its order; since [ADR-0031](ADR-0031-themed-releases) the release is 0.5.
 
-### Proration (planned for 0.2)
+### Proration (planned for 0.4)
 
 `split(range, level, basis)` will divide a date range across periods with a required `basis`.
 
@@ -125,6 +125,6 @@ Contradiction D6: the gap analysis puts equivalent day in v0.1, while the resear
 | `weeks` | By whole weeks. |
 | `days_30_360` | By the 30/360 day-count convention. |
 
-Shares will be exact rationals. `allocate` will split an amount in minor units by the largest-remainder method, with ties going to the earliest period, so no minor unit of currency is lost or created. JavaScript will take amounts as `BigInt` or strings, because numbers above 2^53 lose precision. Business-day bases are out of scope ([ADR-0015](ADR-0015-scope-boundaries)). Gate C requires proration properties to pass in every binding: shares sum to exactly 1 and allocated amounts sum to the input.
+Shares will be exact rationals. `allocate` will split an amount in minor units by the largest-remainder method, with ties going to the earliest period, so no minor unit of currency is lost or created. JavaScript will take amounts as `BigInt` or strings, because numbers above 2^53 lose precision. Business-day bases are out of scope ([ADR-0015](ADR-0015-scope-boundaries)). Gate E requires proration properties to pass in every binding: shares sum to exactly 1 and allocated amounts sum to the input.
 
 API version 1 output contains no floating-point numbers. Whether the planned float convenience field changes that is not yet decided.

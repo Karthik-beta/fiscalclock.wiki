@@ -4,7 +4,7 @@
 
 This page sets out how fiscalclock writes in its docs, README, release notes and error messages, with do and don't examples taken from the project.
 
-Last reviewed: 1 Nov 2026
+Last reviewed: 15 Nov 2026
 
 ## What this is and why it matters
 
@@ -73,7 +73,7 @@ fiscalclock is meant to be usable by software agents ([PDR](PDR#goals) goal 5), 
 | --- | --- | --- |
 | "Every error has a stable `code`, a JSON `path`, a `message`, a `hint` where one helps, and `details`." ([Agents-and-MCP](Agents-and-MCP)) | "AI-native error handling" | Names the actual feature. |
 | "`explain` returns the step-by-step rule trace for a date." ([Glossary](Glossary)) | "Agents understand your calendar." | Says what the operation returns, not what a model might do with it. |
-| "The MCP server is planned for 0.4." ([ADR-0013](ADR-0013-mcp-server-in-npm-and-pypi-packages)) | "Ready for agents" while the MCP server is not built | Built and planned are kept apart. |
+| "The MCP server is planned for 0.6." ([ADR-0013](ADR-0013-mcp-server-in-npm-and-pypi-packages)) | "Ready for agents" while the MCP server is not built | Built and planned are kept apart. |
 | "software agents", "AI agents", "agents" | "agentic", "for the AI era", "AI-powered" | Slogans of this kind were found on peer sites and are on the list of clichés to avoid ([peer analysis](https://github.com/Karthik-beta/fiscalclock/blob/main/design/research/peer-analysis.md#tone), [research brief](https://github.com/Karthik-beta/fiscalclock/blob/main/design/research-brief.md#1-what-respected-docs-sites-have-in-common)). |
 
 fiscalclock computes its answers with fixed rules and reads no clock ([ADR-0017](ADR-0017-pure-deterministic-core)); never imply that it uses a model or guesses.
