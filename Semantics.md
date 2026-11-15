@@ -92,6 +92,15 @@ No operation reads the clock, the environment or any global state ([ADR-0017](AD
 
 None of the rules in this section is built in 0.1.0. They are designed in the research proposal and scheduled on the [Roadmap](Roadmap). Each needs a mode or basis that the caller must name: there is no default ([ADR-0016](ADR-0016-required-modes-equivalent-day-and-proration), the required-mode rule). Leaving the mode out will be an error, because different organisations give different answers and a silent default would hide that.
 
+### Calendars that change (planned for 0.2)
+
+This needs no mode: every date it depends on is written in the definition. A definition with `exceptions.history` has a sequence of fiscal years in which the year rule changes on given dates, possibly through one transition year per change ([ADR-0032](ADR-0032-year-rule-history-and-transitions)). Validation rejects a change that does not fall on a year boundary of both the old and the new rule, and never picks a date for the user.
+
+- Each fiscal year has its own subdivision, so quarter and period counts can differ from year to year. Siemens Limited's eighteen-month transition has six quarters ([`siemens-india.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/research/filers/siemens-india.md)).
+- Year numbers are consecutive within one rule and may skip only at a change. `period` with a skipped number is `PERIOD_NOT_FOUND`; `shift` moves along the sequence of fiscal years, not by year number.
+- `has_extra_week` is false in every transition.
+- For a definition without `exceptions`, every output is byte-identical to 0.1.0.
+
 ### Comparable periods (planned for 0.5)
 
 A 53-week year is compared differently depending on which year it is compared with. `comparable(period, target_year, mode)` will return the comparable period with its own bounds, and the dates it excluded, so totals reconcile with the fiscal view.

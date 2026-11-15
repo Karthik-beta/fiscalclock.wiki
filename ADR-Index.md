@@ -30,7 +30,7 @@ ADRs follow the MADR layout described in [ADR-0001](ADR-0001-record-architecture
 | 0018 | [Supported date range 0001-01-02 to 9999-12-30](ADR-0018-supported-date-range) | Accepted (maintainer decision) | 0.1.0 (built) |
 | 0019 | [Cross-language conformance by comparing JSON output](ADR-0019-cross-language-conformance-by-json) | Accepted (maintainer decision) | 0.1.0 (built) |
 | 0020 | [npm build with wasm-bindgen](ADR-0020-npm-build-with-wasm-bindgen) | Accepted (delegation) | 0.1.0 (built) |
-| 0021 | [exceptions, history, transitions and table years ship in 0.2](ADR-0021-exceptions-and-table-years-release) | Accepted (delegation); amended by ADR-0031 | 0.1.0 (rejects them); history and transitions 0.2; the rest 0.3 |
+| 0021 | [exceptions, history, transitions and table years ship in 0.2](ADR-0021-exceptions-and-table-years-release) | Accepted (delegation); amended by ADR-0031 and ADR-0032 | 0.1.0 (rejects them); history and transitions 0.2; the rest 0.3 |
 | 0022 | [Whether table years accept period boundaries](ADR-0022-table-years-with-period-boundaries) | Accepted (delegation) | 0.3 |
 | 0023 | [Week numbering has no default; 0.1.0 supports `contains_start` only](ADR-0023-week-numbering-without-default) | Accepted (delegation) | 0.1.0 (built); `first_full` 0.3 |
 | 0024 | [`stub` semantics for fixed-date years with week-based periods](ADR-0024-stub-semantics) | Accepted (delegation) | 0.3 |
@@ -38,9 +38,10 @@ ADRs follow the MADR layout described in [ADR-0001](ADR-0001-record-architecture
 | 0026 | [Project name fiscalclock](ADR-0026-project-name) | Accepted (delegation) | 0.1.0 (not yet claimed) |
 | 0027 | [Definition registry location and reviewers](ADR-0027-registry-location-and-reviewers) | Accepted (delegation) | 0.6 |
 | 0028 | [The anchor weekday derives from `week.starts_on`](ADR-0028-anchor-weekday-from-week-start) | Accepted (delegation) | 0.1.0 (built) |
-| 0029 | [Year numbers must be unique; majority naming in 0.1.0](ADR-0029-unique-year-numbers-and-majority-naming) | Accepted (delegation) | 0.1.0 (built) |
+| 0029 | [Year numbers must be unique; majority naming in 0.1.0](ADR-0029-unique-year-numbers-and-majority-naming) | Accepted (delegation); amended by ADR-0032 | 0.1.0 (built); skips at a change 0.2 |
 | 0030 | [Type-safe public API in every package](ADR-0030-type-safe-public-api-in-every-package) | Proposed | Not scheduled |
 | 0031 | [Split Phase 2 into themed releases; 0.2.0 is calendars that change](ADR-0031-themed-releases) | Accepted (maintainer decision, 15 Nov 2026) | 0.2 to 1.0 (plan) |
+| 0032 | [Year-rule history and transition periods](ADR-0032-year-rule-history-and-transitions) | Accepted (maintainer decision, 15 Nov 2026) | 0.2 |
 
 ## Contradictions in the source documents
 

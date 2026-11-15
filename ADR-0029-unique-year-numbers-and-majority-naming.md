@@ -2,11 +2,13 @@
 
 Every naming scheme must give consecutive fiscal years consecutive numbers across the supported range, and 0.1.0 includes `majority` year numbering for calendars where `start` and `end` cannot do that.
 
-Last reviewed: 1 Nov 2026
+Last reviewed: 15 Nov 2026
 
 ## Status
 
 **Accepted** on 31 Oct 2026 under the maintainer's delegation; may be revisited. The research documents list `majority` as a `year_number` value but do not say whether year numbers must be unique, and the maintainer asked for the roadmap and 0.1.0 to be decided and built without them. **Built in 0.1.0.**
+
+**Amended by [ADR-0032](ADR-0032-year-rule-history-and-transitions)** (Accepted, 15 Nov 2026), for 0.2: in a definition with `exceptions.history`, a year number may skip, and only skip, between two fiscal years separated by a change of rule (one of them a transition, or the two under different rules). Within one rule, numbers stay consecutive as decided below, and a definition without `exceptions` is numbered exactly as in 0.1.0. The evidence is Siemens Limited, whose years numbered by start year run 2023, 2024 (an eighteen-month transition) and 2026.
 
 ## Context
 

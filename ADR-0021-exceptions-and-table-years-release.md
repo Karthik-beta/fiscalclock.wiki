@@ -10,6 +10,8 @@ Last reviewed: 15 Nov 2026
 
 **Amended by [ADR-0031](ADR-0031-themed-releases)** (Accepted, 15 Nov 2026): only `exceptions.history` with transition periods is planned for 0.2. `exceptions.overrides`, `table` years, `year_number: "table"`, `anchored`, `stub`, special periods, `extra_week.standalone` and `by_year`, `first_full`, eras and `RULE_CONFLICT` move to 0.3. The decision below, to reserve and reject these parts in 0.1.0, is unchanged; where it says 0.2, read the release on the [Roadmap](Roadmap).
 
+**Amended by [ADR-0032](ADR-0032-year-rule-history-and-transitions)** (Accepted, 15 Nov 2026): the format has no `exceptions.transitions` list. A transition is nested in the history entry it leads into, and `exceptions.transitions` is `UNKNOWN_FIELD` from 0.2.
+
 ## Context
 
 The proposal's format has a `table` year type (explicit year starts, for Nepal, Iran, published leap-week schedules and ERP imports) and an `exceptions` block (`overrides`, `history` keyed by effective date, and `transitions` for short or long years such as India's 15-month years). The proposal says these "make the library trustworthy for enterprises but double the validation surface". Its risk table also says to add `table`, `anchored` and `transitions` to the format "before v0.1", so that the format does not need a breaking change later.

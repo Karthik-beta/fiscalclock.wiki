@@ -26,7 +26,10 @@ Last reviewed: 15 Nov 2026
 | `short_month` | The policy (`clamp` or `next`) for a fixed-date start day that does not exist in a month. | |
 | stub | Partial weeks absorbed by the first and last periods of a fixed-date year with week-based periods; reserved, see ADR-0024. | |
 | special period | A zero-length ERP adjustment period such as SAP periods 13–16; reserved for 0.3. | "adjustment period" as the field name |
-| transition year | A short or long year when an organisation changes its year end; reserved for 0.2. | |
+| transition year, transition period | The one fiscal year, shorter or longer than the rule's years, between the last year under an old rule and the first year under a new one (`exceptions.history[i].transition`), for example Siemens Limited's eighteen months from 1 October 2024 to 31 March 2026. Planned for 0.2 ([ADR-0032](ADR-0032-year-rule-history-and-transitions)). | "stub year"; `transitions` as a field name |
+| history entry | One element of `exceptions.history`: the date `from` on which a new `year` rule and `subdivision` take effect, with an optional transition. Planned for 0.2. | "override" (reserved for `exceptions.overrides`) |
+| regime | The fiscal years produced by one year rule within its dates: the top-level rule's, or one history entry's. A transition belongs to no regime. | |
+| change point | Where a history entry's change starts: its `transition.start`, or its `from` when it has no transition. | |
 
 ## Naming
 

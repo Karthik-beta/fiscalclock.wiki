@@ -11,6 +11,7 @@ The normative text is [`spec/definition-v1.md`](https://github.com/Karthik-beta/
 | Part | Status |
 | --- | --- |
 | `year` types `fixed_date` and `week_based`; `calendar_months` and `week_pattern` subdivisions; the `week` block with `contains_start`; naming schemes with `start`, `end` and `majority` | **Built in 0.1.0.** |
+| `exceptions.history` with transition periods, the label placeholder `{yy_end}`, and year numbers that skip at a change | **Planned for 0.2** ([ADR-0032](ADR-0032-year-rule-history-and-transitions)). Rejected today with `UNSUPPORTED_FEATURE`. |
 | `table` years, `anchored` subdivision, `stub`, special periods, other extra-week placements, `first_full` numbering, eras, `exceptions.overrides` | **Planned for 0.3** ([ADR-0031](ADR-0031-themed-releases)). Rejected today with `UNSUPPORTED_FEATURE`, so a definition is never silently misread. |
 
 The decision to keep the blocks separate is [ADR-0005](ADR-0005-independent-definition-blocks). The decision to have no built-in calendars is [ADR-0004](ADR-0004-calendar-as-data-no-presets).
@@ -25,7 +26,7 @@ The decision to keep the blocks separate is [ADR-0005](ADR-0005-independent-defi
 | `week` | yes | How weeks run. |
 | `subdivision` | yes | How the year splits into quarters and periods. |
 | `naming` | yes | How years and periods are numbered and labelled. |
-| `exceptions` | no | Reserved for 0.2. Any value gives `UNSUPPORTED_FEATURE`. |
+| `exceptions` | no, no default | Changes of the year rule on given dates, planned for 0.2; see [`exceptions`](#exceptions-planned-for-02). Any value gives `UNSUPPORTED_FEATURE` in 0.1.0. |
 
 Unknown fields give `UNKNOWN_FIELD`, missing required fields `MISSING_FIELD`, and wrong JSON types `INVALID_TYPE`. A repeated key in any object gives `INVALID_JSON`, because RFC 8259 leaves the meaning of a repeated key to the parser. Weekdays are lower-case English names (`monday` to `sunday`); months are integers 1 to 12.
 
@@ -114,9 +115,100 @@ Each scheme:
 | `templates` | yes | Label templates keyed by `year`, `quarter`, `period` and `week`. At least one. |
 | `eras` | no | Reserved for 0.3. |
 
-`year_number` has no default ([ADR-0029](ADR-0029-unique-year-numbers-and-majority-naming)). Templates use the placeholders `{yyyy}`, `{yy}`, `{yy_next}`, `{q}`, `{pp}` and `{ww}`. Every template must contain a year placeholder, and a quarter, period or week template must contain its index placeholder; otherwise `INVALID_TEMPLATE`.
+`year_number` has no default ([ADR-0029](ADR-0029-unique-year-numbers-and-majority-naming)). Templates use the placeholders `{yyyy}`, `{yy}`, `{yy_next}`, `{q}`, `{pp}` and `{ww}`. 0.2 adds `{yy_end}`, the last two digits of the calendar year in which the fiscal year's last day falls, whatever `year_number` and `offset` say; like `{yy_next}`, it needs `{yyyy}` or `{yy}` in the same template ([ADR-0032](ADR-0032-year-rule-history-and-transitions)). `FY {yyyy}-{yy_end}` with `year_number: "start"` gives "FY 2024-26" for Siemens Limited's eighteen-month transition, and for a twelve-month April to March year with `offset` 0 it gives the same digits as `{yy_next}`. Every template must contain a year placeholder, and a quarter, period or week template must contain its index placeholder; otherwise `INVALID_TEMPLATE`.
 
 Validation numbers every fiscal year in the supported range under every scheme. It rejects a scheme that gives two years the same number or skips one (`YEAR_NUMBER_COLLISION`), and a `majority` scheme where some year has exactly half its days in each of two calendar years (`MAJORITY_TIE`). [Semantics](Semantics#year-numbering) explains why.
+
+## `exceptions` (planned for 0.2)
+
+`exceptions` describes a calendar whose year rule changes on a date, with an optional transition period between the old rule and the new one. The design is [ADR-0032](ADR-0032-year-rule-history-and-transitions) (Accepted, 15 Nov 2026), and it ships in 0.2 ([ADR-0031](ADR-0031-themed-releases)). It is not built: as of 15 Nov 2026 the spec on `main` describes 0.1.0, where any `exceptions` value is `UNSUPPORTED_FEATURE`.
+
+| Field | Required | Meaning |
+| --- | --- | --- |
+| `history` | yes | One or more history entries, in date order; the order is kept. `exceptions: {}` gives `MISSING_FIELD` at `exceptions.history`, an empty array `INVALID_VALUE`, and `null` `INVALID_TYPE`. |
+| `overrides` | no | Reserved for 0.3. Any value, `null` included, gives `UNSUPPORTED_FEATURE`. |
+
+`exceptions` itself is optional with no default, and `null` means absent. When it is absent or `null` it is left out of the canonical form, so the canonical form and `calendar_id` of a definition without `exceptions` stay as in 0.1.0. There is no `exceptions.transitions` field, although the research proposal names one: a transition belongs to the history entry it leads into, and `exceptions.transitions` gives `UNKNOWN_FIELD`.
+
+### History entries
+
+| Field | Required | Meaning |
+| --- | --- | --- |
+| `from` | yes | The first day of the first fiscal year under the entry's rule. |
+| `year` | yes | The year rule from `from` on, with every field and check of the top-level `year`. |
+| `subdivision` | yes | The subdivision of those years, with every field and check of the top-level `subdivision`. |
+| `transition` | no, no default | A transition period that ends the day before `from`. Absent or `null` means none; the canonical form writes `null`. |
+
+Dates in `exceptions` are `YYYY-MM-DD` strings from 0002-01-01 to 9998-12-31. A value that is not a string gives `INVALID_TYPE`, and any other invalid string `INVALID_VALUE`. Errors in an entry's `year` and `subdivision` have the top-level path prefixed with `exceptions.history[i].`, for example `exceptions.history[0].subdivision.month_start_day`.
+
+An entry has no `week` or `naming` field (`UNKNOWN_FIELD`): there is one `week` block and one `naming` block for the whole calendar. A `week_based` year in an entry takes its anchor weekday from the top-level `week.starts_on`, as a top-level one does ([ADR-0028](ADR-0028-anchor-weekday-from-week-start)).
+
+### Transitions
+
+A transition is one fiscal year, from `transition.start` up to the day before `from`.
+
+| Field | Required | Meaning |
+| --- | --- | --- |
+| `start` | yes | The transition's first day. On or after `from` gives `INVALID_VALUE`. |
+| `subdivision` | yes | `calendar_months` or `week_pattern`, with the fields below. |
+
+- `calendar_months`: `type`, `month_start_day` (1 to 28) and `quarters`. `month_start_day` must be the day of both `transition.start` and `from` (`SUBDIVISION_YEAR_MISMATCH`), and `quarters` must sum to the number of months from `transition.start` to `from` (`QUARTERS_SUM_MISMATCH`).
+- `week_pattern`: `type`, `periods` (one or more positive integers, any number of them) and `quarters`. There is no `extra_week` (`UNKNOWN_FIELD`). The transition must start on a `week.starts_on` day and last whole weeks (`SUBDIVISION_YEAR_MISMATCH`), `periods` must sum to its number of weeks (`WEEKS_SUM_MISMATCH`), and `quarters` must sum to the number of periods (`QUARTERS_SUM_MISMATCH`).
+- `anchored`, `stub` and `special_periods` give `UNSUPPORTED_FEATURE`, as at the top level; any other `type`, `"table"` included, gives `INVALID_VALUE`.
+
+A transition has no `year` block, so either subdivision type is allowed whatever the rules on each side.
+
+### Timeline and change checks
+
+The top-level `year` and `subdivision` are in force first; each history entry's rule is in force from its `from`. An entry's change point is its `transition.start` when it has a transition, and its `from` otherwise. The fiscal years are, in date order: the top-level rule's years up to the first change point, then for each entry its transition (if any) and its own rule's years up to the next change point. Each fiscal year uses its own subdivision, so the number of quarters, periods and weeks can differ from year to year.
+
+Once every block is otherwise valid, validation checks that these years tile time:
+
+| Problem | Code |
+| --- | --- |
+| A change point is on or before the previous entry's `from` | `EXCEPTIONS_OVERLAP` |
+| A change point is not the first day of a fiscal year under the previous rule, or `from` is not the first day of a fiscal year under the entry's own rule | `CHANGE_NOT_ON_BOUNDARY` |
+
+Both codes are new in 0.2. The error is at the field that holds the date, and the hint can name the nearest valid dates; validation never picks a date for you.
+
+### Year numbers across a change
+
+Within one rule, numbers must still be consecutive, as in 0.1.0. Across a change, each fiscal year's number must be greater than the one before, and a skip is allowed only there. Siemens Limited, numbered by `start`, runs 2023 (1 October 2023 to 30 September 2024), 2024 (the eighteen-month transition) and 2026 (from 1 April 2026), with no year 2025 ([`siemens-india.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/research/filers/siemens-india.md)). A repeat or a decrease is `YEAR_NUMBER_COLLISION`.
+
+### Example: P&G Hygiene and Health Care
+
+Procter & Gamble Hygiene and Health Care Limited changed from 1 July to 30 June years to 1 April to 31 March years through a nine-month year "2024-25" from 1 July 2024 to 31 March 2025 ([`pg-hygiene.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/research/filers/pg-hygiene.md)).
+
+```json
+{
+  "spec_version": 1,
+  "year": { "type": "fixed_date", "start": { "month": 7, "day": 1 } },
+  "week": { "starts_on": "monday", "numbering": "contains_start" },
+  "subdivision": { "type": "calendar_months", "month_start_day": 1, "quarters": [3, 3, 3, 3] },
+  "naming": { "default": "fy", "schemes": { "fy": { "year_number": "start", "templates": { "year": "{yyyy}-{yy_end}" } } } },
+  "exceptions": {
+    "history": [
+      {
+        "from": "2025-04-01",
+        "transition": {
+          "start": "2024-07-01",
+          "subdivision": { "type": "calendar_months", "month_start_day": 1, "quarters": [3, 3, 3] }
+        },
+        "year": { "type": "fixed_date", "start": { "month": 4, "day": 1 } },
+        "subdivision": { "type": "calendar_months", "month_start_day": 1, "quarters": [3, 3, 3, 3] }
+      }
+    ]
+  }
+}
+```
+
+| Year number | Fiscal year | First day | Last day | Days | Label |
+| --- | --- | --- | --- | --- | --- |
+| 2023 | July to June rule | 2023-07-01 | 2024-06-30 | 366 | 2023-24 |
+| 2024 | Transition | 2024-07-01 | 2025-03-31 | 274 | 2024-25 |
+| 2025 | April to March rule | 2025-04-01 | 2026-03-31 | 365 | 2025-26 |
+
+The year boundaries and the labels "2024-25" and "2025-26" come from the annual reports. The label "2023-24" is inferred: the research note found it next to those dates, not in one sentence with them. The quarters, in the transition and in the other years, and the `week` block are **illustrative**: the reports print no quarter or week dates. The day counts are calendar arithmetic.
 
 ## Canonical form and `calendar_id`
 
@@ -148,7 +240,7 @@ All codes below are built in 0.1.0 and listed in the [error catalogue](https://g
 | `YEAR_NUMBER_COLLISION` | A scheme gives two fiscal years the same number, or skips one. |
 | `MAJORITY_TIE` | A `majority` scheme meets a year split evenly between two calendar years. |
 
-The research proposal also lists codes that 0.1.0 does not have: `STUB_WITHOUT_FIXED_YEAR`, `TABLE_NOT_INCREASING`, `EXCEPTIONS_OVERLAP`, `RULE_CONFLICT` and `TEMPLATES_AMBIGUOUS`. They belong to features planned for 0.2 (see [Roadmap](Roadmap)). The proposal's `TEMPLATE_LEVEL_MISSING` is covered in 0.1.0 by `UNKNOWN_FIELD` for an unknown template level. The proposal says older spec versions are upgraded by an `upgrade()` function; 0.1.0 has only version 1 and no `upgrade()`.
+The research proposal also lists codes that 0.1.0 does not have: `STUB_WITHOUT_FIXED_YEAR`, `TABLE_NOT_INCREASING`, `EXCEPTIONS_OVERLAP`, `RULE_CONFLICT` and `TEMPLATES_AMBIGUOUS`. `EXCEPTIONS_OVERLAP` is planned for 0.2, together with the new `CHANGE_NOT_ON_BOUNDARY` ([ADR-0032](ADR-0032-year-rule-history-and-transitions)); the others belong to features planned for 0.3 (see [Roadmap](Roadmap)). The proposal's `TEMPLATE_LEVEL_MISSING` is covered in 0.1.0 by `UNKNOWN_FIELD` for an unknown template level. The proposal says older spec versions are upgraded by an `upgrade()` function; 0.1.0 has only version 1 and no `upgrade()`.
 
 ## Reserved features
 
@@ -161,7 +253,8 @@ The research proposal also lists codes that 0.1.0 does not have: `STUB_WITHOUT_F
 | `extra_week.standalone`, `extra_week.by_year` | 0.3 |
 | `week.numbering: "first_full"` | 0.3 |
 | `year_number: "table"`, `eras` | 0.3; `year_number: "table"` then becomes `INVALID_VALUE` ([ADR-0022](ADR-0022-table-years-with-period-boundaries)) |
-| `exceptions` (`overrides`, `history`, `transitions`) | 0.2 |
+| `exceptions.history` | 0.2, as decided in [ADR-0032](ADR-0032-year-rule-history-and-transitions) |
+| `exceptions.overrides` | 0.3 |
 
 ## Worked definitions
 
