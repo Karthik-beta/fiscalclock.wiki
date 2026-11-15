@@ -6,13 +6,15 @@ Last reviewed: 15 Nov 2026
 
 ## Status
 
-**Accepted** on 15 Nov 2026 by the maintainer. **Planned for 0.2** ([ADR-0031](ADR-0031-themed-releases)); not built as of 15 Nov 2026. It amends [ADR-0029](ADR-0029-unique-year-numbers-and-majority-naming) (skipped year numbers) and [ADR-0021](ADR-0021-exceptions-and-table-years-release) (the reserved name `exceptions.transitions` is not used). The normative text will be the `exceptions` section of [`spec/definition-v1.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/spec/definition-v1.md) and the matching parts of [`spec/api-v1.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/spec/api-v1.md); where this page and the spec disagree, the spec wins.
+**Accepted** on 15 Nov 2026 by the maintainer, in the session that planned 0.2.0; the pull request that implements it will be linked here. **Planned for 0.2** ([ADR-0031](ADR-0031-themed-releases)); not built as of 15 Nov 2026. It amends [ADR-0029](ADR-0029-unique-year-numbers-and-majority-naming) (skipped year numbers) and [ADR-0021](ADR-0021-exceptions-and-table-years-release) (the reserved name `exceptions.transitions` is not used). The normative text will be the `exceptions` section of [`spec/definition-v1.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/spec/definition-v1.md) and the matching parts of [`spec/api-v1.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/spec/api-v1.md); where this page and the spec disagree, the spec wins.
+
+Implemented in: pull request to be linked.
 
 ## Context
 
 The research proposal's format has an `exceptions` block with `overrides`, `history` keyed by effective date, and `transitions` for short or long years. It does not give their shape. [ADR-0021](ADR-0021-exceptions-and-table-years-release) reserved the names in 0.1.0 and rejects them with `UNSUPPORTED_FEATURE`.
 
-Three Indian listed companies changed their financial year end through one transition period of a length other than twelve months. Each is quoted from its annual report in [`research/filers/`](https://github.com/Karthik-beta/fiscalclock/tree/main/research/filers):
+Three Indian companies changed their financial year end through one transition period of a length other than twelve months. Each is quoted from its annual report in [`research/filers/`](https://github.com/Karthik-beta/fiscalclock/tree/main/research/filers):
 
 | Company | Old years | Transition | New years from | Label of the transition |
 | --- | --- | --- | --- | --- |
@@ -34,7 +36,7 @@ The research notes show three facts that the format must handle:
 - No silent defaults for organisation-specific choices (design rule 10 in [AGENTS.md](https://github.com/Karthik-beta/fiscalclock/blob/main/AGENTS.md)).
 - Ambiguity is an error; validation never picks a date for the user (design rule 8, [ADR-0010](ADR-0010-structured-errors-ambiguity-is-an-error)).
 - Keep the blocks independent, and state every dependency between them ([ADR-0005](ADR-0005-independent-definition-blocks)).
-- Change nothing for definitions without `exceptions`: same canonical form, same `calendar_id`, byte-identical output ([ADR-0008](ADR-0008-canonical-json-and-calendar-id)).
+- Keep 0.1.0 definitions working: every definition that 0.1.0 accepts keeps its meaning, canonical form and `calendar_id` (both defined in [ADR-0008](ADR-0008-canonical-json-and-calendar-id)), and every successful output is byte-identical. Definitions that 0.1.0 rejected may become valid, and messages and hints may change.
 
 ## Considered options
 
@@ -74,7 +76,25 @@ Pros:
 
 Cons:
 
-- The transition's start is a company decision, not a consequence of the two rules. Siemens Limited, moving from October to September years to April to March years, could have used a six-month transition (October 2024 to March 2025) or the eighteen months it chose. Deriving it would be a silent default for an organisation-specific choice, which design rule 10 forbids.
+- The two rules do not fix the transition's length. For a change from October to September years to April to March years, a transition that starts on 1 October 2024 can end on 31 March 2025 (six months), on 31 March 2026 (eighteen months, Siemens Limited's transition) or a year or more later, and each of these starts on a boundary of the old rule and ends the day before a boundary of the new one. Deriving the transition would pick one of them, a silent default for an organisation-specific choice, which design rule 10 forbids.
+- Rejected.
+
+#### Option D: Merge the transition into an adjacent fiscal year
+
+The change would be written without a separate transition: the old rule's year that starts on the change point, or the new rule's year that ends the day before `from`, would be lengthened or shortened so that it runs over exactly the transition's dates, with its own subdivision.
+
+Pros:
+
+- Every fiscal year belongs to a regime, so there is no fiscal year outside the regimes, and "regime" alone describes the timeline.
+- Rules that speak of a regime's years, such as the numbering rule and `explain`, need no separate case for a year between regimes.
+
+Cons:
+
+- The merged year would not be a year that its regime's rule produces, so a regime's years would no longer be exactly its rule's years, and the check that they tile time would need a special case for it.
+- The merged year needs its own subdivision (Siemens Limited's has six quarters), so the format saves no field: it moves the transition's `subdivision` into the regime as an exception to the regime's own `subdivision`.
+- Which adjacent year absorbs the dates is a choice the user would have to state, because the format may not pick it (design rule 10), so it adds a field instead of removing one.
+- Numbers inside a regime must be consecutive. If Siemens Limited's eighteen months were merged into the new regime, its years numbered by `"start"` would be 2024 (the merged year) and 2026 inside one regime, a skip that the numbering rule rejects; as a transition, the skip lies between regimes, where it is allowed.
+- The dates are the same as with a transition, so the option changes only how the definition is organised, and costs the points above.
 - Rejected.
 
 ### Which blocks a history entry can change
@@ -85,13 +105,14 @@ An entry has `year` and `subdivision` only. `week` and `naming` stay one block e
 
 Pros:
 
-- Labels and week numbering stay the same across a change, as they do in the three filings' labels.
+- One `week` rule and one set of naming schemes cover the whole timeline. Where a company writes the labels on both sides of the change in one form, one template covers them: `{yyyy}-{yy_end}` numbered by `"start"` gives P&G Hygiene and Health Care's "2024-25" (the transition) and "2025-26", and `FY {yyyy}-{yy_end}` gives Siemens Limited's "FY 2023-24" and "FY 2024-26" (both quoted in the research notes).
 - Smaller format and fewer cross-block checks.
 - A later ADR can add `week` to entries without changing the meaning of existing definitions.
 
 Cons:
 
 - A company that changed its week start or naming at the same time cannot be described in 0.2.0.
+- Every scheme labels every fiscal year. A company that writes labels of different forms on the two sides of a change needs a scheme for each form, and each scheme also labels the years of the other form. Linde India labels its calendar year 2021 "FY 2021" and its transition "2022-23" (`linde-india.md`), so its definition has a second scheme, `FY {yyyy}`, for the calendar years; that scheme also labels the April 2023 to March 2024 year "FY 2023", and the `{yyyy}-{yy_end}` scheme labels 2021 "2021-21". The report prints neither label.
 - It is a stated dependency between blocks: a `week_based` year in an entry takes its anchor weekday from the global `week.starts_on` ([ADR-0028](ADR-0028-anchor-weekday-from-week-start)).
 
 #### Every block per entry
@@ -143,13 +164,14 @@ Cons:
 
 Pros:
 
-- `{yyyy}-{yy_end}` with `year_number: "start"` reproduces all three filings' labels: "2024-25", "FY 2024-26" (as `FY {yyyy}-{yy_end}`) and "2022-23".
-- For every twelve-month April to March year numbered by `"start"` with `offset` 0, `{yy_end}` gives the same digits as `{yy_next}`, so one template covers the years before and after the change.
+- `{yyyy}-{yy_end}` with `year_number: "start"` reproduces the three filings' labels of their transitions: "2024-25", "FY 2024-26" (as `FY {yyyy}-{yy_end}`) and "2022-23".
+- For every twelve-month April to March year numbered by `"start"` with `offset` 0, `{yy_end}` gives the same digits as `{yy_next}`, so one template covers the transition and the April to March years after it.
 
 Cons:
 
 - Users who keep `{yy_next}` get "FY 2024-25" for the Siemens Limited transition, which is not its label. Nothing warns them.
 - `{yy_end}` ignores `year_number` and `offset`. With a non-zero `offset`, it no longer agrees with `{yy_next}`.
+- It does not cover years before the change whose labels have another form. Linde India's calendar year 2021 is "FY 2021", so its definition needs a second scheme (see the cons of global `week` and `naming` above).
 
 ## Decision
 
@@ -214,7 +236,7 @@ A repeat or decrease is `YEAR_NUMBER_COLLISION`; for a pair across a change, `de
 
 ### Operations
 
-Every output keeps its 0.1.0 shape, and for definitions without `exceptions` every output is byte-identical to 0.1.0.
+Every output keeps its 0.1.0 shape. Every definition that 0.1.0 accepts keeps its meaning, canonical form and `calendar_id`, and every successful output is byte-identical. Definitions that 0.1.0 rejected may now be valid (`exceptions`, `{yy_end}`), and some messages and hints changed (reserved features now name 0.3).
 
 - Each fiscal year has its own subdivision, so the number of quarters, periods and weeks can differ from year to year. In a `calendar_months` transition, period *k* starts on `month_start_day` of the *k*-th month from the month of `transition.start`; in a `week_pattern` transition, periods are runs of whole weeks from `transition.start`.
 - Weeks follow one rule in every fiscal year: week 1 runs from the year's first day to the day before the next `week.starts_on`, and the last week ends on the year's last day.
@@ -232,7 +254,7 @@ Every output keeps its 0.1.0 shape, and for definitions without `exceptions` eve
 Good:
 
 - The three cited transitions can be written as one definition each, with their filed dates and labels.
-- Definitions without `exceptions` keep their canonical form, `calendar_id` and output.
+- Every definition that 0.1.0 accepts keeps its meaning, canonical form and `calendar_id`, and every successful output is byte-identical.
 - No date is chosen for the user: every change point and transition start is written in the definition.
 
 Bad:

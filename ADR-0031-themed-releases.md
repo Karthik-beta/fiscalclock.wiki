@@ -6,7 +6,9 @@ Last reviewed: 15 Nov 2026
 
 ## Status
 
-**Accepted** on 15 Nov 2026 by the maintainer. It changes the [Roadmap](Roadmap)'s phases and gates, which needs an ADR ([ADR-0001](ADR-0001-record-architecture-decisions)). The format for 0.2.0 is decided separately in [ADR-0032](ADR-0032-year-rule-history-and-transitions). As of 15 Nov 2026 the GitHub [milestones](https://github.com/Karthik-beta/fiscalclock/milestones) still carry the old phase titles and descriptions; the maintainer will rename them.
+**Accepted** on 15 Nov 2026 by the maintainer, in the session that planned 0.2.0; the pull request that implements it will be linked here. It changes the [Roadmap](Roadmap)'s phases and gates, which needs an ADR ([ADR-0001](ADR-0001-record-architecture-decisions)). The format for 0.2.0 is decided separately in [ADR-0032](ADR-0032-year-rule-history-and-transitions). As of 15 Nov 2026 the GitHub [milestones](https://github.com/Karthik-beta/fiscalclock/milestones) still carry the old phase titles and descriptions; the maintainer will rename them.
+
+Implemented in: pull request to be linked.
 
 ## Context
 
@@ -21,9 +23,9 @@ Until this decision, the Roadmap's Phase 2 (last reviewed 1 Nov 2026) put every 
 - the JSON Schema generated from the Rust types ([ADR-0009](ADR-0009-json-schema-from-rust-types));
 - and, in Gate C, fuzzing for 24 CPU hours.
 
-These are about ten separate pieces of work that share no code path and no user. 0.2.0 therefore had no single purpose a user could name, and it could not ship until the last of them was done, so a finished feature waited on unrelated ones.
+These are about ten separate pieces of work. They change different parts of the project (the definition format, the operations, the bindings' bulk paths, the benchmarks, the schema and the test infrastructure), and a user who needs one of them, such as a transition period, can use it without the others. 0.2.0 therefore had no single purpose a user could name, and it could not ship until the last of them was done, so a finished feature waited on unrelated ones.
 
-One theme has the strongest evidence of the reserved features. Three Indian listed companies changed their financial year end and reported one transition period of a length other than twelve months, each quoted from its annual report in [`research/filers/`](https://github.com/Karthik-beta/fiscalclock/tree/main/research/filers):
+For one theme, a change of year rule through a transition period, the repository already holds quoted company records that spec version 1 cannot express. [`research/filers/`](https://github.com/Karthik-beta/fiscalclock/tree/main/research/filers) quotes the annual reports of four Indian companies that changed their financial year end and reported one transition period of a length other than twelve months. Three of them are the subject of Gate C:
 
 | Company | Transition period | Source |
 | --- | --- | --- |
@@ -32,6 +34,8 @@ One theme has the strongest evidence of the reserved features. Three Indian list
 | Linde India | Fifteen months, 1 January 2022 to 31 March 2023, between calendar years and April to March years | [`linde-india.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/research/filers/linde-india.md) |
 
 Each research note states that spec version 1 can express the years on either side of the change as two separate definitions, but not the change itself.
+
+The fourth is Thomas Cook (India): fifteen months from 1 January 2014 to 31 March 2015, between calendar years and April to March years ([`thomas-cook-india.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/research/filers/thomas-cook-india.md)). It is not in Gate C. Its record was last reviewed on 3 Nov 2026, before ADR-0032 was accepted, and gives no 0.2.0 definition or cited vector ([`research/filers/README.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/research/filers/README.md)); its change has the same shape as Linde India's, calendar years to April to March years through fifteen months, so it would add no case that the Linde India vector does not already cover.
 
 The project follows [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html) ([GOVERNANCE.md](https://github.com/Karthik-beta/fiscalclock/blob/main/GOVERNANCE.md)). For versions from 1.0.0 it says the minor version "MUST be incremented if new, backward compatible functionality is introduced to the public API", and the patch version is for "backward compatible bug fixes" (items 7 and 6). For 0.y.z it says "Anything MAY change at any time" (item 4). Cargo treats versions as compatible when "their left-most non-zero major/minor/patch component is the same", so `0.2.3` matches `>=0.2.3, <0.3.0` ([Cargo reference](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html)).
 
@@ -64,14 +68,14 @@ Pros:
 
 - Each release has a theme: calendars that change, irregular shapes, ranges and amounts.
 - Each gate checks only its theme, plus every earlier gate.
-- The theme with the best evidence, the three Indian transition periods, ships first.
+- The theme for which the repository already has quoted filings and a definition for each, the three Indian transition periods, ships first.
 - Features land in minor releases, which matches what Semantic Versioning requires from 1.0.0.
 
 Cons:
 
 - Two more releases before 1.0.0, each with its own release run and announcement.
 - Every page and hint that names a planned release must be updated, and the GitHub milestones renamed.
-- `exceptions.overrides`, table years and the rest wait longer than under Option 1 if Option 1 had shipped on time.
+- `exceptions.overrides`, table years and the other features of 0.3.0 and 0.4.0 arrive after 0.2.0 has shipped. Under Option 1 they would all have arrived in 0.2.0, so if that single release had shipped when planned, they would have arrived sooner than they will under this option.
 
 ### Option 3: Ship features one per patch release (0.2.1, 0.2.2, and so on)
 
