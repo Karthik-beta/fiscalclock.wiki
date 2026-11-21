@@ -2,7 +2,7 @@
 
 Real fiscal calendars combine three independent choices (how the year is bounded, subdivided and named), and no existing open library models them as data shared across Rust, Python and JavaScript.
 
-Last reviewed: 15 Nov 2026
+Last reviewed: 21 Nov 2026
 
 This page summarises the research proposal and the gap analysis, with the corrections that re-checking on 31 Oct 2026 required. Every source and check is on the [Evidence](Evidence) page; requirements are on the [PDR](PDR) page. Terms follow the [Glossary](Glossary). Example calendars on this page are descriptions of what sources say, not definitions checked as conformance vectors, unless a vector is named.
 
@@ -46,7 +46,7 @@ The same dates get different labels in different organisations, so naming is con
 | By start year (Japan) | The proposal says "many Japanese companies" name April 2025 to March 2026 "FY2025". | **Unverified** |
 | By both years | The proposal says "FY 2025-26" or "2025/26" is common in India, the UK and Australia. | **Unverified** for the UK and Australia |
 | India: FY and AY | The proposal said Indian income tax gives one April–March year two names, FY 2025-26 and AY 2026-27. **Correction:** these are different years. AY 2026-27 is the assessment year that follows FY 2025-26, in which that year's income is assessed. Under the Income-tax Act, 2025, which applies from 1 April 2026, "previous year" becomes "tax year", and "the use of term 'assessment year' has been discontinued" ([Income Tax Department FAQ](https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/objective-and-scope-new-act-faq)). | Corrected; see the note below |
-| Era numbering | Sakura City publishes budget documents headed 令和8年度 ([Sakura City](https://www.city.sakura.lg.jp/soshiki/zaiseika/73/3214.html)). The mapping to April 2026 to March 2027 needs a second source. | Partly verified |
+| Era numbering | Sakura City publishes budget documents headed 令和8年度 ([Sakura City](https://www.city.sakura.lg.jp/soshiki/zaiseika/73/3214.html)). The Yamagata Labour Bureau gives the period of its 令和8年度 rates as "令和8年4月1日～令和9年3月31日" ([MHLW](https://jsite.mhlw.go.jp/yamagata-roudoukyoku/koyouhoken-20260316.html)), so 令和8年度 is April 2026 to March 2027. Nagoya renamed the fiscal year from April 2019 from 平成31年度 to 令和元年度 at the era change ([City of Nagoya](https://www.city.nagoya.jp/shisei/zaisei/1002655/1034927/1002876/1002877/1002878/1002885/1002888.html)). See [ADR-0037](ADR-0037-eras-and-templates-ambiguous). | Verified (21 Nov 2026) |
 | Offset numbering (Thailand) | The proposal says Thai government years use the Buddhist Era (CE + 543). The 543-year difference is sourced only to [Wikipedia](https://en.wikipedia.org/wiki/Thai_solar_calendar), and no source found says Thai fiscal years are numbered this way. | **Unverified** |
 | Short and aggregate forms | "FY26", "Q3 FY26", "3Q26", "P07", "H1", "9M", "YTD", "LTM" (proposal). Aggregate labels are unscheduled ([PDR](PDR) FR-035). | Examples only |
 

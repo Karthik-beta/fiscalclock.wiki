@@ -2,11 +2,11 @@
 
 Every failure is an error object with a stable code from the catalogue, a JSON path, a message and a hint where one helps, and an input with more than one reading returns an error listing every candidate instead of a guess.
 
-Last reviewed: 15 Nov 2026
+Last reviewed: 21 Nov 2026
 
 ## Status
 
-**Accepted** on 31 Oct 2026. Decided by the research documents: design principle 9 of the research proposal and its section "Errors it can fix". **Built in 0.1.0** for runtime ambiguity (`AMBIGUOUS_LABEL`). The validation-time check `TEMPLATES_AMBIGUOUS` is planned for 0.3 ([Roadmap](Roadmap); 0.2 until [ADR-0031](ADR-0031-themed-releases)).
+**Accepted** on 31 Oct 2026. Decided by the research documents: design principle 9 of the research proposal and its section "Errors it can fix". **Built in 0.1.0** for runtime ambiguity (`AMBIGUOUS_LABEL`). The validation-time check `TEMPLATES_AMBIGUOUS` is not added to spec version 1, because it would reject definitions that 0.2.0 accepts ([ADR-0037](ADR-0037-eras-and-templates-ambiguous), Accepted, 21 Nov 2026).
 
 ## Context
 

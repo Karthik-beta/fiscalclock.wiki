@@ -2,7 +2,7 @@
 
 This page lists every Architecture Decision Record for fiscalclock, with its status and the release it concerns, and explains how to propose a new one.
 
-Last reviewed: 15 Nov 2026
+Last reviewed: 21 Nov 2026
 
 ADRs follow the MADR layout described in [ADR-0001](ADR-0001-record-architecture-decisions). **Accepted** decisions are **Decided**; **Proposed** decisions are open and are not implemented. "Delegation" means the maintainer asked for the roadmap and 0.1.0 to be decided and built without them; those ADRs were accepted on 31 Oct 2026 and may be revisited. 0.1.0 was released on 31 Oct 2026 ([v0.1.0](https://github.com/Karthik-beta/fiscalclock/releases/tag/v0.1.0)). ADRs 0022, 0024 and 0027 were accepted under the same delegation on 1 Nov 2026. [ADR-0031](ADR-0031-themed-releases), accepted by the maintainer on 15 Nov 2026, split the old 0.2 plan into 0.2, 0.3 and 0.4 and moved the later releases back by two numbers; the Release column below follows it.
 
@@ -14,12 +14,12 @@ ADRs follow the MADR layout described in [ADR-0001](ADR-0001-record-architecture
 | 0002 | [Single Rust core with thin bindings](ADR-0002-single-rust-core-with-thin-bindings) | Accepted | 0.1.0 (built) |
 | 0003 | [Own date type, no date-crate dependency in the core](ADR-0003-own-date-type) | Accepted | 0.1.0 (built); optional conversions 0.4 |
 | 0004 | [Calendar as data with no presets; registry outside the API](ADR-0004-calendar-as-data-no-presets) | Accepted | 0.1.0 (built); registry 0.6 |
-| 0005 | [Independent definition blocks](ADR-0005-independent-definition-blocks) | Accepted | 0.1.0 (built); `exceptions.history` 0.2; `exceptions.overrides` 0.3 |
+| 0005 | [Independent definition blocks](ADR-0005-independent-definition-blocks) | Accepted | 0.1.0 (built); `exceptions.history` 0.2; `exceptions.overrides` not scheduled (ADR-0038) |
 | 0006 | [Civil dates only](ADR-0006-civil-dates-only) | Accepted | 0.1.0 (built); zone helper not scheduled |
 | 0007 | [Half-open intervals](ADR-0007-half-open-intervals) | Accepted | 0.1.0 (built) |
 | 0008 | [Canonical JSON and `calendar_id`](ADR-0008-canonical-json-and-calendar-id) | Accepted | 0.1.0 (built) |
 | 0009 | [JSON Schema generated from Rust types](ADR-0009-json-schema-from-rust-types) | Accepted (implementation planned for 0.4) | 0.4; published schema 0.6 |
-| 0010 | [Structured errors; ambiguity is an error](ADR-0010-structured-errors-ambiguity-is-an-error) | Accepted | 0.1.0 (built); `TEMPLATES_AMBIGUOUS` 0.3 |
+| 0010 | [Structured errors; ambiguity is an error](ADR-0010-structured-errors-ambiguity-is-an-error) | Accepted | 0.1.0 (built); `TEMPLATES_AMBIGUOUS` not in spec version 1 (ADR-0037) |
 | 0011 | [PyO3 and maturin with abi3 plus free-threaded wheels](ADR-0011-pyo3-maturin-abi3-and-free-threaded-wheels) | Accepted | 0.1.0 (built) |
 | 0012 | [Arrow PyCapsule Interface as the Python bulk path](ADR-0012-arrow-pycapsule-bulk-path) | Accepted (planned for 0.4) | 0.4 |
 | 0013 | [MCP server shipped through the npm and PyPI packages](ADR-0013-mcp-server-in-npm-and-pypi-packages) | Accepted (planned for 0.6) | 0.6 |
@@ -32,7 +32,7 @@ ADRs follow the MADR layout described in [ADR-0001](ADR-0001-record-architecture
 | 0020 | [npm build with wasm-bindgen](ADR-0020-npm-build-with-wasm-bindgen) | Accepted (delegation) | 0.1.0 (built) |
 | 0021 | [exceptions, history, transitions and table years ship in 0.2](ADR-0021-exceptions-and-table-years-release) | Accepted (delegation); amended by ADR-0031 and ADR-0032 | 0.1.0 (rejects them); history and transitions 0.2; the rest 0.3 |
 | 0022 | [Whether table years accept period boundaries](ADR-0022-table-years-with-period-boundaries) | Accepted (delegation) | 0.3 |
-| 0023 | [Week numbering has no default; 0.1.0 supports `contains_start` only](ADR-0023-week-numbering-without-default) | Accepted (delegation) | 0.1.0 (built); `first_full` 0.3 |
+| 0023 | [Week numbering has no default; 0.1.0 supports `contains_start` only](ADR-0023-week-numbering-without-default) | Accepted (delegation) | 0.1.0 (built); `first_full` not scheduled (ADR-0036) |
 | 0024 | [`stub` semantics for fixed-date years with week-based periods](ADR-0024-stub-semantics) | Accepted (delegation) | 0.3 |
 | 0025 | [Minimum supported versions: Rust 1.85, Python 3.10, Node.js 22](ADR-0025-minimum-supported-versions) | Accepted (delegation) | 0.1.0 (applied) |
 | 0026 | [Project name fiscalclock](ADR-0026-project-name) | Accepted (delegation) | 0.1.0 (not yet claimed) |
@@ -42,6 +42,12 @@ ADRs follow the MADR layout described in [ADR-0001](ADR-0001-record-architecture
 | 0030 | [Type-safe public API in every package](ADR-0030-type-safe-public-api-in-every-package) | Proposed | Not scheduled |
 | 0031 | [Split Phase 2 into themed releases; 0.2.0 is calendars that change](ADR-0031-themed-releases) | Accepted (maintainer decision, 15 Nov 2026) | 0.2 to 1.0 (plan) |
 | 0032 | [Year-rule history and transition periods](ADR-0032-year-rule-history-and-transitions) | Accepted (maintainer decision, 15 Nov 2026) | 0.2 |
+| 0033 | [The `anchored` subdivision and `RULE_CONFLICT`](ADR-0033-anchored-subdivision-and-rule-conflict) | Accepted (maintainer decision, 21 Nov 2026) | 0.3 |
+| 0034 | [Special periods](ADR-0034-special-periods) | Accepted (maintainer decision, 21 Nov 2026) | 0.3 |
+| 0035 | [`extra_week.standalone` and `extra_week.by_year` are deferred](ADR-0035-extra-week-standalone-and-by-year) | Accepted (maintainer decision, 21 Nov 2026) | Not scheduled |
+| 0036 | [`first_full` week numbering is deferred](ADR-0036-first-full-week-numbering-deferred) | Accepted (maintainer decision, 21 Nov 2026) | Not scheduled |
+| 0037 | [Eras, and no `TEMPLATES_AMBIGUOUS` in spec version 1](ADR-0037-eras-and-templates-ambiguous) | Accepted (maintainer decision, 21 Nov 2026) | 0.3 (eras) |
+| 0038 | [`exceptions.overrides` is deferred](ADR-0038-exceptions-overrides-deferred) | Accepted (maintainer decision, 21 Nov 2026) | Not scheduled |
 
 ## Contradictions in the source documents
 
@@ -56,7 +62,7 @@ The [PDR](PDR) lists contradictions D1 to D12 found in the research documents. T
 | D5, five or seven oracles | [ADR-0019](ADR-0019-cross-language-conformance-by-json) | Noted; does not affect the decision |
 | D6, release of `equivalent_day` | [ADR-0016](ADR-0016-required-modes-equivalent-day-and-proration) | Follows the proposal's order (0.3 in the proposal; 0.5 since ADR-0031) |
 | D10, unsourced naming claims | [ADR-0029](ADR-0029-unique-year-numbers-and-majority-naming) | Open |
-| D11, Care.com divergence years | [ADR-0021](ADR-0021-exceptions-and-table-years-release) | Open |
+| D11, Care.com divergence years | [ADR-0021](ADR-0021-exceptions-and-table-years-release), [ADR-0033](ADR-0033-anchored-subdivision-and-rule-conflict) | Resolved by ADR-0033 (implementation planned for 0.3) |
 | D12, `anchored` and special periods in v0.1 | [ADR-0021](ADR-0021-exceptions-and-table-years-release) | Resolved for 0.1.0 |
 
 D7, D8 and D9 do not concern a design decision recorded here; the PDR and the [Evidence](Evidence) page cover them.

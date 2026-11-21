@@ -2,7 +2,7 @@
 
 fiscalclock is built in eight phases, Phase 0 to Phase 7, and each of the first seven ends at a gate: a list of checks that must all pass before the next release is published. Each release from 0.2.0 has one theme. The gates measure correctness evidence, not feature counts. No dates are set.
 
-Last reviewed: 15 Nov 2026
+Last reviewed: 21 Nov 2026
 
 **Status of this page: Proposed.** The research proposal described six phases and five gates but did not include their content. The maintainer asked for this roadmap to be drafted so that 0.1.0 could be built and published, and it will be revised after 0.1.0 ships. Changes to a gate need an ADR (see [ADR-0001](ADR-0001-record-architecture-decisions)). [ADR-0031](ADR-0031-themed-releases) (Accepted by the maintainer on 15 Nov 2026) split the old Phase 2 into three themed releases, set Gate C, and moved the later phases back by two numbers.
 
@@ -21,7 +21,7 @@ Each phase has a [milestone](https://github.com/Karthik-beta/fiscalclock/milesto
 | Phase 0: Foundations | none | Repository, evidence, spec, conformance format | Gate A |
 | Phase 1: v0.1 | 0.1.0 | Fixed-date and week-based years, labels, date dimension, explain; Rust, Python and npm packages | Gate B |
 | Phase 2: v0.2 | 0.2.0 | Calendars that change: year-rule history with optional transition periods | Gate C |
-| Phase 3: v0.3 | 0.3.0 | Irregular shapes: table years, `stub`, anchored periods, special periods, other extra-week placements, `first_full`, eras, overrides | Gate D |
+| Phase 3: v0.3 | 0.3.0 | Irregular shapes: table years, `stub`, anchored periods, special periods, eras | Gate D |
 | Phase 4: v0.4 | 0.4.0 | Ranges and amounts: range operations, proration, bulk paths, benchmarks, JSON Schema | Gate E |
 | Phase 5: v0.5 | 0.5.0 | Comparable periods, equivalent day, cross-calendar mapping | Gate F |
 | Phase 6: v0.6 | 0.6.0 | Agent tooling: CLI, MCP server, `describe`, `infer`, published schema, registry | Gate G |
@@ -98,13 +98,13 @@ Theme: irregular shapes ([ADR-0031](ADR-0031-themed-releases)).
 Scope:
 
 - `table` years and the `table` subdivision ([ADR-0022](ADR-0022-table-years-with-period-boundaries)). With them, `year_number: "table"` becomes `INVALID_VALUE`, as ADR-0022 decides.
-- `stub` semantics ([ADR-0024](ADR-0024-stub-semantics)), the `anchored` subdivision (broadcast calendar), special periods, `extra_week.standalone` and `by_year`, `first_full` week numbering and eras.
-- `exceptions.overrides`.
-- `RULE_CONFLICT` and `TEMPLATES_AMBIGUOUS` validation.
+- `stub` semantics ([ADR-0024](ADR-0024-stub-semantics)), the `anchored` subdivision (broadcast calendar) with `RULE_CONFLICT` ([ADR-0033](ADR-0033-anchored-subdivision-and-rule-conflict)), special periods ([ADR-0034](ADR-0034-special-periods)) and eras ([ADR-0037](ADR-0037-eras-and-templates-ambiguous)).
+
+Not scheduled, for lack of a cited calendar or of a use: `extra_week.standalone` and `by_year` ([ADR-0035](ADR-0035-extra-week-standalone-and-by-year)), `first_full` week numbering ([ADR-0036](ADR-0036-first-full-week-numbering-deferred)) and `exceptions.overrides` ([ADR-0038](ADR-0038-exceptions-overrides-deferred)). `TEMPLATES_AMBIGUOUS` is not added to spec version 1, because it would reject definitions that 0.2.0 accepts ([ADR-0037](ADR-0037-eras-and-templates-ambiguous)).
 
 **Gate D**:
 
-1. Cited conformance vectors pass for Vishay, Costco, Kroger and Care.com, each quoting its filing; the Care.com vector expects `RULE_CONFLICT` with the affected years.
+1. Cited conformance vectors pass for Vishay (`stub`), Care.com and Japanese era labels, each quoting its source. The Care.com vector expects `RULE_CONFLICT` with the affected years under the inclusive reading of its year rule ([ADR-0033](ADR-0033-anchored-subdivision-and-rule-conflict)); the era vector covers 令和8年度 and both labels of the 2019 fiscal year ([ADR-0037](ADR-0037-eras-and-templates-ambiguous)). Costco and Kroger, listed here until 21 Nov 2026, have had cited vectors since 0.2.0 that use no 0.3 feature, so item 3 covers them ([ADR-0035](ADR-0035-extra-week-standalone-and-by-year)).
 2. The definition parser and label parser have been fuzzed for at least 24 CPU hours in total with no panic, hang or unbounded allocation.
 3. All earlier gate checks still pass.
 

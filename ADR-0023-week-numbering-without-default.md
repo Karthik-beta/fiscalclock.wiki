@@ -2,11 +2,11 @@
 
 `week.numbering` is required in every definition, and 0.1.0 implements only `contains_start`, with `first_full` reserved for 0.3.
 
-Last reviewed: 15 Nov 2026
+Last reviewed: 21 Nov 2026
 
 ## Status
 
-**Accepted** on 31 Oct 2026 under the maintainer's delegation; may be revisited. The research proposal left this open ("Week numbering default for calendar-month years: `contains_start` or `first_full`, or no default"), and the maintainer asked for the roadmap and 0.1.0 to be decided and built without them. **Built in 0.1.0.**
+**Accepted** on 31 Oct 2026 under the maintainer's delegation; may be revisited. The research proposal left this open ("Week numbering default for calendar-month years: `contains_start` or `first_full`, or no default"), and the maintainer asked for the roadmap and 0.1.0 to be decided and built without them. **Built in 0.1.0.** [ADR-0036](ADR-0036-first-full-week-numbering-deferred) (Accepted, 21 Nov 2026) defers `first_full` to no scheduled release; where this page says 0.3 for it, read "not scheduled".
 
 ## Context
 

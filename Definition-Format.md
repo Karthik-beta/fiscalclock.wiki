@@ -2,7 +2,7 @@
 
 A fiscalclock calendar is one JSON definition made of five independent blocks, and this page explains each field, the validation codes and four worked definitions.
 
-Last reviewed: 15 Nov 2026
+Last reviewed: 21 Nov 2026
 
 The normative text is [`spec/definition-v1.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/spec/definition-v1.md). This page explains it and adds the history behind it. Where the two disagree, the spec wins; please report the difference through the documentation issue form linked in the footer.
 
@@ -247,14 +247,14 @@ The research proposal also lists codes that 0.1.0 does not have: `STUB_WITHOUT_F
 | Field or value | Planned release |
 | --- | --- |
 | `year.type: "table"` | 0.3 |
-| `subdivision.type: "anchored"` (the broadcast calendar shape) | 0.3 |
+| `subdivision.type: "anchored"` (the broadcast calendar shape) | 0.3, as decided in [ADR-0033](ADR-0033-anchored-subdivision-and-rule-conflict) |
 | `subdivision.stub` | 0.3, as decided in [ADR-0024](ADR-0024-stub-semantics) |
-| `subdivision.special_periods` | 0.3 |
-| `extra_week.standalone`, `extra_week.by_year` | 0.3 |
-| `week.numbering: "first_full"` | 0.3 |
-| `year_number: "table"`, `eras` | 0.3; `year_number: "table"` then becomes `INVALID_VALUE` ([ADR-0022](ADR-0022-table-years-with-period-boundaries)) |
+| `subdivision.special_periods` | 0.3, as decided in [ADR-0034](ADR-0034-special-periods) |
+| `extra_week.standalone`, `extra_week.by_year` | Not scheduled ([ADR-0035](ADR-0035-extra-week-standalone-and-by-year)) |
+| `week.numbering: "first_full"` | Not scheduled ([ADR-0036](ADR-0036-first-full-week-numbering-deferred)) |
+| `year_number: "table"`, `eras` | 0.3; `year_number: "table"` then becomes `INVALID_VALUE` ([ADR-0022](ADR-0022-table-years-with-period-boundaries)), and `eras` is decided in [ADR-0037](ADR-0037-eras-and-templates-ambiguous) |
 | `exceptions.history` | 0.2, as decided in [ADR-0032](ADR-0032-year-rule-history-and-transitions) |
-| `exceptions.overrides` | 0.3 |
+| `exceptions.overrides` | Not scheduled ([ADR-0038](ADR-0038-exceptions-overrides-deferred)) |
 
 ## Worked definitions
 

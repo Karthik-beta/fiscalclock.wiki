@@ -2,13 +2,15 @@
 
 `exceptions` (`overrides`, `history`, `transitions`) and `table` years are designed but not implemented in 0.1.0; they are rejected with `UNSUPPORTED_FEATURE` and planned for 0.2.
 
-Last reviewed: 15 Nov 2026
+Last reviewed: 21 Nov 2026
 
 ## Status
 
 **Accepted** on 31 Oct 2026 under the maintainer's delegation; may be revisited. The research proposal left this open ("Whether `history`, `transitions` and `table` years ship in v0.1 or v0.2"), and the maintainer asked for the roadmap and 0.1.0 to be decided and built without them. **Applied in 0.1.0** as rejection; the features themselves are **planned for 0.2**.
 
 **Amended by [ADR-0031](ADR-0031-themed-releases)** (Accepted, 15 Nov 2026): only `exceptions.history` with transition periods is planned for 0.2. `exceptions.overrides`, `table` years, `year_number: "table"`, `anchored`, `stub`, special periods, `extra_week.standalone` and `by_year`, `first_full`, eras and `RULE_CONFLICT` move to 0.3. The decision below, to reserve and reject these parts in 0.1.0, is unchanged; where it says 0.2, read the release on the [Roadmap](Roadmap).
+
+**Amended by ADRs 0035, 0036 and 0038** (Accepted, 21 Nov 2026): `extra_week.standalone` and `by_year` ([ADR-0035](ADR-0035-extra-week-standalone-and-by-year)), `first_full` ([ADR-0036](ADR-0036-first-full-week-numbering-deferred)) and `exceptions.overrides` ([ADR-0038](ADR-0038-exceptions-overrides-deferred)) stay reserved and are not scheduled.
 
 **Amended by [ADR-0032](ADR-0032-year-rule-history-and-transitions)** (Accepted, 15 Nov 2026): the format has no `exceptions.transitions` list. A transition is nested in the history entry it leads into, and `exceptions.transitions` is `UNKNOWN_FIELD` from 0.2.
 

@@ -2,11 +2,11 @@
 
 A definition has five blocks, `year`, `week`, `subdivision`, `naming` and `exceptions`, which are parsed and validated separately, and no field in one changes the meaning of a field in another unless the spec states the dependency.
 
-Last reviewed: 15 Nov 2026
+Last reviewed: 21 Nov 2026
 
 ## Status
 
-**Accepted** on 31 Oct 2026. Decided by the research documents: design principle 2 of the research proposal and finding 2 of the gap analysis. **Built in 0.1.0 for the four blocks it implements**; `exceptions` is reserved: `history` is planned for 0.2 and `overrides` for 0.3 ([ADR-0021](ADR-0021-exceptions-and-table-years-release), [ADR-0031](ADR-0031-themed-releases)).
+**Accepted** on 31 Oct 2026. Decided by the research documents: design principle 2 of the research proposal and finding 2 of the gap analysis. **Built in 0.1.0 for the four blocks it implements**; `exceptions` is reserved: `history` is built in 0.2 and `overrides` is not scheduled ([ADR-0038](ADR-0038-exceptions-overrides-deferred)) ([ADR-0021](ADR-0021-exceptions-and-table-years-release), [ADR-0031](ADR-0031-themed-releases)).
 
 ## Context
 

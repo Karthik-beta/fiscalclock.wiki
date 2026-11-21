@@ -2,7 +2,7 @@
 
 This product design record states the problem fiscalclock solves, who it is for, what it must do in each release, and how each requirement is checked.
 
-Last reviewed: 15 Nov 2026
+Last reviewed: 21 Nov 2026
 
 Labels on this page follow the [Glossary](Glossary). **Decided** means settled by the research documents or an Accepted ADR. **Proposed** means open. **Built in 0.1.0** means implemented on `main` and covered by tests; 0.1.0 is built and passes CI but has not been published to any registry as of 31 Oct 2026 ([CHANGELOG](https://github.com/Karthik-beta/fiscalclock/blob/main/CHANGELOG.md)). Releases match the [Roadmap](Roadmap), which is itself **Proposed**. Sources for factual claims are on the [Evidence](Evidence) page; the landscape is on the [Analysis](Analysis) page.
 
@@ -64,14 +64,14 @@ Each requirement names its release (from the [Roadmap](Roadmap)) and whether it 
 | FR-004 | `table` years with explicit boundaries, defined only between the first and last entry, and a `table` subdivision for period boundaries that follow no rule ([ADR-0021](ADR-0021-exceptions-and-table-years-release), [ADR-0022](ADR-0022-table-years-with-period-boundaries), Accepted). | 0.3 | No (rejected with `UNSUPPORTED_FEATURE`) |
 | FR-005 | `calendar_months` subdivision with `month_start_day` and `quarters`. | 0.1 | Yes |
 | FR-006 | `week_pattern` subdivision with 12 or 13 periods, `quarters`, and a required `extra_week.period`. | 0.1 | Yes |
-| FR-007 | `anchored` subdivision: each period ends by an anchor rule applied to each calendar month (broadcast calendar). | 0.3 | No |
+| FR-007 | `anchored` subdivision: each period ends by an anchor rule applied to each calendar month (broadcast calendar) ([ADR-0033](ADR-0033-anchored-subdivision-and-rule-conflict)). | 0.3 | No |
 | FR-008 | `stub`: a fixed-date year with week-based periods, whose `stub.anchor` ends the first period and whose first and last periods absorb partial weeks (`stub.absorb: "first_and_last"`) ([ADR-0024](ADR-0024-stub-semantics), Accepted). | 0.3 | No |
-| FR-009 | Zero-length special periods attached to the last period (SAP periods 13–16); never returned by `locate`. | 0.3 | No |
-| FR-010 | `extra_week.standalone` and `extra_week.by_year`. | 0.3 | No |
-| FR-011 | A `week` block with `starts_on` and a required `numbering`; 0.1.0 supports `contains_start` only ([ADR-0023](ADR-0023-week-numbering-without-default)). `first_full` follows in 0.3. | 0.1 (`first_full` 0.3) | Yes (`contains_start`) |
+| FR-009 | Zero-length special periods attached to the last period (SAP periods 13–16); never returned by `locate` ([ADR-0034](ADR-0034-special-periods)). | 0.3 | No |
+| FR-010 | `extra_week.standalone` and `extra_week.by_year`. Deferred: no cited calendar uses either ([ADR-0035](ADR-0035-extra-week-standalone-and-by-year)). | Not scheduled | No |
+| FR-011 | A `week` block with `starts_on` and a required `numbering`; 0.1.0 supports `contains_start` only ([ADR-0023](ADR-0023-week-numbering-without-default)). `first_full` is deferred ([ADR-0036](ADR-0036-first-full-week-numbering-deferred)). | 0.1 (`first_full` not scheduled) | Yes (`contains_start`) |
 | FR-012 | `exceptions.history`: entries that change the year rule and subdivision from a date (`from`), each with an optional transition period with its own subdivision; year numbers may skip only at a change; the label placeholder `{yy_end}` ([ADR-0032](ADR-0032-year-rule-history-and-transitions), Accepted). `exceptions.overrides` follows in 0.3. | 0.2 (`overrides` 0.3) | No |
 | FR-013 | Validate the whole supported range and report every error with a stable `code`, a JSON `path`, a `message` and, where it helps, a `hint` ([`spec/api-v1.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/spec/api-v1.md#error-catalogue)). | 0.1 | Yes |
-| FR-014 | `RULE_CONFLICT` (two rules imply different dates for one boundary, listing the years affected) and `TEMPLATES_AMBIGUOUS`. | 0.3 | No |
+| FR-014 | `RULE_CONFLICT` (two rules imply different dates for one boundary, listing the years affected) ([ADR-0033](ADR-0033-anchored-subdivision-and-rule-conflict)). `TEMPLATES_AMBIGUOUS` is not added to spec version 1; ambiguous labels stay `AMBIGUOUS_LABEL` from `parse` ([ADR-0037](ADR-0037-eras-and-templates-ambiguous)). | 0.3 (`RULE_CONFLICT`) | No |
 | FR-015 | Reject every reserved part of the format with `UNSUPPORTED_FEATURE` and a hint naming the planned release, so no definition is silently misread. | 0.1 | Yes |
 | FR-016 | Canonical form and `calendar_id`: the first 16 hex characters of the SHA-256 of the canonical form ([ADR-0008](ADR-0008-canonical-json-and-calendar-id)). | 0.1 | Yes |
 | FR-017 | A JSON Schema for definitions generated from the Rust types, with every vector's definition validated against it ([ADR-0009](ADR-0009-json-schema-from-rust-types)). Published at a versioned URL in 0.6. | 0.4 (published 0.6) | No |
@@ -93,7 +93,7 @@ Each requirement names its release (from the [Roadmap](Roadmap)) and whether it 
 | FR-031 | `format` a period with a named or default scheme. | 0.1 | Yes |
 | FR-032 | `parse` a label into one period, or return `AMBIGUOUS_LABEL` with every candidate, or `LABEL_NOT_RECOGNISED`. | 0.1 | Yes |
 | FR-033 | Reject schemes that give two fiscal years the same number or skip one (`YEAR_NUMBER_COLLISION`), and `majority` ties (`MAJORITY_TIE`) ([ADR-0029](ADR-0029-unique-year-numbers-and-majority-naming)). | 0.1 | Yes |
-| FR-034 | Era tables and `year_number: "table"`. | 0.3 | No |
+| FR-034 | Era tables ([ADR-0037](ADR-0037-eras-and-templates-ambiguous)) and `year_number: "table"` ([ADR-0022](ADR-0022-table-years-with-period-boundaries)). | 0.3 | No |
 | FR-035 | Aggregate labels parsed to ranges (H1, 9M, YTD, LTM, TTM) and built-in template aliases. | Unscheduled | No |
 
 ### Date dimension and explain
@@ -191,9 +191,9 @@ Only metrics that can be measured are listed. Where no baseline exists yet, the 
 | --- | --- | --- |
 | Conformance pass rate in each package | CI test jobs for Rust, Python and JavaScript | All vector files pass in the CI run on `main` |
 | Cross-language identity | CI job `identical-output`: number of transcripts identical to Rust's, out of all produced | The job requires 14 of 14 |
-| Claims reproduced by script | `research/verification/verify_claims.py` output, diffed by the docs workflow | 19 passed, 0 failed ([expected output](https://github.com/Karthik-beta/fiscalclock/blob/main/research/verification/expected_output.txt)) |
-| Cited conformance vectors | Count of files in `conformance/vectors/cited/` | 2 (Apple, NRF); Gate C adds the transition periods of P&G Hygiene and Health Care, Siemens Limited and Linde India, and Gate D adds Vishay, Costco, Kroger and Care.com |
-| Open contradictions in the source documents | Count of D1 to D12 below with status Open | 2 (D10 in part, D11) |
+| Claims reproduced by script | `research/verification/verify_claims.py` output, diffed by the docs workflow | 22 passed, 0 failed as of 21 Nov 2026 ([expected output](https://github.com/Karthik-beta/fiscalclock/blob/main/research/verification/expected_output.txt)) |
+| Cited conformance vectors | Count of files in `conformance/vectors/cited/` | 2 (Apple, NRF); Gate C adds the transition periods of P&G Hygiene and Health Care, Siemens Limited and Linde India, and Gate D adds Vishay, Care.com and Japanese era labels |
+| Open contradictions in the source documents | Count of D1 to D12 below with status Open | 1 (D10 in part) |
 | `fiscalyear` issues addressed by a published release | For #1, #6, #10 and #20, whether a published fiscalclock release has the matching feature | 0 published. In the 0.1.0 build: #1 by `week_pattern`, #6 by having no global state, #10 by week numbering, #20 by `short_month`. This mapping is the project's own reading of the issues. |
 | Downloads | crates.io, PyPI and npm download APIs | No baseline: nothing is published |
 
@@ -215,7 +215,7 @@ The research proposal is the source of truth and the gap analysis is supporting 
 | D8 | The gap analysis says every claim was checked against a primary source, but some sources are Wikipedia and a forum post. | **Handled** on the [Evidence](Evidence) page, which classifies each source's method. |
 | D9 | The gap analysis uses `is_long`; the proposal uses `has_extra_week`. | **Resolved:** `has_extra_week` ([Glossary](Glossary), spec). |
 | D10 | Unsourced naming claims: Thai government years in the Buddhist Era, "many Japanese companies" naming by start year, "FY 2025-26" common in India, the UK and Australia, and Indian FY/AY naming. | **Partly resolved.** India FY/AY now has an official source, which corrects the claim (see [Evidence](Evidence#unverified-claims) and [Analysis](Analysis#the-naming-axis)). The other three remain unverified. |
-| D11 | The Care.com divergence years depend on reading "closest and prior to December 31" as "on or before"; read strictly, 2022 also diverges, and other years outside 2019–2028 diverge too. Care.com also moved to a calendar year in 2019. | **Open.** Checks C16 and C17 record both readings. The Gate D vector must state which reading it encodes. |
+| D11 | The Care.com divergence years depend on reading "closest and prior to December 31" as "on or before"; read strictly, 2022 also diverges, and other years outside 2019–2028 diverge too. Care.com also moved to a calendar year in 2019. | **Resolved** by [ADR-0033](ADR-0033-anchored-subdivision-and-rule-conflict): both readings can be written as data (anchor day 31 or 30, rule `last`), and the Gate D vector uses the inclusive reading and says so. |
 | D12 | Whether `anchored` subdivision and `special_periods` are in v0.1 is unclear. | **Resolved for 0.1.0:** both are reserved and rejected with `UNSUPPORTED_FEATURE`; the Roadmap plans them for 0.3. |
 
 ### Other open questions
@@ -238,17 +238,20 @@ Paths are on `main`. "Planned" means the test or vector does not exist yet.
 | FR-012 | [ADR-0032](ADR-0032-year-rule-history-and-transitions), [ADR-0031](ADR-0031-themed-releases) | Planned (0.2): cited transition vectors for P&G Hygiene and Health Care, Siemens Limited and Linde India, the history generator, the differential test and properties with exceptions ([Gate C](Roadmap#phase-2-v02)) |
 | FR-005 | [ADR-0005](ADR-0005-independent-definition-blocks) | [`fixed-apr-1-india.json`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/vectors/oracle/fixed-apr-1-india.json), [`fixed-oct-1-us-federal.json`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/vectors/oracle/fixed-oct-1-us-federal.json) |
 | FR-006 | [ADR-0005](ADR-0005-independent-definition-blocks) | [`nrf-4-5-4.json`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/vectors/oracle/nrf-4-5-4.json), [`nrf-53-week-years.json`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/vectors/cited/nrf-53-week-years.json), [`apple-10q-2023-12-30.json`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/vectors/cited/apple-10q-2023-12-30.json) |
-| FR-007, FR-009, FR-010 | [ADR-0021](ADR-0021-exceptions-and-table-years-release) | Planned (0.3); broadcast arithmetic is pre-checked by C10 to C14 |
-| FR-008 | [ADR-0024](ADR-0024-stub-semantics) | Planned (0.3): Vishay cited vector |
+| FR-007 | [ADR-0033](ADR-0033-anchored-subdivision-and-rule-conflict) | Planned (0.3); broadcast arithmetic is pre-checked by C10 to C14 |
+| FR-009 | [ADR-0034](ADR-0034-special-periods) | Planned (0.3) |
+| FR-010 | [ADR-0035](ADR-0035-extra-week-standalone-and-by-year) | Not scheduled |
+| FR-008 | [ADR-0024](ADR-0024-stub-semantics) | Planned (0.3): Vishay cited vector; quarter ends quoted, C20 and C21 |
 | FR-011 | [ADR-0023](ADR-0023-week-numbering-without-default) | [`spec_rules.rs`](https://github.com/Karthik-beta/fiscalclock/blob/main/crates/core/tests/spec_rules.rs), oracle vectors |
 | FR-013, FR-015 | [ADR-0010](ADR-0010-structured-errors-ambiguity-is-an-error) | [`validation.rs`](https://github.com/Karthik-beta/fiscalclock/blob/main/crates/core/tests/validation.rs); one vector per code in `conformance/vectors/errors/` |
-| FR-014 | [ADR-0010](ADR-0010-structured-errors-ambiguity-is-an-error) | Planned (0.3): Care.com vector expecting `RULE_CONFLICT`; C16, C17 |
+| FR-014 | [ADR-0010](ADR-0010-structured-errors-ambiguity-is-an-error), [ADR-0033](ADR-0033-anchored-subdivision-and-rule-conflict), [ADR-0037](ADR-0037-eras-and-templates-ambiguous) | Planned (0.3): Care.com vector expecting `RULE_CONFLICT`; C16, C17 |
 | FR-016 | [ADR-0008](ADR-0008-canonical-json-and-calendar-id) | [`calendar-id-pair-a.json`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/vectors/oracle/calendar-id-pair-a.json), [`calendar-id-pair-b.json`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/vectors/oracle/calendar-id-pair-b.json), [`canonical-non-ascii.json`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/vectors/oracle/canonical-non-ascii.json) |
 | FR-017 | [ADR-0009](ADR-0009-json-schema-from-rust-types) | Planned (0.4) |
 | FR-020 to FR-023 | [ADR-0007](ADR-0007-half-open-intervals) | [`conformance.rs`](https://github.com/Karthik-beta/fiscalclock/blob/main/crates/core/tests/conformance.rs), [`differential.rs`](https://github.com/Karthik-beta/fiscalclock/blob/main/crates/core/tests/differential.rs), [`properties.rs`](https://github.com/Karthik-beta/fiscalclock/blob/main/crates/core/tests/properties.rs) |
 | FR-030 to FR-032 | [ADR-0010](ADR-0010-structured-errors-ambiguity-is-an-error) | [`labels-ambiguous-india.json`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/vectors/oracle/labels-ambiguous-india.json), `parse_inverts_format` in [`properties.rs`](https://github.com/Karthik-beta/fiscalclock/blob/main/crates/core/tests/properties.rs) |
 | FR-033 | [ADR-0029](ADR-0029-unique-year-numbers-and-majority-naming) | [`spec_rules.rs`](https://github.com/Karthik-beta/fiscalclock/blob/main/crates/core/tests/spec_rules.rs), `conformance/vectors/errors/` |
-| FR-034, FR-035 | none yet | Planned |
+| FR-034 | [ADR-0037](ADR-0037-eras-and-templates-ambiguous) | Planned (0.3): cited era vector |
+| FR-035 | none yet | Planned |
 | FR-040 | [ADR-0008](ADR-0008-canonical-json-and-calendar-id) | [`dimension-nrf.json`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/vectors/oracle/dimension-nrf.json) |
 | FR-041 | [ADR-0010](ADR-0010-structured-errors-ambiguity-is-an-error) | [`json_api.rs`](https://github.com/Karthik-beta/fiscalclock/blob/main/crates/core/tests/json_api.rs) |
 | FR-050 to FR-052 | [ADR-0016](ADR-0016-required-modes-equivalent-day-and-proration) | Planned (0.4): proration properties in Gate E |
