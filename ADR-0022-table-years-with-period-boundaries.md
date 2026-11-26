@@ -2,13 +2,15 @@
 
 Period boundaries that follow no rule go in a separate `table` subdivision keyed by date, a `table` year lists only year start dates, and year numbers come from the naming block, not from the table.
 
-Last reviewed: 15 Nov 2026
+Last reviewed: 26 Nov 2026
 
 ## Status
 
 **Accepted** on 1 Nov 2026 under the maintainer's delegation; may be revisited. The research proposal left this open ("Decisions to make before v0.1"), and the maintainer asked for the open Phase 0 decisions to be completed without them ([issue #10](https://github.com/Karthik-beta/fiscalclock/issues/10)). **Not built**: `table` years are reserved for 0.2 and rejected with `UNSUPPORTED_FEATURE` in 0.1.0 ([ADR-0021](ADR-0021-exceptions-and-table-years-release)). This decision is implemented in 0.2.
 
 **Release moved by [ADR-0031](ADR-0031-themed-releases)** (Accepted, 15 Nov 2026): table years, the `table` subdivision and the change of `year_number: "table"` to `INVALID_VALUE` are implemented in 0.3, not 0.2. The decision is unchanged; where this page says 0.2, read 0.3.
+
+**Built** on `main` for 0.3.0 in [pull request 96](https://github.com/Karthik-beta/fiscalclock/pull/96) ([issue #85](https://github.com/Karthik-beta/fiscalclock/issues/85)). The final code names: `TABLE_NOT_INCREASING` for a list that is not strictly increasing, and the widened `SUBDIVISION_YEAR_MISMATCH` and `QUARTERS_SUM_MISMATCH`. `week_pattern` and `calendar_months` inside a `table` year are `UNSUPPORTED_COMBINATION`. The normative text is in [`spec/definition-v1.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/spec/definition-v1.md#type-table); where this page and the spec disagree, the spec wins.
 
 ## Context
 

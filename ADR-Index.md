@@ -2,7 +2,7 @@
 
 This page lists every Architecture Decision Record for fiscalclock, with its status and the release it concerns, and explains how to propose a new one.
 
-Last reviewed: 21 Nov 2026
+Last reviewed: 26 Nov 2026
 
 ADRs follow the MADR layout described in [ADR-0001](ADR-0001-record-architecture-decisions). **Accepted** decisions are **Decided**; **Proposed** decisions are open and are not implemented. "Delegation" means the maintainer asked for the roadmap and 0.1.0 to be decided and built without them; those ADRs were accepted on 31 Oct 2026 and may be revisited. 0.1.0 was released on 31 Oct 2026 ([v0.1.0](https://github.com/Karthik-beta/fiscalclock/releases/tag/v0.1.0)). ADRs 0022, 0024 and 0027 were accepted under the same delegation on 1 Nov 2026. [ADR-0031](ADR-0031-themed-releases), accepted by the maintainer on 15 Nov 2026, split the old 0.2 plan into 0.2, 0.3 and 0.4 and moved the later releases back by two numbers; the Release column below follows it.
 
@@ -31,7 +31,7 @@ ADRs follow the MADR layout described in [ADR-0001](ADR-0001-record-architecture
 | 0019 | [Cross-language conformance by comparing JSON output](ADR-0019-cross-language-conformance-by-json) | Accepted (maintainer decision) | 0.1.0 (built) |
 | 0020 | [npm build with wasm-bindgen](ADR-0020-npm-build-with-wasm-bindgen) | Accepted (delegation) | 0.1.0 (built) |
 | 0021 | [exceptions, history, transitions and table years ship in 0.2](ADR-0021-exceptions-and-table-years-release) | Accepted (delegation); amended by ADR-0031 and ADR-0032 | 0.1.0 (rejects them); history and transitions 0.2; the rest 0.3 |
-| 0022 | [Whether table years accept period boundaries](ADR-0022-table-years-with-period-boundaries) | Accepted (delegation) | 0.3 |
+| 0022 | [Whether table years accept period boundaries](ADR-0022-table-years-with-period-boundaries) | Accepted (delegation) | 0.3 (built on `main`) |
 | 0023 | [Week numbering has no default; 0.1.0 supports `contains_start` only](ADR-0023-week-numbering-without-default) | Accepted (delegation) | 0.1.0 (built); `first_full` not scheduled (ADR-0036) |
 | 0024 | [`stub` semantics for fixed-date years with week-based periods](ADR-0024-stub-semantics) | Accepted (delegation) | 0.3 |
 | 0025 | [Minimum supported versions: Rust 1.85, Python 3.10, Node.js 22](ADR-0025-minimum-supported-versions) | Accepted (delegation) | 0.1.0 (applied) |
@@ -56,7 +56,7 @@ The [PDR](PDR) lists contradictions D1 to D12 found in the research documents. T
 | Contradiction | ADR | State |
 | --- | --- | --- |
 | D1, `stub` shape | [ADR-0024](ADR-0024-stub-semantics) | Resolved (implementation planned for 0.3) |
-| D2, `year_number: "table"` and boundary numbers | [ADR-0021](ADR-0021-exceptions-and-table-years-release), [ADR-0022](ADR-0022-table-years-with-period-boundaries), [ADR-0029](ADR-0029-unique-year-numbers-and-majority-naming) | Resolved by ADR-0022 (implementation planned for 0.3) |
+| D2, `year_number: "table"` and boundary numbers | [ADR-0021](ADR-0021-exceptions-and-table-years-release), [ADR-0022](ADR-0022-table-years-with-period-boundaries), [ADR-0029](ADR-0029-unique-year-numbers-and-majority-naming) | Resolved by ADR-0022 (built on `main` for 0.3.0) |
 | D3, anchor weekday | [ADR-0028](ADR-0028-anchor-weekday-from-week-start) | Resolved |
 | D4, week sums in fixed-date years | [ADR-0024](ADR-0024-stub-semantics) | Resolved (implementation planned for 0.3) |
 | D5, five or seven oracles | [ADR-0019](ADR-0019-cross-language-conformance-by-json) | Noted; does not affect the decision |

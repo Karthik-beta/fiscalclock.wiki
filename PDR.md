@@ -2,7 +2,7 @@
 
 This product design record states the problem fiscalclock solves, who it is for, what it must do in each release, and how each requirement is checked.
 
-Last reviewed: 21 Nov 2026
+Last reviewed: 26 Nov 2026
 
 Labels on this page follow the [Glossary](Glossary). **Decided** means settled by the research documents or an Accepted ADR. **Proposed** means open. **Built in 0.1.0** means implemented on `main` and covered by tests; 0.1.0 is built and passes CI but has not been published to any registry as of 31 Oct 2026 ([CHANGELOG](https://github.com/Karthik-beta/fiscalclock/blob/main/CHANGELOG.md)). Releases match the [Roadmap](Roadmap), which is itself **Proposed**. Sources for factual claims are on the [Evidence](Evidence) page; the landscape is on the [Analysis](Analysis) page.
 
@@ -234,7 +234,7 @@ Paths are on `main`. "Planned" means the test or vector does not exist yet.
 | FR-001 | [ADR-0004](ADR-0004-calendar-as-data-no-presets), [ADR-0005](ADR-0005-independent-definition-blocks) | [`validation.rs`](https://github.com/Karthik-beta/fiscalclock/blob/main/crates/core/tests/validation.rs), `conformance/vectors/errors/` |
 | FR-002 | [ADR-0005](ADR-0005-independent-definition-blocks) | [`fixed-jan-31-clamp.json`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/vectors/oracle/fixed-jan-31-clamp.json), [`fixed-feb-30-next.json`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/vectors/oracle/fixed-feb-30-next.json) |
 | FR-003 | [ADR-0028](ADR-0028-anchor-weekday-from-week-start) | 42 `week-based-*` oracle vectors, such as [`week-based-end-nearest-saturday.json`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/vectors/oracle/week-based-end-nearest-saturday.json); [`iso-week-year.json`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/vectors/oracle/iso-week-year.json) |
-| FR-004 | [ADR-0021](ADR-0021-exceptions-and-table-years-release), [ADR-0022](ADR-0022-table-years-with-period-boundaries) | Planned (0.3); ADR-0022 Accepted |
+| FR-004 | [ADR-0021](ADR-0021-exceptions-and-table-years-release), [ADR-0022](ADR-0022-table-years-with-period-boundaries) | Built on `main` for 0.3.0 ([pull request 96](https://github.com/Karthik-beta/fiscalclock/pull/96)): `table-*` oracle and error vectors, `differential_table.rs`, `properties_table.rs` |
 | FR-012 | [ADR-0032](ADR-0032-year-rule-history-and-transitions), [ADR-0031](ADR-0031-themed-releases) | Planned (0.2): cited transition vectors for P&G Hygiene and Health Care, Siemens Limited and Linde India, the history generator, the differential test and properties with exceptions ([Gate C](Roadmap#phase-2-v02)) |
 | FR-005 | [ADR-0005](ADR-0005-independent-definition-blocks) | [`fixed-apr-1-india.json`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/vectors/oracle/fixed-apr-1-india.json), [`fixed-oct-1-us-federal.json`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/vectors/oracle/fixed-oct-1-us-federal.json) |
 | FR-006 | [ADR-0005](ADR-0005-independent-definition-blocks) | [`nrf-4-5-4.json`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/vectors/oracle/nrf-4-5-4.json), [`nrf-53-week-years.json`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/vectors/cited/nrf-53-week-years.json), [`apple-10q-2023-12-30.json`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/vectors/cited/apple-10q-2023-12-30.json) |

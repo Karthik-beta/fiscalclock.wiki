@@ -2,7 +2,7 @@
 
 A fiscalclock calendar is one JSON definition made of five independent blocks, and this page explains each field, the validation codes and four worked definitions.
 
-Last reviewed: 21 Nov 2026
+Last reviewed: 26 Nov 2026
 
 The normative text is [`spec/definition-v1.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/spec/definition-v1.md). This page explains it and adds the history behind it. Where the two disagree, the spec wins; please report the difference through the documentation issue form linked in the footer.
 
@@ -12,7 +12,8 @@ The normative text is [`spec/definition-v1.md`](https://github.com/Karthik-beta/
 | --- | --- |
 | `year` types `fixed_date` and `week_based`; `calendar_months` and `week_pattern` subdivisions; the `week` block with `contains_start`; naming schemes with `start`, `end` and `majority` | **Built in 0.1.0.** |
 | `exceptions.history` with transition periods, the label placeholder `{yy_end}`, and year numbers that skip at a change | **Planned for 0.2** ([ADR-0032](ADR-0032-year-rule-history-and-transitions)). Rejected today with `UNSUPPORTED_FEATURE`. |
-| `table` years, `anchored` subdivision, `stub`, special periods, other extra-week placements, `first_full` numbering, eras, `exceptions.overrides` | **Planned for 0.3** ([ADR-0031](ADR-0031-themed-releases)). Rejected today with `UNSUPPORTED_FEATURE`, so a definition is never silently misread. |
+| `table` years and subdivision | **Built on `main` for 0.3.0** ([ADR-0022](ADR-0022-table-years-with-period-boundaries), [pull request 96](https://github.com/Karthik-beta/fiscalclock/pull/96)). |
+| `anchored` subdivision, `stub`, special periods, other extra-week placements, `first_full` numbering, eras, `exceptions.overrides` | **Planned for 0.3** ([ADR-0031](ADR-0031-themed-releases)). Rejected today with `UNSUPPORTED_FEATURE`, so a definition is never silently misread. |
 
 The decision to keep the blocks separate is [ADR-0005](ADR-0005-independent-definition-blocks). The decision to have no built-in calendars is [ADR-0004](ADR-0004-calendar-as-data-no-presets).
 
@@ -59,7 +60,7 @@ The anchor has no weekday field. The qualifying weekday for `edge: "end"` is the
 
 ### Table years (planned for 0.3)
 
-`type: "table"` will list year boundaries explicitly, for calendars that follow no rule. It is designed but not built ([ADR-0021](ADR-0021-exceptions-and-table-years-release)). [ADR-0022](ADR-0022-table-years-with-period-boundaries) (Accepted, 1 Nov 2026) decides the shape: `boundaries` is a list of dates, year numbers come from `naming`, and period boundaries that follow no rule go in a planned `subdivision.type: "table"`.
+`type: "table"` lists year boundaries explicitly, for calendars that follow no rule, and `subdivision.type: "table"` lists period boundaries, in any year type ([ADR-0022](ADR-0022-table-years-with-period-boundaries)). Built on `main` for 0.3.0 in [pull request 96](https://github.com/Karthik-beta/fiscalclock/pull/96). `boundaries` is a list of dates, year numbers come from `naming`, and a rule with a table produces only the fiscal years its table covers.
 
 ## `week`
 
@@ -109,7 +110,7 @@ Each scheme:
 
 | Field | Required | Meaning |
 | --- | --- | --- |
-| `year_number` | yes | `start`, `end` or `majority`: the calendar year of the fiscal year's first day, of its last day, or that holds more than half its days. `table` is reserved for 0.3. |
+| `year_number` | yes | `start`, `end` or `majority`: the calendar year of the fiscal year's first day, of its last day, or that holds more than half its days. `table` is `INVALID_VALUE` from 0.3.0: table years are numbered by these rules too. |
 | `offset` | no, default 0 | Added to the year number, between -1,000,000,000 and 1,000,000,000. |
 | `century_pivot` | when a template uses `{yy}` without `{yyyy}` | Resolves two-digit years when parsing. Missing gives `CENTURY_PIVOT_MISSING`. |
 | `templates` | yes | Label templates keyed by `year`, `quarter`, `period` and `week`. At least one. |
@@ -246,13 +247,12 @@ The research proposal also lists codes that 0.1.0 does not have: `STUB_WITHOUT_F
 
 | Field or value | Planned release |
 | --- | --- |
-| `year.type: "table"` | 0.3 |
 | `subdivision.type: "anchored"` (the broadcast calendar shape) | 0.3, as decided in [ADR-0033](ADR-0033-anchored-subdivision-and-rule-conflict) |
 | `subdivision.stub` | 0.3, as decided in [ADR-0024](ADR-0024-stub-semantics) |
 | `subdivision.special_periods` | 0.3, as decided in [ADR-0034](ADR-0034-special-periods) |
 | `extra_week.standalone`, `extra_week.by_year` | Not scheduled ([ADR-0035](ADR-0035-extra-week-standalone-and-by-year)) |
 | `week.numbering: "first_full"` | Not scheduled ([ADR-0036](ADR-0036-first-full-week-numbering-deferred)) |
-| `year_number: "table"`, `eras` | 0.3; `year_number: "table"` then becomes `INVALID_VALUE` ([ADR-0022](ADR-0022-table-years-with-period-boundaries)), and `eras` is decided in [ADR-0037](ADR-0037-eras-and-templates-ambiguous) |
+| `eras` | 0.3, decided in [ADR-0037](ADR-0037-eras-and-templates-ambiguous) |
 | `exceptions.history` | 0.2, as decided in [ADR-0032](ADR-0032-year-rule-history-and-transitions) |
 | `exceptions.overrides` | Not scheduled ([ADR-0038](ADR-0038-exceptions-overrides-deferred)) |
 
