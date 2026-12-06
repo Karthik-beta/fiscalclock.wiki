@@ -8,11 +8,16 @@ Last reviewed: 21 Nov 2026
 
 Each phase has a [milestone](https://github.com/Karthik-beta/fiscalclock/milestones) with the same title, whose description is this page's theme and closing gate. As of 15 Nov 2026 the milestones still carry the titles and descriptions from before ADR-0031; the maintainer will rename them and add the two new ones. Issues are tracked on the [fiscalclock Roadmap project](https://github.com/users/Karthik-beta/projects/6). As of 31 Oct 2026 the project is not yet public, so the project link works only for the maintainer. Terms follow the [Glossary](Glossary).
 
-## Where things stand (15 Nov 2026)
+## Where things stand (6 Dec 2026)
 
 - **Phase 0: Foundations is complete.** Every Gate A check passes on `main`, and the [Phase 0 tracking issue](https://github.com/Karthik-beta/fiscalclock/issues/1) and milestone are closed. The Vishay filing check ([#14](https://github.com/Karthik-beta/fiscalclock/issues/14)) moved to Phase 2, because its vector needs `stub`; since ADR-0031 it belongs to Phase 3.
 - **Phase 1: v0.1 is complete.** Every Gate B check passes, and the [Phase 1 tracking issue](https://github.com/Karthik-beta/fiscalclock/issues/2) and milestone are closed. 0.1.0 was released on 31 Oct 2026 ([v0.1.0](https://github.com/Karthik-beta/fiscalclock/releases/tag/v0.1.0)) to crates.io, PyPI and npm, and all three registries now use trusted publishing.
-- **Phase 2: v0.2 is next.** Its theme is calendars that change: a definition whose year rule changes on a date, with an optional transition period, as decided in [ADR-0032](ADR-0032-year-rule-history-and-transitions) (Accepted, 15 Nov 2026). None of it is on `main` as of 15 Nov 2026.
+- **Phase 2: v0.2 is complete.** 0.2.0 was released on 15 Nov 2026 ([v0.2.0](https://github.com/Karthik-beta/fiscalclock/releases/tag/v0.2.0)) to crates.io, PyPI and npm.
+- **Phase 3: v0.3 is complete.** 0.3.0 was released on 6 Dec 2026 ([v0.3.0](https://github.com/Karthik-beta/fiscalclock/releases/tag/v0.3.0)) to crates.io, PyPI and npm. Gate D is met ([#91](https://github.com/Karthik-beta/fiscalclock/issues/91)):
+  1. The cited vectors [`vishay-10q-quarter-ends`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/vectors/cited/vishay-10q-quarter-ends.json), [`care-com-10q-rule-conflict`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/vectors/cited/care-com-10q-rule-conflict.json) and [`japan-era-fiscal-years`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/vectors/cited/japan-era-fiscal-years.json) pass in Rust, Python and JavaScript in the `ci` run on the release commit.
+  2. [`fuzz.yml` run 47606242978](https://github.com/Karthik-beta/fiscalclock/actions/runs/47606242978) fuzzed the three targets for 24.07 CPU hours over the 0.3.0 code with nothing found, as recorded in [`fuzz/README.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/fuzz/README.md#cpu-hours-so-far).
+  3. Every earlier gate check runs in `ci` and `docs`, which passed on the release commit. The `v0.2.0` tag's conformance vectors, run against the 0.3.0 core, pass 11,296 of 11,303 cases; the 7 that differ expect errors for features that 0.3.0 implements, as the [changelog](https://github.com/Karthik-beta/fiscalclock/blob/main/CHANGELOG.md) records.
+- **Phase 4: v0.4 is next.** Its theme is ranges and amounts.
 
 ## Summary
 
