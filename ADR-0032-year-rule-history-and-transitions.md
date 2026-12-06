@@ -267,7 +267,7 @@ Bad:
 
 ## Links
 
-- [Definition-Format](Definition-Format#exceptions-planned-for-02), [Semantics](Semantics), [Roadmap](Roadmap#phase-2-v02), [PDR](PDR) (FR-012)
+- [Definition-Format](Definition-Format#exceptions), [Semantics](Semantics), [Roadmap](Roadmap#phase-2-v02), [PDR](PDR) (FR-012)
 - [`research/filers/pg-hygiene.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/research/filers/pg-hygiene.md), [`research/filers/siemens-india.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/research/filers/siemens-india.md), [`research/filers/linde-india.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/research/filers/linde-india.md)
 - The Design decisions category of Discussions does not exist yet, and no tracking issue is linked yet ([ADR-Index](ADR-Index#how-to-propose-a-new-adr)).
 - Related: [ADR-0005](ADR-0005-independent-definition-blocks), [ADR-0008](ADR-0008-canonical-json-and-calendar-id), [ADR-0010](ADR-0010-structured-errors-ambiguity-is-an-error), [ADR-0021](ADR-0021-exceptions-and-table-years-release), [ADR-0028](ADR-0028-anchor-weekday-from-week-start), [ADR-0029](ADR-0029-unique-year-numbers-and-majority-naming), [ADR-0031](ADR-0031-themed-releases)
