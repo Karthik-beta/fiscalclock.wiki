@@ -100,7 +100,7 @@ Each requirement names its release (from the [Roadmap](Roadmap)) and whether it 
 
 | ID | Requirement | Release | Built in 0.1.0 |
 | --- | --- | --- | --- |
-| FR-040 | `dimension` and `dimension_csv`: one row per day with every fiscal attribute and label, stamped with `calendar_id`. Arrow output comes with the bulk paths in 0.4; Parquet output is unscheduled. | 0.1 | Yes (JSON rows and CSV) |
+| FR-040 | `dimension` and `dimension_csv`: one row per day with every fiscal attribute and label, stamped with `calendar_id`. Arrow output comes with the bulk paths in 0.7; Parquet output comes with the CLI export in 0.4. | 0.1 | Yes (JSON rows and CSV) |
 | FR-041 | `explain`: a step-by-step trace of the rules behind a date's location. The wording of each step is not part of the API. | 0.1 | Yes |
 
 ### Range operations and proration
@@ -108,27 +108,27 @@ Each requirement names its release (from the [Roadmap](Roadmap)) and whether it 
 | ID | Requirement | Release | Built in 0.1.0 |
 | --- | --- | --- | --- |
 | FR-050 | Periods overlapping a range, period-to-date ranges (YTD, QTD, PTD) and trailing N periods. | 0.4 | No |
-| FR-051 | `split` with a required basis: `actual_days`, `equal_per_period`, `weeks` or `days_30_360`; exact rational shares ([ADR-0016](ADR-0016-required-modes-equivalent-day-and-proration)). | 0.4 | No |
-| FR-052 | `allocate` an amount in minor units by largest remainder, ties to the earliest period, negative amounts by absolute value; JavaScript takes `BigInt` or strings. | 0.4 | No |
+| FR-051 | `split` with a required basis: `actual_days`, `equal_per_period`, `weeks` or `days_30_360`; exact rational shares ([ADR-0016](ADR-0016-required-modes-equivalent-day-and-proration)). | 0.7 | No |
+| FR-052 | `allocate` an amount in minor units by largest remainder, ties to the earliest period, negative amounts by absolute value; JavaScript takes `BigInt` or strings. | 0.7 | No |
 
 ### Comparisons and mapping
 
 | ID | Requirement | Release | Built in 0.1.0 |
 | --- | --- | --- | --- |
-| FR-060 | `comparable` with a stated target year and a mode (`fiscal`, `truncated`, `restated`), returning its own boundaries and the excluded dates. | 0.5 | No |
-| FR-061 | `equivalent_day` with a required mode, `same_position` or `same_weekday`, and `same_date` for fixed-date years; `NO_COUNTERPART` for week 53 under `same_position` ([ADR-0016](ADR-0016-required-modes-equivalent-day-and-proration)). See D6. | 0.5 | No |
-| FR-062 | Cross-calendar `map`: periods of one calendar overlapping a period of another, with overlap days. | 0.5 | No |
+| FR-060 | `comparable` with a stated target year and a mode (`fiscal`, `truncated`, `restated`), returning its own boundaries and the excluded dates. | 0.7 | No |
+| FR-061 | `equivalent_day` with a required mode, `same_position` or `same_weekday`, and `same_date` for fixed-date years; `NO_COUNTERPART` for week 53 under `same_position` ([ADR-0016](ADR-0016-required-modes-equivalent-day-and-proration)). See D6. | 0.7 | No |
+| FR-062 | Cross-calendar `map`: periods of one calendar overlapping a period of another, with overlap days. | 0.7 | No |
 
 ### Agent tooling
 
 | ID | Requirement | Release | Built in 0.1.0 |
 | --- | --- | --- | --- |
-| FR-070 | A CLI exposing the same operations for scripts. | 0.6 | No |
-| FR-071 | An MCP server with nine read-only tools, run with `npx` or `uvx` from the npm and PyPI packages ([ADR-0013](ADR-0013-mcp-server-in-npm-and-pypi-packages)). | 0.6 | No |
-| FR-072 | `describe`: a plain-English paragraph for a definition. | 0.6 | No |
-| FR-073 | `infer`: ranked candidate definitions from known year ends, quarter ends or labels, with the first date where candidates diverge. | 0.6 | No |
-| FR-074 | `llms.txt` and Markdown copies of the documentation. | 0.6 | No |
-| FR-075 | A definition registry of cited real-world definitions in a separate repository under the maintainer's account, outside every package API, with automated checks and one human approval per entry ([ADR-0027](ADR-0027-registry-location-and-reviewers), Accepted). | 0.6 | No |
+| FR-070 | A CLI exposing the same operations for scripts. | 0.4 (dimension export), 0.5 (the rest) | No |
+| FR-071 | An MCP server with nine read-only tools, run with `npx` or `uvx` from the npm and PyPI packages ([ADR-0013](ADR-0013-mcp-server-in-npm-and-pypi-packages)). | 0.5 | No |
+| FR-072 | `describe`: a plain-English paragraph for a definition. | 0.5 | No |
+| FR-073 | `infer`: ranked candidate definitions from known year ends, quarter ends or labels, with the first date where candidates diverge. | 0.5 | No |
+| FR-074 | `llms.txt` and Markdown copies of the documentation. | Website (built) | No; the website builds them |
+| FR-075 | A definition registry of cited real-world definitions in a separate repository under the maintainer's account, outside every package API, with automated checks and one human approval per entry ([ADR-0027](ADR-0027-registry-location-and-reviewers), Accepted). | 0.5 | No |
 
 ### Packages and bindings
 
@@ -139,8 +139,8 @@ Each requirement names its release (from the [Roadmap](Roadmap)) and whether it 
 | FR-082 | npm package built with wasm-bindgen ([ADR-0020](ADR-0020-npm-build-with-wasm-bindgen)); dates as ISO strings or `Temporal.PlainDate`. | 0.1 | Yes |
 | FR-083 | Every binding rejects timestamps (Python `datetime.datetime` and pandas `Timestamp`, JavaScript `Date`) with `TIMESTAMP_REJECTED`. | 0.1 | Yes |
 | FR-084 | Every binding's `*_json` methods return the core's JSON unchanged. | 0.1 | Yes |
-| FR-085 | Python bulk path through the Arrow PyCapsule Interface ([ADR-0012](ADR-0012-arrow-pycapsule-bulk-path)); JavaScript typed arrays; optional `chrono`, `jiff` and `time` conversions in Rust. | 0.4 | No |
-| FR-086 | A `fiscalyear` compatibility module and a pandas accessor. See D7. | 0.6 | No |
+| FR-085 | Python bulk path through the Arrow PyCapsule Interface ([ADR-0012](ADR-0012-arrow-pycapsule-bulk-path)); JavaScript typed arrays; optional `chrono`, `jiff` and `time` conversions in Rust. | 0.7 | No |
+| FR-086 | A `fiscalyear` compatibility module and a pandas accessor. See D7. | 0.5 (module), 0.6 (accessor) | No |
 | FR-087 | A helper that converts an instant to a civil date given an IANA zone. | Unscheduled | No |
 | FR-088 | `upgrade()` from older spec versions. No older spec version exists yet. | Unscheduled | No |
 | FR-089 | Freeze definition format version 1 and API version 1. | 1.0 | No |
@@ -179,9 +179,11 @@ Acceptance criteria are the gates on the [Roadmap](Roadmap); this page does not 
 | 0.4.0 | Gate E | [Roadmap: Phase 4](Roadmap#phase-4-v04) |
 | 0.5.0 | Gate F | [Roadmap: Phase 5](Roadmap#phase-5-v05) |
 | 0.6.0 | Gate G | [Roadmap: Phase 6](Roadmap#phase-6-v06) |
-| 1.0.0 | none | [Roadmap: Phase 7](Roadmap#phase-7-v10) |
+| 0.7.0 | Gate H | [Roadmap: Phase 7](Roadmap#phase-7-v07) |
+| 0.8.0 | Gate I | [Roadmap: Phase 8](Roadmap#phase-8-v08) |
+| 1.0.0 | none | [Roadmap: Phase 9](Roadmap#phase-9-v10) |
 
-A gate change needs an ADR. The phases and gates from 0.2.0 onwards were set by [ADR-0031](ADR-0031-themed-releases) on 15 Nov 2026.
+A gate change needs an ADR. The phases and gates from 0.2.0 onwards were set by [ADR-0031](ADR-0031-themed-releases) on 15 Nov 2026, and those from 0.4.0 onwards by [ADR-0039](ADR-0039-interoperability-release-and-quality-track) on 8 Dec 2026.
 
 ## Success metrics
 
@@ -195,7 +197,7 @@ Only metrics that can be measured are listed. Where no baseline exists yet, the 
 | Cited conformance vectors | Count of files in `conformance/vectors/cited/` | 2 (Apple, NRF); Gate C adds the transition periods of P&G Hygiene and Health Care, Siemens Limited and Linde India, and Gate D adds Vishay, Care.com and Japanese era labels |
 | Open contradictions in the source documents | Count of D1 to D12 below with status Open | 1 (D10 in part) |
 | `fiscalyear` issues addressed by a published release | For #1, #6, #10 and #20, whether a published fiscalclock release has the matching feature | 0 published. In the 0.1.0 build: #1 by `week_pattern`, #6 by having no global state, #10 by week numbering, #20 by `short_month`. This mapping is the project's own reading of the issues. |
-| Downloads | crates.io, PyPI and npm download APIs | No baseline: nothing is published |
+| Downloads | crates.io, PyPI and npm download APIs | As of 8 Dec 2026: 1,316 PyPI downloads in the last 30 days ([pypistats](https://pypistats.org/api/packages/fiscalclock/recent)), 556 npm downloads from 7 Nov to 6 Dec 2026 ([npm API](https://api.npmjs.org/downloads/point/last-month/fiscalclock)), 116 crates.io downloads in all ([crates.io API](https://crates.io/api/v1/crates/fiscalclock)). Counts include mirrors and CI installs. |
 
 ## Open questions
 
@@ -211,7 +213,7 @@ The research proposal is the source of truth and the gap analysis is supporting 
 | D4 | `WEEKS_SUM_MISMATCH` defines the required sum only inside a `week_based` year; the sum inside a `fixed_date` year (Vishay) is unspecified. | **Resolved** by [ADR-0024](ADR-0024-stub-semantics) (Accepted, 1 Nov 2026): the pattern sums to 52 and the first and last periods absorb the difference, within a seven-day bound. Implementation is planned for 0.3; in 0.1.0 a `week_pattern` inside a `fixed_date` year is rejected with `UNSUPPORTED_COMBINATION`. |
 | D5 | The executive summary says "Five oracles"; the oracle table lists seven. | **Recorded.** The wiki uses the seven-row table ([Testing-Strategy](Testing-Strategy)). |
 | D6 | The gap analysis puts `equivalent_day` in v0.1; the proposal's feature table puts it in v0.3. | **Followed the proposal** (the source of truth): the Roadmap placed it in 0.3, after proration, as the proposal does; since [ADR-0031](ADR-0031-themed-releases) that release is 0.5. Flagged, not settled by an ADR. |
-| D7 | The gap analysis puts the `fiscalyear` compatibility module in v0.1; the proposal gives it no release. | **Proposed placement:** 0.6 on the Roadmap (0.4 before [ADR-0031](ADR-0031-themed-releases)). |
+| D7 | The gap analysis puts the `fiscalyear` compatibility module in v0.1; the proposal gives it no release. | **Placed:** 0.5 by [ADR-0039](ADR-0039-interoperability-release-and-quality-track) (0.6 under [ADR-0031](ADR-0031-themed-releases), 0.4 before it). |
 | D8 | The gap analysis says every claim was checked against a primary source, but some sources are Wikipedia and a forum post. | **Handled** on the [Evidence](Evidence) page, which classifies each source's method. |
 | D9 | The gap analysis uses `is_long`; the proposal uses `has_extra_week`. | **Resolved:** `has_extra_week` ([Glossary](Glossary), spec). |
 | D10 | Unsourced naming claims: Thai government years in the Buddhist Era, "many Japanese companies" naming by start year, "FY 2025-26" common in India, the UK and Australia, and Indian FY/AY naming. | **Partly resolved.** India FY/AY now has an official source, which corrects the claim (see [Evidence](Evidence#unverified-claims) and [Analysis](Analysis#the-naming-axis)). The other three remain unverified. |

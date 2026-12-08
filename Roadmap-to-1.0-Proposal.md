@@ -1,6 +1,6 @@
 # Roadmap to 1.0: proposal
 
-**Status: Draft, 8 Dec 2026.** This page proposes changes to the [Roadmap](Roadmap). Nothing here is decided. A change to a phase or gate needs an ADR ([ADR-0001](ADR-0001-record-architecture-decisions)); section [Decisions this needs](#decisions-this-needs) lists them. Where this page and the Roadmap disagree, the Roadmap holds until an ADR is accepted.
+**Status: Research record, 8 Dec 2026.** [ADR-0039](ADR-0039-interoperability-release-and-quality-track), Accepted on 8 Dec 2026, adopted the [Adoption-first order](#adoption-first-order), and the [Roadmap](Roadmap) now follows it. The first draft's phase sections below are kept for their research and as the source of the 1.x drafts; they are not the plan. A change to a phase or gate needs an ADR ([ADR-0001](ADR-0001-record-architecture-decisions)); section [Decisions this needs](#decisions-this-needs) lists them. Where this page and the Roadmap disagree, the Roadmap holds until an ADR is accepted.
 
 The aim is a library that does more than the tools in its space and is held to a higher, checkable quality bar. "More" and "higher" are claimed only where a gate measures them. The comparison stays narrow and defensible ([AGENTS.md](https://github.com/Karthik-beta/fiscalclock/blob/main/AGENTS.md), evidence rule 5).
 
@@ -175,7 +175,7 @@ That was the first draft's order. On review, the maintainer's aim is more downlo
 
 ## Adoption-first order
 
-**Status: Draft, 8 Dec 2026.** This is the order that [ADR-0039](ADR-0039-interoperability-release-and-quality-track) proposes. The maintainer's aim for the rest of 0.x is more downloads, and more people and AI agents adopting the library.
+**Status: Accepted, 8 Dec 2026.** This is the order that [ADR-0039](ADR-0039-interoperability-release-and-quality-track) proposes. The maintainer's aim for the rest of 0.x is more downloads, and more people and AI agents adopting the library.
 
 ### Where adoption stands
 

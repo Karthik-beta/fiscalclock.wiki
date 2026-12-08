@@ -105,5 +105,5 @@ Each language's conformance runner writes the raw JSON of every case to a transc
 | Unchanged 0.1.0 results | Gate C (0.2) | Every 0.1.0 conformance vector passes unchanged, and no `calendar_id` of a definition without exceptions changes. |
 | Cited filer vectors | Gate D (0.3) | Vishay, Costco, Kroger and Care.com, each quoting its filing; Care.com expects `RULE_CONFLICT` with the affected years. |
 | Restatement and equivalent-day vectors | Gate F (0.5) | NRF's published restatement; both equivalent-day modes. |
-| Schema validation of every vector | 0.4 and Gate G (0.6) | Every vector's definition validates against the JSON Schema generated from the Rust types. |
+| Schema validation of every vector | Gate E (0.4) and Gate F (0.5) | Every vector's definition validates against the JSON Schema generated from the Rust types. |
 | Second implementation | 1.0 | ThreeTen-Extra's AccountingChronology run as a differential test in CI. |

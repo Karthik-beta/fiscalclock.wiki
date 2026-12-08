@@ -49,7 +49,7 @@ fiscalclock ships the same operations in Rust, Python and JavaScript with byte-i
 
 | Rule | Detail | Source |
 | --- | --- | --- |
-| Three tabs, in this order | Rust, Python, JavaScript (the order of the README's package table). A tab for the CLI is added when the CLI ships (planned for 0.6.0 since [ADR-0031](ADR-0031-themed-releases)). | [README](https://github.com/Karthik-beta/fiscalclock/blob/main/README.md#packages) |
+| Three tabs, in this order | Rust, Python, JavaScript (the order of the README's package table). A tab for the CLI is added when the CLI ships (planned for 0.4.0 since [ADR-0039](ADR-0039-interoperability-release-and-quality-track)). | [README](https://github.com/Karthik-beta/fiscalclock/blob/main/README.md#packages) |
 | One choice switches the whole page | Choosing Python on one example switches every example on the page. | Claude Docs uses one page-level selector ([peer analysis](https://github.com/Karthik-beta/fiscalclock/blob/main/design/research/peer-analysis.md#code-blocks-and-multi-language-examples), pattern 6) |
 | The choice is remembered | Stored in the browser (`localStorage`) and applied on every page and on return visits. A URL parameter such as `?lang=python` overrides it, so a shared link shows the sender's language. | Design judgement |
 | Default before any choice | Not decided (**Proposed: not decided**). DD-002 names no primary audience. | [`DECISIONS.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/design/DECISIONS.md) |

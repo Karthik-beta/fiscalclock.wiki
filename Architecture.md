@@ -4,7 +4,7 @@ fiscalclock is one Rust core with thin Python and npm bindings that return the c
 
 Last reviewed: 15 Nov 2026
 
-The decision behind this structure is [ADR-0002](ADR-0002-single-rust-core-with-thin-bindings). The CLI and MCP server are planned for 0.6 and are not built (see [Agents-and-MCP](Agents-and-MCP)).
+The decision behind this structure is [ADR-0002](ADR-0002-single-rust-core-with-thin-bindings). The CLI is planned for 0.4 and 0.5 and the MCP server for 0.5; neither is built (see [Agents-and-MCP](Agents-and-MCP)).
 
 ## Overview
 
@@ -101,6 +101,6 @@ Every action is pinned to a full commit SHA, and each job gets only the permissi
 | --- | --- | --- |
 | `crates/core` | Parsing, validation, all arithmetic, labels, the JSON API | I/O, a clock, global state, named calendars |
 | `bindings/python`, `bindings/js` | Type conversion and the JSON pass-through | Calendar arithmetic or validation |
-| `cli` (planned for 0.6) | The command-line interface and MCP server | Logic not reachable through the core's JSON API |
+| `cli` (planned for 0.4 and 0.5) | The command-line interface and MCP server | Logic not reachable through the core's JSON API |
 
 The full map is in [AGENTS.md](https://github.com/Karthik-beta/fiscalclock/blob/main/AGENTS.md).

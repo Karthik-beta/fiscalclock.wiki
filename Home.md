@@ -19,7 +19,7 @@ Holidays, business days, working hours, pay periods and sprints are out of scope
 
 - **Built and tested:** version 0.1.0 of the Rust crate, the Python package and the npm package. CI run [41222104138](https://github.com/Karthik-beta/fiscalclock/actions/runs/41222104138) passed on Linux, macOS and Windows, and the release dry run [41222111858](https://github.com/Karthik-beta/fiscalclock/actions/runs/41222111858) built every package and passed its smoke tests.
 - **Released:** 0.1.0 is on [crates.io](https://crates.io/crates/fiscalclock), [PyPI](https://pypi.org/project/fiscalclock/) and [npm](https://www.npmjs.com/package/fiscalclock) since 31 Oct 2026 ([v0.1.0](https://github.com/Karthik-beta/fiscalclock/releases/tag/v0.1.0)). Releases are published only by [`release.yml`](https://github.com/Karthik-beta/fiscalclock/blob/main/.github/workflows/release.yml) from a version tag, with trusted publishing and the maintainer's approval.
-- **Planned:** calendars whose year rule changes, with transition periods (0.2); table years and other irregular shapes (0.3); range operations and proration (0.4); comparable periods and equivalent day (0.5); the CLI and MCP server (0.6). See [Roadmap](Roadmap).
+- **Planned:** calendars whose year rule changes, with transition periods (0.2); table years and other irregular shapes (0.3); a richer calendar table, range operations and a CLI that exports it (0.4); the MCP server, `infer` and a definition registry (0.5); a dbt package and warehouse recipes (0.6); comparable periods, equivalent day and proration (0.7). See [Roadmap](Roadmap).
 
 ## Page map
 

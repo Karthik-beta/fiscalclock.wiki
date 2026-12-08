@@ -25,7 +25,7 @@ In the examples below, a "Do" in quotation marks is real fiscalclock text and li
 | Write `as of <date>` for anything that can change | "Status as of 31 Oct 2026" ([Home](Home)) | "The latest version is 0.1.0." | Evidence rule 2 |
 | Mark illustrative or unverified material where it appears | "It is an example, not a built-in: fiscalclock has no named calendars." ([README](https://github.com/Karthik-beta/fiscalclock/blob/main/README.md#what-a-definition-looks-like)) | An example definition with no label | Evidence rule 4 |
 | Plain verbs | "fiscalclock tells you which fiscal year, quarter, period and week any date falls in" ([README](https://github.com/Karthik-beta/fiscalclock/)) | "fiscalclock empowers teams to leverage fiscal insights" | Evidence rule 5; [personality](Brand-Foundation#personality) |
-| Say what is built and what is planned | "A command-line interface and an MCP server are planned for 0.6.0" ([README](https://github.com/Karthik-beta/fiscalclock/blob/main/README.md#packages)) | "Comes with a CLI and MCP server." | [Glossary](Glossary#project-process): "built" and "planned" |
+| Say what is built and what is planned | "A command-line interface is planned for 0.4.0 and an MCP server for 0.5.0" ([README](https://github.com/Karthik-beta/fiscalclock/blob/main/README.md#packages)) | "Comes with a CLI and MCP server." | [Glossary](Glossary#project-process): "built" and "planned" |
 
 ## Dates and numbers
 
@@ -73,7 +73,7 @@ fiscalclock is meant to be usable by software agents ([PDR](PDR#goals) goal 5), 
 | --- | --- | --- |
 | "Every error has a stable `code`, a JSON `path`, a `message`, a `hint` where one helps, and `details`." ([Agents-and-MCP](Agents-and-MCP)) | "AI-native error handling" | Names the actual feature. |
 | "`explain` returns the step-by-step rule trace for a date." ([Glossary](Glossary)) | "Agents understand your calendar." | Says what the operation returns, not what a model might do with it. |
-| "The MCP server is planned for 0.6." ([ADR-0013](ADR-0013-mcp-server-in-npm-and-pypi-packages)) | "Ready for agents" while the MCP server is not built | Built and planned are kept apart. |
+| "The MCP server is planned for 0.5." ([ADR-0013](ADR-0013-mcp-server-in-npm-and-pypi-packages)) | "Ready for agents" while the MCP server is not built | Built and planned are kept apart. |
 | "software agents", "AI agents", "agents" | "agentic", "for the AI era", "AI-powered" | Slogans of this kind were found on peer sites and are on the list of clichés to avoid ([peer analysis](https://github.com/Karthik-beta/fiscalclock/blob/main/design/research/peer-analysis.md#tone), [research brief](https://github.com/Karthik-beta/fiscalclock/blob/main/design/research-brief.md#1-what-respected-docs-sites-have-in-common)). |
 
 fiscalclock computes its answers with fixed rules and reads no clock ([ADR-0017](ADR-0017-pure-deterministic-core)); never imply that it uses a model or guesses.

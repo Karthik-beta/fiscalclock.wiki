@@ -74,8 +74,8 @@ Last reviewed: 15 Nov 2026
 
 | Term | Meaning |
 | --- | --- |
-| phase | One of Phase 0 to Phase 7 on the [Roadmap](Roadmap). Names: "Phase 0: Foundations", "Phase 1: v0.1", "Phase 2: v0.2", "Phase 3: v0.3", "Phase 4: v0.4", "Phase 5: v0.5", "Phase 6: v0.6", "Phase 7: v1.0" ([ADR-0031](ADR-0031-themed-releases)). |
-| gate | The checks that close a phase: Gate A (Phase 0) to Gate G (Phase 6). |
+| phase | One of Phase 0 to Phase 9 on the [Roadmap](Roadmap). Names: "Phase 0: Foundations", "Phase 1: v0.1" to "Phase 8: v0.8", and "Phase 9: v1.0" ([ADR-0031](ADR-0031-themed-releases), [ADR-0039](ADR-0039-interoperability-release-and-quality-track)). |
+| gate | The checks that close a phase: Gate A (Phase 0) to Gate I (Phase 8). |
 | ADR | Architecture Decision Record, in MADR format. Status is Proposed, Accepted, Rejected or Superseded. |
 | Decided | Settled by the research documents or by an Accepted ADR. |
 | built | Implemented and tested in a release that exists, currently 0.1.0. |

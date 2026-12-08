@@ -10,6 +10,8 @@ Last reviewed: 15 Nov 2026
 
 Implemented in: [pull request 79](https://github.com/Karthik-beta/fiscalclock/pull/79).
 
+Amended by [ADR-0039](ADR-0039-interoperability-release-and-quality-track) (Accepted 8 Dec 2026), which reorders the releases from 0.4 onwards. The phase table below is kept as decided on 15 Nov 2026; the [Roadmap](Roadmap) has the current one.
+
 ## Context
 
 Until this decision, the Roadmap's Phase 2 (last reviewed 1 Nov 2026) put every feature reserved in 0.1.0, and several unrelated ones, into the single release 0.2.0:

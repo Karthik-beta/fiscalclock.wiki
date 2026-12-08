@@ -14,7 +14,7 @@ Last reviewed: 8 Dec 2026
 
 ## Status
 
-**Proposed** on 8 Dec 2026. It would change the [Roadmap](Roadmap)'s phases and gates, which needs an ADR ([ADR-0001](ADR-0001-record-architecture-decisions)). It amends [ADR-0031](ADR-0031-themed-releases) and does not replace it: ADR-0031's themes keep their content and gate items, but the Decision below changes the release each one ships in.
+**Accepted** on 8 Dec 2026 by the maintainer, after it was proposed the same day. It changes the [Roadmap](Roadmap)'s phases and gates, which needs an ADR ([ADR-0001](ADR-0001-record-architecture-decisions)). It amends [ADR-0031](ADR-0031-themed-releases) and does not replace it: ADR-0031's themes keep their content and gate items, but the Decision below changes the release each one ships in.
 
 The full proposal, with the research behind it, is [Roadmap to 1.0: proposal](Roadmap-to-1.0-Proposal). Separate ADRs, listed under [Consequences](#consequences), must decide its feature-level changes. This ADR decides only the phases, the quality track and the gates.
 
@@ -128,7 +128,7 @@ Cons:
 - The agent tooling, the registry, `infer` and the `fiscalyear` module, which help new users most, come third or later.
 - 1.0.0 waits on gates that depend on other projects: DuckDB's Rust template, loading exports into Power BI, SEC frames samples and a consolidation filing not yet found.
 
-### Option 5: Adoption first, with finance workflows after 1.0 (proposed)
+### Option 5: Adoption first, with finance workflows after 1.0 (chosen)
 
 Pros:
 
