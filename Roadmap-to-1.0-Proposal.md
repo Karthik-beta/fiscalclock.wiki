@@ -14,7 +14,10 @@ The aim is a library that does more than the tools in its space and is held to a
 - [Phase 5: v0.5, comparisons](#phase-5-v05-comparisons)
 - [Phase 6: v0.6, agent tooling](#phase-6-v06-agent-tooling)
 - [Phase 7: v0.7, interoperability and reach](#phase-7-v07-interoperability-and-reach)
-- [Phase 8: v1.0, stability](#phase-8-v10-stability)
+- [Phase 8: v0.8, where people already work](#phase-8-v08-where-people-already-work)
+- [Phase 9: v0.9, finance workflows and the last format changes](#phase-9-v09-finance-workflows-and-the-last-format-changes)
+- [Phase 10: v1.0, stability](#phase-10-v10-stability)
+- [How we will know it helps](#how-we-will-know-it-helps)
 - [What stays out](#what-stays-out)
 - [Decisions this needs](#decisions-this-needs)
 - [Sources](#sources)
@@ -81,6 +84,61 @@ fiscalclock already has what most of these have, and more: conformance vectors f
 - benchmarks;
 - a bundle-size budget.
 
+### What makes libraries like this widely used
+
+A second round of research on 8 Dec 2026 looked at how comparable libraries grew, where people with this problem ask for help, where fiscalclock could run, and what users need that the plan above still misses. Monthly download figures are the trailing 30 days as of 8 Dec 2026, from [pypistats](https://pypistats.org/api/packages/holidays/recent) and the [npm downloads API](https://api.npmjs.org/downloads/point/last-month/date-fns).
+
+**Most volume comes from being a dependency of a bigger tool.**
+
+| Library | Monthly downloads | Pulled in by |
+| --- | --- | --- |
+| python-dateutil | 1.21 billion | [pandas](https://github.com/pandas-dev/pandas/blob/main/pyproject.toml) |
+| pendulum | 57.9 million | [Apache Airflow](https://github.com/apache/airflow/blob/main/airflow-core/pyproject.toml) |
+| holidays | 31.1 million | [Prophet](https://github.com/facebook/prophet/blob/main/python/pyproject.toml) and Home Assistant's [workday integration](https://github.com/home-assistant/core/blob/dev/homeassistant/components/workday/manifest.json) |
+
+**For libraries built on data, the contribution model matters.** [holidays](https://github.com/vacanza/holidays/blob/dev/CONTRIBUTING.md) requires a cited source for every date change, one test file per country, and full test coverage. As of 8 Dec 2026 it has 31.1 million downloads a month; [workalendar](https://pypi.org/pypi/workalendar/json), with no release since 1 Jan 2023, has 1.08 million. That the contribution model caused the difference is a reading, not a measured fact.
+
+**Reusing other projects' data grows coverage cheaply.** [pandas-market-calendars](https://github.com/rsheftel/pandas_market_calendars/blob/master/README.rst) added "over 50 calendars" by mirroring exchange_calendars.
+
+What does not transfer: holidays' convenience comes from presets in the package (design rule 1 forbids them), and its biggest hosts need holidays and business days (out of scope).
+
+### Where people look for help
+
+- **Demand is real but small and scattered.** Stack Overflow phrase searches, through the [Stack Exchange API](https://api.stackexchange.com/2.3/search/advanced?q=%22fiscal+week%22&site=stackoverflow&filter=total) on 8 Dec 2026, give about 1,025 questions for "fiscal year", 110 for "fiscal week" and 78 for "fiscal calendar". The two most-viewed are about computing a fiscal year in SQL Server: [1771995](https://stackoverflow.com/questions/1771995) (119,627 views) and [20554611](https://stackoverflow.com/questions/20554611) (80,930).
+- **Today's answers are hand-written per tool:**
+  - DAX patterns such as [daxpatterns.com's week-related calculations](https://daxpatterns.com/week-related-calculations/);
+  - a [2018 dbt and SQL article](https://calogica.com/sql/dbt/2018/11/15/retail-calendar-in-sql.html) for 4-5-4 calendars;
+  - [dbt-date](https://github.com/calogica/dbt-date), which says it "is no longer actively supported";
+  - a Python package, [fiscal-calendar](https://pypi.org/project/fiscal-calendar), last released on 30 Nov 2023.
+- **No content was found** for a 4-4-5 calendar with 53-week handling in dbt, for choosing where the 53rd week goes, or for parsing labels such as "FY26 Q3".
+- **Listing rules exist and can be met:**
+  - [awesome-rust](https://github.com/rust-unofficial/awesome-rust/blob/main/CONTRIBUTING.md) needs 50 stars or 2,000 crates.io downloads.
+  - [awesome-python](https://github.com/vinta/awesome-python/blob/master/CONTRIBUTING.md) needs production-ready software and evidence of adoption.
+  - The [MCP registry](https://modelcontextprotocol.io/registry/quickstart) lists servers published to npm or PyPI.
+
+### Where it could run
+
+| Integration | How | Can it run fiscalclock's own code? | Effort |
+| --- | --- | --- | --- |
+| [DuckDB community extension](https://duckdb.org/community_extensions/development.html) | `INSTALL … FROM community`; a [Rust template](https://github.com/duckdb/extension-template-rs) exists but says community support is "Coming soon" | Yes, the Rust core | M |
+| [dbt package](https://docs.getdbt.com/docs/build/packages) | Listed on the dbt Hub by a pull request to [hubcap](https://github.com/dbt-labs/hubcap) | Not in SQL; it ships tables or macros generated by fiscalclock | S–M |
+| [Snowflake Python UDF](https://docs.snowflake.com/en/developer-guide/udf/python/udf-python-packages) | Packages from PyPI, including compiled wheels | Yes, the existing wheel | S |
+| [Databricks UDFs](https://docs.databricks.com/aws/en/udf/python) and [Fabric notebooks](https://learn.microsoft.com/en-us/fabric/data-engineering/library-management) | `%pip install` or a custom wheel | Yes, the existing wheel | S |
+| [conda-forge](https://conda-forge.org/docs/maintainer/adding_pkgs/) | A recipe in `staged-recipes` | Yes, built from source | S–M |
+| [Python in Excel](https://support.microsoft.com/en-us/office/open-source-libraries-and-python-in-excel-c817c897-41db-40a1-b9f3-d5ffe6d1bf3e) | A fixed list of libraries | No: custom packages cannot be added | Blocked |
+| Managed Postgres through [pg_tle](https://github.com/aws/pg_tle) | Trusted languages only | No: it would need a second implementation, which design rule 9 forbids | Not planned |
+
+### What users still need
+
+These needs are outside the current plan, and each fits the scope rules:
+
+- **Checking a dataset's periods against a calendar.** XBRL US's rule [DQC_0006](https://xbrl.us/dqc_0006) already checks reported fiscal periods against loose day-count bands; a definition can check them exactly.
+- **Aligning fiscal periods to calendar quarters.** The SEC's frames API groups facts "by the dates that best align with a calendar quarter or year", with durations of 91 days ± 30 for a quarter ([SEC](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)).
+- **Consolidating entities whose year ends differ.** IFRS 10 allows a difference of no more than three months ([IFRS 10](https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ifrs10.html), paragraph B92; only this fragment has been read).
+- **Seeing what changes between two versions of a definition.** No direct demand was found; the registry's own review needs it.
+
+Government years in non-Gregorian calendars, such as Nepal's and Iran's, can already be written as table years with their Gregorian dates. A guide is enough for now; no conversion is planned.
+
 ## Principles for the rest of 0.x
 
 1. **Feed the tools people already use.** Every BI tool reads a calendar table, so the dimension and its exports come before new calendar shapes.
@@ -88,10 +146,18 @@ fiscalclock already has what most of these have, and more: conformance vectors f
 3. **Prove "better" narrowly.** A public comparison page pins versions, links each claim to a runnable script, and lists what the other tools do that fiscalclock does not.
 4. **No new calendar shapes without a cited calendar.** The deferred features stay deferred until someone brings a filing (ADR-0035, ADR-0036, ADR-0038).
 5. **Keep the core small.** Exports and imports live in the CLI or a separate package, not in `crates/core`. The core keeps its three dependencies.
+6. **Go where users already work.** Volume comes from being part of tools people already run. Every integration calls the core, so every place gives the same answer.
+7. **Let contributors own the data, under evidence rules.** The registry grows like holidays: a cited source and a test for every entry.
 
 ## Proposed phases
 
-The current Roadmap has 0.4, 0.5, 0.6 and then 1.0. This proposal keeps those themes and inserts **0.7, interoperability and reach**, so that 0.6 stays about agents and 1.0 stays about stability. It also adds a **quality track** that starts now and adds checks with each release.
+The current Roadmap has 0.4, 0.5, 0.6 and then 1.0. This proposal keeps those themes and inserts three releases:
+
+- **0.7, interoperability and reach**;
+- **0.8, where people already work**;
+- **0.9, finance workflows and the last format changes**.
+
+0.6 then stays about agents, and 1.0 only freezes what 0.9 settled. The proposal also adds a **quality track** that starts now and adds checks with each release.
 
 | Phase | Release | Theme | Gate | Change from the Roadmap |
 | --- | --- | --- | --- | --- |
@@ -100,7 +166,9 @@ The current Roadmap has 0.4, 0.5, 0.6 and then 1.0. This proposal keeps those th
 | 5 | 0.5.0 | Comparisons: comparable, equivalent day, map, prior-period keys | F | Adds prior-period dimension columns and proofs with Kani |
 | 6 | 0.6.0 | Agent tooling: CLI, MCP, describe, infer, schema, registry | G | Unchanged in scope; moves the pandas accessor and `fiscalyear` module to 0.7 |
 | 7 | 0.7.0 | Interoperability and reach: BI exports, ERP imports, dataframe and runtime reach | H (new) | New phase |
-| 8 | 1.0.0 | Stability: freeze, second implementation, documentation, review, release candidates | none | Renumbered from Phase 7; adds release candidates and a support policy |
+| 8 | 0.8.0 | Where people already work: dbt package, DuckDB extension, warehouse recipes, conda-forge, the registry opened to contributors, guides | I (new) | New phase |
+| 9 | 0.9.0 | Finance workflows: period checks, calendar-quarter alignment, consolidation lag, definition diff; then the 1.0 API review | J (new) | New phase |
+| 10 | 1.0.0 | Stability: freeze, second implementation, documentation, review, release candidates | none | Renumbered from Phase 7; adds release candidates and a support policy |
 
 ## The quality track
 
@@ -220,7 +288,87 @@ Scope:
 3. The conformance suite passes on every wheel and runtime that is published.
 4. All earlier gate checks still pass.
 
-## Phase 8: v1.0, stability
+## Phase 8: v0.8, where people already work
+
+The theme is adoption: put fiscalclock inside the tools where people already build fiscal calendars by hand, and let others add calendars to the registry. Every integration calls the core or ships its output, so design rule 9 (identical results) holds everywhere.
+
+Scope:
+
+1. **A dbt package.**
+   - It ships a fiscal date table that fiscalclock generates from a definition, and macros to join it.
+   - It is listed on the dbt Hub.
+   - It comes with a guide on building a 4-4-5 calendar with a 53rd week in dbt, which the research found missing.
+   - It replaces the hand-written SQL in the answers people find today.
+2. **A DuckDB community extension in Rust**, with SQL functions over the core's JSON API: locate a date, list periods, and a table function for the dimension. It ships only once DuckDB's Rust template supports community extensions.
+3. **Warehouse and notebook recipes using the existing wheel**, each a tested guide:
+   - Snowflake Python UDFs;
+   - Databricks and Fabric notebooks;
+   - Power BI's Python step.
+4. **More ways to install:**
+   - a conda-forge feedstock;
+   - prebuilt CLI binaries from the 0.6 CLI;
+   - listings in the MCP registry, and in awesome-rust and awesome-python once their rules are met.
+5. **The registry opened to contributors**, on holidays' model:
+   - an issue form for "add a company calendar";
+   - a validation action that runs the entry's cited vectors;
+   - one test file per entry;
+   - a guide for contributors, including contributors who use AI agents.
+6. **Importers from what people already have.** A converter from pandas `FY5253` and `FY5253Quarter` offset settings to a definition, and the ERP importers of 0.7 extended to a second ERP. Both run in the website's playground.
+7. **Guides for the gaps the research found:**
+   - choosing where the 53rd week goes;
+   - a 4-4-5 calendar in pandas with labels;
+   - parsing labels such as "FY26 Q3";
+   - a date table for DuckDB, Postgres and Snowflake;
+   - moving from a DAX pattern, dbt-date or fiscal-calendar, with narrow, cited differences;
+   - government years in non-Gregorian calendars written as table years.
+8. **One pull request upstream** to a host tool that would use fiscalclock as a dependency, such as an optional extra in a dataframe or forecasting library. Whether it is merged is not up to the project, so it is not a gate item.
+
+**Gate I (proposed):**
+
+1. The dbt package installs with `dbt deps` from its tag. On the DuckDB adapter in CI, its table equals `dimension` for the NRF, Apple and Vishay vectors.
+2. The DuckDB extension passes the standalone conformance suite through SQL on every platform it is built for.
+3. The add-a-calendar form and validation action have taken one entry from an issue to a merged registry entry.
+4. Every guide's code runs in the website's example tests, and its output matches a cited vector.
+5. All earlier gate checks still pass.
+
+## Phase 9: v0.9, finance workflows and the last format changes
+
+The theme is the questions finance teams ask after "which period is this?". It is also the last release in which the definition format and API may change before 1.0.
+
+Scope:
+
+1. **`check`: a dataset's periods against a calendar.**
+   - Given rows that name periods by label or by dates, report each row that does not match a period of the definition, with the nearest candidates.
+   - It is an operation of the JSON API and a CLI command for CSV files.
+   - [DQC_0006](https://xbrl.us/dqc_0006) is the looser, industry-run version of this check.
+2. **Alignment to calendar quarters and years.**
+   - For a fiscal period, return the calendar quarter or year it aligns with, under a tolerance in days that the caller must give (no default, design rule 10).
+   - This is how SEC frames group company facts.
+   - Its name must not name the SEC (design rule 1).
+   - Expected values come from the SEC's own frames data for cited companies, an independent source.
+3. **Consolidation lag**, as an option of the 0.5 `map`:
+   - for each entity period, the lag in days to the group period;
+   - whether the lag is the same in every period;
+   - a flag when the lag exceeds a limit the caller gives.
+
+   The three-month limit of IFRS 10 and ASC 810 is not a default.
+4. **`diff` between two definitions** over a date range: the dates whose period or label changes. The registry uses it to review changes to an entry.
+5. **Seasons**, a named grouping of periods above quarters, only if a cited retailer calendar defines them. Otherwise it stays unscheduled.
+6. **The 1.0 API review.**
+   - Every public item in every package is listed with a decision: keep, rename or remove.
+   - Every deprecated item is removed.
+   - After 0.9.0, the format and API change only to fix a defect.
+
+**Gate J (proposed):**
+
+1. `check` vectors cover exact matches, near misses with candidates, and ambiguous labels. The CLI checks a sample file with a cited expected report.
+2. Calendar-quarter alignment reproduces the SEC frame of every fact in the cited sample. The sample is drawn from the SEC's [companyfacts data](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) for companies with cited definitions, including a 52/53-week filer.
+3. A consolidation vector reproduces a lag that a consolidated filing states. A cited filing has yet to be found, and the item is dropped if none is found.
+4. `diff` properties pass: a definition diffed with itself is empty, and a definition with history diffed with its first rule changes exactly from the first change date.
+5. The API review is published, and cargo-semver-checks and the bindings' type checks pass against it.
+6. All earlier gate checks still pass.
+
+## Phase 10: v1.0, stability
 
 Scope, as on the Roadmap's Phase 7:
 
@@ -241,6 +389,16 @@ Proposed additions:
 
 There is no gate after this phase. 1.0.0 is published when every earlier gate check passes and an ADR agrees that the format can be frozen.
 
+## How we will know it helps
+
+None of these has a target, because no baseline exists yet. Each is recorded at every release, with its date and source:
+
+- **Downloads:** per month, from the PyPI, npm and crates.io download APIs.
+- **Reverse dependencies:** from [deps.dev](https://deps.dev/) and GitHub's dependents pages.
+- **The registry:** its number of entries, and how many came from outside contributors.
+- **Discussion:** Stack Overflow answers and forum threads that link to fiscalclock, counted through the Stack Exchange API.
+- **Installs of the dbt package and the DuckDB extension**, where their registries publish counts. DuckDB publishes [download metrics](https://duckdb.org/community_extensions/download_metrics.html).
+
 ## What stays out
 
 - **Holidays, business days, working hours, pay periods and sprints** ([ADR-0015](ADR-0015-scope-boundaries)). Users ask for them alongside fiscal calendars. fiscalclock answers with plain intervals that a holiday library can use.
@@ -253,11 +411,14 @@ There is no gate after this phase. 1.0.0 is published when every earlier gate ch
 
 | ADR | Decides | Before |
 | --- | --- | --- |
-| [ADR-0039](ADR-0039-interoperability-release-and-quality-track) (Proposed) | Amend [ADR-0031](ADR-0031-themed-releases): add Phase 7 (0.7) and Gate H; move the pandas accessor and `fiscalyear` module to 0.7; add the quality track to the gates | Any 0.4 work that depends on it |
+| [ADR-0039](ADR-0039-interoperability-release-and-quality-track) (Proposed) | Amend [ADR-0031](ADR-0031-themed-releases): add Phases 7 to 9 (0.7 to 0.9) and Gates H to J; move the pandas accessor and `fiscalyear` module to 0.7; add the quality track to the gates | Any 0.4 work that depends on it |
 | Next number | New dimension columns (sequence numbers, week of quarter and period, lengths) | 0.4 |
 | Amend [ADR-0016](ADR-0016-required-modes-equivalent-day-and-proration) | Which 30/360 variants the proration basis names | 0.4 |
 | Next number | Prior-period columns and the shift end-of-period rule | 0.5 |
 | Next number | Exports and imports outside the core, and how design rule 1 applies to format names | 0.7 |
+| Next number | The dbt package and DuckDB extension: where they live, who maintains them, how their versions follow the core's | 0.8 |
+| Next number | `check`, calendar-quarter alignment, the consolidation lag and `diff`: their arguments, results and error codes | 0.9 |
+| Next number | The 1.0 API review and the end of format changes after 0.9.0 | 0.9 |
 | Next number | Support and deprecation policy after 1.0 | 1.0 |
 
 ## Sources
@@ -271,6 +432,10 @@ Not checked in this round:
 - the primary texts of ISDA 30/360 and ASC 606;
 - the latest versions of the quality tools;
 - whether GitHub's attestations meet a given SLSA level;
-- pkg.go.dev and CRAN.
+- pkg.go.dev and CRAN;
+- Reddit, the dbt Slack and Discourse, and Power BI Community view counts (the pages refused automated reads);
+- the definitions of the SEC's `dei` cover-page elements, and IFRS 10 paragraph B93;
+- whether Excel and Google Sheets custom functions can load WebAssembly;
+- whether the integrations that hold holidays as a dependency caused its growth (the evidence is correlation only).
 
-<!-- cspell:ignore toolio fiscali Chargebee Kani endaligned TMDL Diátaxis Pyodide musllinux Scorecard ISDA SLSA Xero CRAN plugin merch -->
+<!-- cspell:ignore toolio fiscali Chargebee Kani endaligned TMDL Diátaxis Pyodide musllinux Scorecard ISDA SLSA Xero CRAN plugin merch pendulum dateutil workalendar hubcap Databricks Postgres companyfacts dei daxpatterns XBRL IFRS -->
