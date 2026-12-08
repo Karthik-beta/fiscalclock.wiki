@@ -9,6 +9,7 @@ The aim is a library that does more than the tools in its space and is held to a
 - [What the research found](#what-the-research-found)
 - [Principles for the rest of 0.x](#principles-for-the-rest-of-0x)
 - [Proposed phases](#proposed-phases)
+- [Adoption-first order](#adoption-first-order)
 - [The quality track](#the-quality-track)
 - [Phase 4: v0.4, ranges and amounts](#phase-4-v04-ranges-and-amounts)
 - [Phase 5: v0.5, comparisons](#phase-5-v05-comparisons)
@@ -159,6 +160,8 @@ The current Roadmap has 0.4, 0.5, 0.6 and then 1.0. This proposal keeps those th
 
 0.6 then stays about agents, and 1.0 only freezes what 0.9 settled. The proposal also adds a **quality track** that starts now and adds checks with each release.
 
+That was the first draft's order. On review, the maintainer's aim is more downloads and more people and agents adopting the library, and section [Adoption-first order](#adoption-first-order) proposes a different order for that aim. The phase sections below keep the first draft's numbering; the Adoption-first section says where each of their items moves.
+
 | Phase | Release | Theme | Gate | Change from the Roadmap |
 | --- | --- | --- | --- | --- |
 | Track | every release | Quality: API, supply chain, mutation, benchmarks | Each check, once added, is a gate item for every later release | New |
@@ -169,6 +172,71 @@ The current Roadmap has 0.4, 0.5, 0.6 and then 1.0. This proposal keeps those th
 | 8 | 0.8.0 | Where people already work: dbt package, DuckDB extension, warehouse recipes, conda-forge, the registry opened to contributors, guides | I (new) | New phase |
 | 9 | 0.9.0 | Finance workflows: period checks, calendar-quarter alignment, consolidation lag, definition diff; then the 1.0 API review | J (new) | New phase |
 | 10 | 1.0.0 | Stability: freeze, second implementation, documentation, review, release candidates | none | Renumbered from Phase 7; adds release candidates and a support policy |
+
+## Adoption-first order
+
+**Status: Draft, 8 Dec 2026.** This is the order that [ADR-0039](ADR-0039-interoperability-release-and-quality-track) proposes. The maintainer's aim for the rest of 0.x is more downloads, and more people and AI agents adopting the library.
+
+### Where adoption stands
+
+As of 8 Dec 2026:
+
+| Measure | Value | Source |
+| --- | --- | --- |
+| PyPI downloads, last 30 days | 1,316 | [pypistats](https://pypistats.org/api/packages/fiscalclock/recent) |
+| npm downloads, 7 Nov to 6 Dec 2026 | 556 | [npm API](https://api.npmjs.org/downloads/point/last-month/fiscalclock) |
+| crates.io downloads, all time | 116 | [crates.io API](https://crates.io/api/v1/crates/fiscalclock) |
+| GitHub stars and forks | 0 and 0 | [repository](https://github.com/Karthik-beta/fiscalclock) |
+
+Registry counts include mirrors and CI installs, so how many of these downloads are people is not known. For comparison, `fiscalyear` had 261,892 PyPI downloads and npm `retail-calendar` 16,936 in a similar window ([What the research found](#other-libraries)). People need this; they are not finding fiscalclock.
+
+### What the first draft's order costs
+
+1. **The agent tooling comes third.** The CLI, MCP server, `describe`, `infer` and the registry wait behind ranges, proration and comparisons, which serve people who already use the library. The website already builds `llms.txt` and Markdown copies of its pages (`website/src/agents/`), so that item of 0.6 is done.
+2. **Every user must write a definition before the first result.** Design rule 1 rightly forbids presets. What makes up for them is the registry and `infer` (give it the period end dates from a filing, get a definition), and the first draft places them late.
+3. **The `fiscalyear` compatibility module moves later, to 0.7.** It is the plainest migration path from the most downloaded tool in the space.
+4. **1.0 waits on things the project does not control.** Gates H to J include DuckDB's Rust template ("Coming soon"), loading exports into Power BI, SEC frames samples and a consolidation filing not yet found. Finance and enterprise teams often hold back from 0.x libraries, so each further 0.x release delays the users most likely to adopt.
+
+### Proposed order
+
+| Phase | Release | Theme | Scope | Gate |
+| --- | --- | --- | --- | --- |
+| 4 | 0.4.0 | The calendar table everywhere | The new dimension columns (`*_seq`, `week_of_quarter`, `week_of_period`, `period_of_quarter`, lengths); range operations (period-to-date, overlapping, trailing N); the JSON Schema; the CLI, first with `dimension` exported as CSV, Parquet and SQL `INSERT` statements; the quick quality checks | E |
+| 5 | 0.5.0 | Agents and discovery | The MCP server, listed in the [MCP registry](https://modelcontextprotocol.io/registry/quickstart); `describe` and `infer`; the JSON Schema at a versioned URL; the registry, seeded from the cited definitions already in `conformance/` and `docs/examples/`; a usage guide written for coding agents; the `fiscalyear` compatibility module | F |
+| 6 | 0.6.0 | Where people already work | The dbt package and its 53rd-week guide; Snowflake, Databricks and Fabric recipes; conda-forge; the pandas accessor; the registry opened to contributors; the guides of the first draft's 0.8; the comparison page | G |
+| 7 | 0.7.0 | Comparisons and amounts | `comparable`, `equivalent_day`, `map`, prior-period columns and the shift end-of-period rule; `split` and `allocate` with the 30/360 decision; bulk paths and benchmarks | H |
+| 8 | 0.8.0 | The 1.0 API review | Every public item kept, renamed or removed; deprecated items removed; then `1.0.0-rc` on all three registries. After 0.8.0 the format and API change only to fix a defect | I |
+| 9 | 1.0.0 | Stability | As the first draft's Phase 10 | none |
+| after 1.0 | 1.x | Additions that need no format change | `check`, alignment to calendar quarters, consolidation lag and `diff`; BI exports that must load into a tool to pass; ERP imports; the DuckDB extension; Polars; wider wheels and runtimes; the standalone conformance suite | per release |
+
+Whether "a usage guide written for coding agents" should take the form of an Agent Skill or another format is not yet checked; the 0.5 ADR decides it.
+
+### Gates
+
+Each gate keeps "All earlier gate checks still pass" as its last item.
+
+- **Gate E (0.4):** oracle vectors for every new dimension column and range operation; every conformance vector's definition validates against the generated JSON Schema; the CLI's CSV export equals `dimension` byte for byte for the NRF, Apple and Vishay vectors; cargo-semver-checks, cargo-deny, Scorecard, the npm size budget and the benchmark job run in CI.
+- **Gate F (0.5):** the first draft's Gate G items 1 to 3; every registry entry has a cited source and passes its own vectors; the `fiscalyear` module reproduces the examples in `fiscalyear` 0.4.0's documentation, with each difference listed and explained.
+- **Gate G (0.6):** the first draft's Gate I items 1, 3 and 4; every claim on the comparison page is reproduced by a script that the docs workflow runs.
+- **Gate H (0.7):** the first draft's Gate E items 1 and 2 and Gate F items 1 to 3; a fuzz run of at least 24 CPU hours over the release's parsers.
+- **Gate I (0.8):** the first draft's Gate J item 5, and at least one `1.0.0-rc` published with a fixed period for feedback.
+
+cargo-mutants and Kani still run, weekly or on release candidates, but they are not gate items: surviving mutants and failed proofs become issues. The first draft's Gate H, Gate I item 2 and Gate J items 1 to 4 move to the 1.x releases that ship those features.
+
+### Trade-offs
+
+- The format is frozen before it meets ERP period tables and BI calendar metadata through imports and exports. A gap found afterwards can be fixed only by an additive field or by spec version 2. Table years and special periods already represent SAP-style period tables, which lowers the risk without removing it.
+- Proration and comparisons, which the current Roadmap promises next, wait two releases.
+- The registry and `infer` arrive before the contributor tooling, so early registry entries are the maintainer's own.
+
+### Not in any release
+
+These are steps for the maintainer, outside the gates:
+
+- Answer the two most-viewed questions about fiscal years in SQL Server ([1771995](https://stackoverflow.com/questions/1771995) and [20554611](https://stackoverflow.com/questions/20554611)) with the dimension export, disclosing authorship.
+- Post about 0.5.0 in a data-engineering community once agents and `infer` work.
+- Rename the GitHub milestones: as of 8 Dec 2026, "Phase 4: v0.4" still describes agent tooling.
+- Record the four measures in [How we will know it helps](#how-we-will-know-it-helps) at each release, starting from the table above.
 
 ## The quality track
 
@@ -411,7 +479,7 @@ None of these has a target, because no baseline exists yet. Each is recorded at 
 
 | ADR | Decides | Before |
 | --- | --- | --- |
-| [ADR-0039](ADR-0039-interoperability-release-and-quality-track) (Proposed) | Amend [ADR-0031](ADR-0031-themed-releases): add Phases 7 to 9 (0.7 to 0.9) and Gates H to J; move the pandas accessor and `fiscalyear` module to 0.7; add the quality track to the gates | Any 0.4 work that depends on it |
+| [ADR-0039](ADR-0039-interoperability-release-and-quality-track) (Proposed) | Amend [ADR-0031](ADR-0031-themed-releases): reorder the releases for adoption as in [Adoption-first order](#adoption-first-order), with Phases 4 to 9 (0.4 to 1.0), Gates E to I and 1.x releases for the finance workflows; add the quality track to the gates | Any 0.4 work that depends on it |
 | Next number | New dimension columns (sequence numbers, week of quarter and period, lengths) | 0.4 |
 | Amend [ADR-0016](ADR-0016-required-modes-equivalent-day-and-proration) | Which 30/360 variants the proration basis names | 0.4 |
 | Next number | Prior-period columns and the shift end-of-period rule | 0.5 |
@@ -438,4 +506,4 @@ Not checked in this round:
 - whether Excel and Google Sheets custom functions can load WebAssembly;
 - whether the integrations that hold holidays as a dependency caused its growth (the evidence is correlation only).
 
-<!-- cspell:ignore toolio fiscali Chargebee Kani endaligned TMDL Diátaxis Pyodide musllinux Scorecard ISDA SLSA Xero CRAN plugin merch pendulum dateutil workalendar hubcap Databricks Postgres companyfacts dei daxpatterns XBRL IFRS -->
+<!-- cspell:ignore runtimes toolio fiscali Chargebee Kani endaligned TMDL Diátaxis Pyodide musllinux Scorecard ISDA SLSA Xero CRAN plugin merch pendulum dateutil workalendar hubcap Databricks Postgres companyfacts dei daxpatterns XBRL IFRS -->
