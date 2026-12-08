@@ -2,7 +2,7 @@
 
 This page lists every Architecture Decision Record for fiscalclock, with its status and the release it concerns, and explains how to propose a new one.
 
-Last reviewed: 26 Nov 2026
+Last reviewed: 8 Dec 2026
 
 ADRs follow the MADR layout described in [ADR-0001](ADR-0001-record-architecture-decisions). **Accepted** decisions are **Decided**; **Proposed** decisions are open and are not implemented. "Delegation" means the maintainer asked for the roadmap and 0.1.0 to be decided and built without them; those ADRs were accepted on 31 Oct 2026 and may be revisited. 0.1.0 was released on 31 Oct 2026 ([v0.1.0](https://github.com/Karthik-beta/fiscalclock/releases/tag/v0.1.0)). ADRs 0022, 0024 and 0027 were accepted under the same delegation on 1 Nov 2026. [ADR-0031](ADR-0031-themed-releases), accepted by the maintainer on 15 Nov 2026, split the old 0.2 plan into 0.2, 0.3 and 0.4 and moved the later releases back by two numbers; the Release column below follows it.
 
@@ -49,6 +49,7 @@ ADRs follow the MADR layout described in [ADR-0001](ADR-0001-record-architecture
 | 0037 | [Eras, and no `TEMPLATES_AMBIGUOUS` in spec version 1](ADR-0037-eras-and-templates-ambiguous) | Accepted (maintainer decision, 21 Nov 2026) | 0.3 (eras) |
 | 0038 | [`exceptions.overrides` is deferred](ADR-0038-exceptions-overrides-deferred) | Accepted (maintainer decision, 21 Nov 2026) | Not scheduled |
 | 0039 | [Order the releases before 1.0 for adoption, and add a quality track](ADR-0039-interoperability-release-and-quality-track) | Accepted (8 Dec 2026) | 0.4 to 1.0 |
+| 0040 | [Add adversarial testing to the quality track, and make mutation testing a gate item](ADR-0040-adversarial-testing-in-the-quality-track) | Proposed (8 Dec 2026); would amend ADR-0039 | 0.4 to 1.0 |
 
 ## Contradictions in the source documents
 

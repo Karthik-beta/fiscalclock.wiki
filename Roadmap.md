@@ -4,7 +4,7 @@ fiscalclock is built in ten phases, Phase 0 to Phase 9, and each of the first ni
 
 Last reviewed: 8 Dec 2026
 
-**Status of this page: Proposed.** The research proposal described six phases and five gates but did not include their content. The maintainer asked for this roadmap to be drafted so that 0.1.0 could be built and published, and it will be revised after 0.1.0 ships. Changes to a gate need an ADR (see [ADR-0001](ADR-0001-record-architecture-decisions)). [ADR-0031](ADR-0031-themed-releases) (Accepted by the maintainer on 15 Nov 2026) split the old Phase 2 into three themed releases, set Gate C, and moved the later phases back by two numbers. [ADR-0039](ADR-0039-interoperability-release-and-quality-track) (Accepted by the maintainer on 8 Dec 2026) ordered the releases from 0.4 for adoption, added 0.7 and 0.8, set Gates E to I, added a quality track, and moved the finance workflows and most integrations to 1.x releases. The research behind it is [Roadmap to 1.0: proposal](Roadmap-to-1.0-Proposal).
+**Status of this page: Proposed.** The research proposal described six phases and five gates but did not include their content. The maintainer asked for this roadmap to be drafted so that 0.1.0 could be built and published, and it will be revised after 0.1.0 ships. Changes to a gate need an ADR (see [ADR-0001](ADR-0001-record-architecture-decisions)). [ADR-0031](ADR-0031-themed-releases) (Accepted by the maintainer on 15 Nov 2026) split the old Phase 2 into three themed releases, set Gate C, and moved the later phases back by two numbers. [ADR-0039](ADR-0039-interoperability-release-and-quality-track) (Accepted by the maintainer on 8 Dec 2026) ordered the releases from 0.4 for adoption, added 0.7 and 0.8, set Gates E to I, added a quality track, and moved the finance workflows and most integrations to 1.x releases. The research behind it is [Roadmap to 1.0: proposal](Roadmap-to-1.0-Proposal). [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track) (**Proposed** on 8 Dec 2026, not accepted) would add adversarial testing to the quality track and gates E to I; its items are marked "Proposed by ADR-0040" below and are not part of any gate until it is accepted.
 
 Each phase has a [milestone](https://github.com/Karthik-beta/fiscalclock/milestones) with the same title, whose description is this page's theme and closing gate. The milestones were retitled to match this page on 8 Dec 2026. Issues are tracked on the [fiscalclock Roadmap project](https://github.com/users/Karthik-beta/projects/6). As of 31 Oct 2026 the project is not yet public, so the project link works only for the maintainer. Terms follow the [Glossary](Glossary).
 
@@ -129,6 +129,16 @@ From 0.4, each release adds checks that its gate and every later gate keep ([ADR
 
 cargo-mutants and Kani run weekly or on release candidates from 0.4. They are not gate items: surviving mutants and failed proofs are filed as issues.
 
+**Proposed by [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track), not accepted.** If accepted, the track would also add the checks below, and cargo-mutants would become a gate item from 0.5. The [Testing-Strategy](Testing-Strategy) page gives each method's status and plan.
+
+| Release | Checks proposed |
+| --- | --- |
+| 0.4 | Coverage of `crates/core` with a floor set from the 0.4 baseline; a weekly deep property profile; regression files for every property test; a `Send` and `Sync` assertion; a free-threaded concurrency test; a `TZ` and `LANG` transcript test; the previous release's vectors in CI; fuzz targets for `parent`, `dimension`, range operations and the CLI's arguments; metamorphic tests; the cargo-mutants baseline, triaged. The 0.7 fuzz run moves to 0.4. |
+| 0.5 | Mutation gate for `date.rs`, `timeline.rs`, `calendar.rs`, `definition.rs` and `label.rs`; Hypothesis and fast-check properties; Kani proofs for `date.rs`; fuzz targets for the MCP tools, `describe` and `infer`; a kept fuzz corpus |
+| 0.6 | Soak tests of the bindings with memory thresholds; benchmark regression thresholds |
+| 0.7 | Properties and fuzz targets for the 0.7 operations and bulk paths |
+| 0.8 | Mutation gate for every module of `crates/core` |
+
 ## Phase 4: v0.4
 
 Theme: the calendar table everywhere ([ADR-0039](ADR-0039-interoperability-release-and-quality-track)).
@@ -148,6 +158,16 @@ Scope:
 3. The CLI's CSV export equals `dimension` byte for byte for the NRF, Apple and Vishay vectors.
 4. The 0.4 quality-track checks run in CI.
 5. All earlier gate checks still pass.
+
+Proposed by [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track), not accepted:
+
+- The `coverage` job fails below a floor set from the 0.4.0 release candidate's measured line and region coverage of `crates/core/src`.
+- The weekly `deep-properties` run, at 100 times the pull-request case counts, passed before the tag.
+- The cargo-mutants baseline over `crates/core` is published and every missed mutant is killed by a test or listed as equivalent with a reason.
+- The free-threaded concurrency test passes on CPython 3.14t, and the `TZ` and `LANG` transcripts equal the default ones.
+- The previous release's vectors pass against the new core, except cases the changelog lists with their issue.
+- Each fuzz target has run for at least 8 CPU hours on the release candidate, 24 in total, with nothing found and no reproducible crash issue open.
+- No issue labelled `type: bug` and `priority: p0` is open.
 
 ## Phase 5: v0.5
 
@@ -173,6 +193,8 @@ Scope:
 5. The `fiscalyear` module reproduces the examples in `fiscalyear` 0.4.0's documentation, with each difference listed and explained.
 6. All earlier gate checks still pass.
 
+Proposed by [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track), not accepted: cargo-mutants exits with 0 on `date.rs`, `timeline.rs`, `calendar.rs`, `definition.rs` and `label.rs` on the release candidate; the Hypothesis and fast-check properties pass; the Kani harnesses for `date.rs` pass; the MCP, `describe` and `infer` fuzz targets meet the per-target fuzz item.
+
 ## Phase 6: v0.6
 
 Theme: where people already work.
@@ -195,6 +217,8 @@ Scope:
 4. Every claim on the comparison page is reproduced by a script that the docs workflow runs.
 5. All earlier gate checks still pass.
 
+Proposed by [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track), not accepted: the soak tests show no growth in WebAssembly linear memory or Python reference counts between 10,000 and 1,000,000 calls after warm-up; the benchmark job fails on a regression larger than the threshold set from the spread measured in 0.4 and 0.5.
+
 ## Phase 7: v0.7
 
 Theme: comparisons and amounts. This joins the old Phase 5 and the proration and bulk paths of the old Phase 4.
@@ -216,6 +240,8 @@ Scope:
 6. A fuzz run of at least 24 CPU hours over the release's parsers finds no panic, hang or unbounded allocation.
 7. All earlier gate checks still pass.
 
+Proposed by [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track), not accepted: item 6 would move to Gate E and apply per target; the properties of `split`, `allocate`, `map`, `comparable` and `equivalent_day` pass in Rust, Python and JavaScript; their fuzz targets and the bulk-path targets meet the per-target fuzz item.
+
 ## Phase 8: v0.8
 
 Theme: the 1.0 API review. After 0.8.0 the definition format and API change only to fix a defect.
@@ -228,6 +254,8 @@ Scope: every public item in every package listed with a decision (keep, rename o
 2. A `1.0.0-rc` has been published to all three registries, with a fixed period for feedback.
 3. All earlier gate checks still pass.
 
+Proposed by [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track), not accepted: cargo-mutants exits with 0 on every module of `crates/core` on the release candidate, and every ADR-0040 check passed on the `1.0.0-rc` commit.
+
 ## Phase 9: v1.0
 
 Scope: freeze spec version 1 and API version 1; run a second implementation (ThreeTen-Extra's AccountingChronology) as a differential test in CI; complete the user documentation and cookbook; security review of the parsers; a written support policy. This was Phase 7 until [ADR-0039](ADR-0039-interoperability-release-and-quality-track).
@@ -238,4 +266,4 @@ There is no gate after Phase 9; 1.0.0 is published when every earlier gate check
 
 These additions need no change to the definition format, so they ship in 1.x releases, each with its own ADR and gate: `check` of a dataset's periods against a calendar, alignment to calendar quarters, consolidation lag, `diff` between definitions, BI exports that must load into their tool, ERP imports, a DuckDB extension, a Polars plug-in, more wheel platforms and support for Deno and Bun, and the conformance vectors as a standalone suite. [Roadmap to 1.0: proposal](Roadmap-to-1.0-Proposal) holds their research and draft gates.
 
-<!-- cspell:ignore SLSA Kani Postgres -->
+<!-- cspell:ignore SLSA Kani Postgres proptest -->
