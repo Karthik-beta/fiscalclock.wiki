@@ -2,9 +2,9 @@
 
 fiscalclock is built in ten phases, Phase 0 to Phase 9, and each of the first nine ends at a gate: a list of checks that must all pass before the next release is published. Each release from 0.2.0 has one theme. The gates measure correctness evidence, not feature counts. No dates are set.
 
-Last reviewed: 8 Dec 2026
+Last reviewed: 9 Dec 2026
 
-**Status of this page: Proposed.** The research proposal described six phases and five gates but did not include their content. The maintainer asked for this roadmap to be drafted so that 0.1.0 could be built and published, and it will be revised after 0.1.0 ships. Changes to a gate need an ADR (see [ADR-0001](ADR-0001-record-architecture-decisions)). [ADR-0031](ADR-0031-themed-releases) (Accepted by the maintainer on 15 Nov 2026) split the old Phase 2 into three themed releases, set Gate C, and moved the later phases back by two numbers. [ADR-0039](ADR-0039-interoperability-release-and-quality-track) (Accepted by the maintainer on 8 Dec 2026) ordered the releases from 0.4 for adoption, added 0.7 and 0.8, set Gates E to I, added a quality track, and moved the finance workflows and most integrations to 1.x releases. The research behind it is [Roadmap to 1.0: proposal](Roadmap-to-1.0-Proposal). [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track) (**Proposed** on 8 Dec 2026, not accepted) would add adversarial testing to the quality track and gates E to I; its items are marked "Proposed by ADR-0040" below and are not part of any gate until it is accepted.
+**Status of this page: Proposed.** The research proposal described six phases and five gates but did not include their content. The maintainer asked for this roadmap to be drafted so that 0.1.0 could be built and published, and it will be revised after 0.1.0 ships. Changes to a gate need an ADR (see [ADR-0001](ADR-0001-record-architecture-decisions)). [ADR-0031](ADR-0031-themed-releases) (Accepted by the maintainer on 15 Nov 2026) split the old Phase 2 into three themed releases, set Gate C, and moved the later phases back by two numbers. [ADR-0039](ADR-0039-interoperability-release-and-quality-track) (Accepted by the maintainer on 8 Dec 2026) ordered the releases from 0.4 for adoption, added 0.7 and 0.8, set Gates E to I, added a quality track, and moved the finance workflows and most integrations to 1.x releases. The research behind it is [Roadmap to 1.0: proposal](Roadmap-to-1.0-Proposal). [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track) (**Proposed** on 8 Dec 2026, not accepted) would add adversarial testing to the quality track and gates E to I; its items are marked "Proposed by ADR-0040" below and are not part of any gate until it is accepted. [ADR-0041](ADR-0041-cross-language-contract) (**Proposed** on 9 Dec 2026, not accepted) adds the bindings track and one item each to Gates E to I; until it is accepted, those items are marked "Proposed by ADR-0041" below.
 
 Each phase has a [milestone](https://github.com/Karthik-beta/fiscalclock/milestones) with the same title, whose description is this page's theme and closing gate. The milestones were retitled to match this page on 8 Dec 2026. Issues are tracked on the [fiscalclock Roadmap project](https://github.com/users/Karthik-beta/projects/6). As of 31 Oct 2026 the project is not yet public, so the project link works only for the maintainer. Terms follow the [Glossary](Glossary).
 
@@ -34,6 +34,8 @@ Each phase has a [milestone](https://github.com/Karthik-beta/fiscalclock/milesto
 | Phase 8: v0.8 | 0.8.0 | The 1.0 API review and a release candidate | Gate I |
 | Phase 9: v1.0 | 1.0.0 | Stability: format freeze, second implementation in CI, complete documentation | none |
 | after 1.0 | 1.x | Additions that need no format change: finance workflows, BI exports, ERP imports, the DuckDB extension | per release |
+
+Each release from 0.4 also adds languages; see [The bindings track](#the-bindings-track).
 
 ## Phase 0: Foundations
 
@@ -139,6 +141,20 @@ cargo-mutants and Kani run weekly or on release candidates from 0.4. They are no
 | 0.7 | Properties and fuzz targets for the 0.7 operations and bulk paths |
 | 0.8 | Mutation gate for every module of `crates/core` |
 
+## The bindings track
+
+From 0.4, releases add languages through one C ABI and one conformance stream ([ADR-0041](ADR-0041-cross-language-contract)):
+
+| Release | Added |
+| --- | --- |
+| 0.4 | The C ABI (`fiscalclock.h`, ABI version 1), the conformance stream `conformance/cases.jsonl` with one checker, and the C and C++ package on GitHub Releases |
+| 0.5 | Go (from a separate fiscalclock-go repository) and .NET (NuGet) |
+| 0.6 | Java and Kotlin (Maven Central) and Ruby (RubyGems) |
+| 0.7 | PHP (Packagist) |
+| 1.0 | The C ABI and the JSON contract frozen at version 1 |
+
+Every package wraps the C ABI, carries the core's version number and passes the full conformance stream on Linux (x86_64 and arm64), macOS (arm64) and Windows (x86_64). R, Swift, Elixir and Dart follow in 1.x releases.
+
 ## Phase 4: v0.4
 
 Theme: the calendar table everywhere ([ADR-0039](ADR-0039-interoperability-release-and-quality-track)).
@@ -157,7 +173,8 @@ Scope:
 2. Every conformance vector's definition validates against the generated JSON Schema.
 3. The CLI's CSV export equals `dimension` byte for byte for the NRF, Apple and Vishay vectors.
 4. The 0.4 quality-track checks run in CI.
-5. All earlier gate checks still pass.
+5. The C ABI passes the full conformance stream byte for byte from C, and its header is generated and checked in CI. Proposed by [ADR-0041](ADR-0041-cross-language-contract), not accepted.
+6. All earlier gate checks still pass.
 
 Proposed by [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track), not accepted:
 
@@ -191,7 +208,8 @@ Scope:
 3. Every conformance vector's definition validates against the published JSON Schema.
 4. Every registry entry has a cited source and passes its own vectors.
 5. The `fiscalyear` module reproduces the examples in `fiscalyear` 0.4.0's documentation, with each difference listed and explained.
-6. All earlier gate checks still pass.
+6. The Go and .NET packages pass the full conformance stream byte for byte on Linux, macOS and Windows. Proposed by [ADR-0041](ADR-0041-cross-language-contract), not accepted.
+7. All earlier gate checks still pass.
 
 Proposed by [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track), not accepted: cargo-mutants exits with 0 on `date.rs`, `timeline.rs`, `calendar.rs`, `definition.rs` and `label.rs` on the release candidate; the Hypothesis and fast-check properties pass; the Kani harnesses for `date.rs` pass; the MCP, `describe` and `infer` fuzz targets meet the per-target fuzz item.
 
@@ -215,7 +233,8 @@ Scope:
 2. The add-a-calendar form and validation action have taken one entry from an issue to a merged registry entry.
 3. Every guide's code runs in the website's example tests, and its output matches a cited vector.
 4. Every claim on the comparison page is reproduced by a script that the docs workflow runs.
-5. All earlier gate checks still pass.
+5. The Java, Kotlin and Ruby packages pass the full conformance stream byte for byte on Linux, macOS and Windows. Proposed by [ADR-0041](ADR-0041-cross-language-contract), not accepted.
+6. All earlier gate checks still pass.
 
 Proposed by [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track), not accepted: the soak tests show no growth in WebAssembly linear memory or Python reference counts between 10,000 and 1,000,000 calls after warm-up; the benchmark job fails on a regression larger than the threshold set from the spread measured in 0.4 and 0.5.
 
@@ -238,7 +257,8 @@ Scope:
 4. Equivalent-day vectors cover both modes, including `NO_COUNTERPART` for week 53 under `same_position`.
 5. Mapping vectors cover calendars with different year types and confirm that overlap days sum to the period's length.
 6. A fuzz run of at least 24 CPU hours over the release's parsers finds no panic, hang or unbounded allocation.
-7. All earlier gate checks still pass.
+7. The PHP package passes the full conformance stream byte for byte on Linux, macOS and Windows. Proposed by [ADR-0041](ADR-0041-cross-language-contract), not accepted.
+8. All earlier gate checks still pass.
 
 Proposed by [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track), not accepted: item 6 would move to Gate E and apply per target; the properties of `split`, `allocate`, `map`, `comparable` and `equivalent_day` pass in Rust, Python and JavaScript; their fuzz targets and the bulk-path targets meet the per-target fuzz item.
 
@@ -251,14 +271,15 @@ Scope: every public item in every package listed with a decision (keep, rename o
 **Gate I**:
 
 1. The API review is published, and cargo-semver-checks and the bindings' type checks pass against it.
-2. A `1.0.0-rc` has been published to all three registries, with a fixed period for feedback.
-3. All earlier gate checks still pass.
+2. A `1.0.0-rc` has been published to every registry the project uses, those of the bindings track included, with a fixed period for feedback. Proposed by [ADR-0041](ADR-0041-cross-language-contract), not accepted; until it is accepted, this item reads "to all three registries".
+3. Every language passes the full conformance stream byte for byte. Proposed by [ADR-0041](ADR-0041-cross-language-contract), not accepted.
+4. All earlier gate checks still pass.
 
 Proposed by [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track), not accepted: cargo-mutants exits with 0 on every module of `crates/core` on the release candidate, and every ADR-0040 check passed on the `1.0.0-rc` commit.
 
 ## Phase 9: v1.0
 
-Scope: freeze spec version 1 and API version 1; run a second implementation (ThreeTen-Extra's AccountingChronology) as a differential test in CI; complete the user documentation and cookbook; security review of the parsers; a written support policy. This was Phase 7 until [ADR-0039](ADR-0039-interoperability-release-and-quality-track).
+Scope: freeze spec version 1 and API version 1; run a second implementation (ThreeTen-Extra's AccountingChronology) as a differential test in CI; complete the user documentation and cookbook; security review of the parsers; a written support policy. The C ABI and spec version 1 are frozen with the definition format. This was Phase 7 until [ADR-0039](ADR-0039-interoperability-release-and-quality-track).
 
 There is no gate after Phase 9; 1.0.0 is published when every earlier gate check passes and the maintainers agree, through an ADR, that the format can be frozen.
 
@@ -266,4 +287,4 @@ There is no gate after Phase 9; 1.0.0 is published when every earlier gate check
 
 These additions need no change to the definition format, so they ship in 1.x releases, each with its own ADR and gate: `check` of a dataset's periods against a calendar, alignment to calendar quarters, consolidation lag, `diff` between definitions, BI exports that must load into their tool, ERP imports, a DuckDB extension, a Polars plug-in, more wheel platforms and support for Deno and Bun, and the conformance vectors as a standalone suite. [Roadmap to 1.0: proposal](Roadmap-to-1.0-Proposal) holds their research and draft gates.
 
-<!-- cspell:ignore SLSA Kani Postgres proptest -->
+<!-- cspell:ignore SLSA Kani Postgres proptest Packagist Kotlin -->

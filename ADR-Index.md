@@ -50,6 +50,7 @@ ADRs follow the MADR layout described in [ADR-0001](ADR-0001-record-architecture
 | 0038 | [`exceptions.overrides` is deferred](ADR-0038-exceptions-overrides-deferred) | Accepted (maintainer decision, 21 Nov 2026) | Not scheduled |
 | 0039 | [Order the releases before 1.0 for adoption, and add a quality track](ADR-0039-interoperability-release-and-quality-track) | Accepted (8 Dec 2026) | 0.4 to 1.0 |
 | 0040 | [Add adversarial testing to the quality track, and make mutation testing a gate item](ADR-0040-adversarial-testing-in-the-quality-track) | Proposed (8 Dec 2026); would amend ADR-0039 | 0.4 to 1.0 |
+| 0041 | [Cross-language contract](ADR-0041-cross-language-contract) | Proposed (9 Dec 2026); would add to ADR-0039 | 0.4 to 1.0 |
 
 ## Contradictions in the source documents
 
