@@ -2,7 +2,7 @@
 
 This product design record states the problem fiscalclock solves, who it is for, what it must do in each release, and how each requirement is checked.
 
-Last reviewed: 26 Nov 2026
+Last reviewed: 9 Dec 2026
 
 Labels on this page follow the [Glossary](Glossary). **Decided** means settled by the research documents or an Accepted ADR. **Proposed** means open. **Built in 0.1.0** means implemented on `main` and covered by tests; 0.1.0 is built and passes CI but has not been published to any registry as of 31 Oct 2026 ([CHANGELOG](https://github.com/Karthik-beta/fiscalclock/blob/main/CHANGELOG.md)). Releases match the [Roadmap](Roadmap), which is itself **Proposed**. Sources for factual claims are on the [Evidence](Evidence) page; the landscape is on the [Analysis](Analysis) page.
 
@@ -19,7 +19,7 @@ People use the results for financial reporting dates. A silently wrong boundary 
 ## Goals
 
 1. **One definition format for every calendar shape.** A calendar is JSON data with five independent blocks: `year`, `week`, `subdivision`, `naming`, `exceptions` ([ADR-0004](ADR-0004-calendar-as-data-no-presets), [ADR-0005](ADR-0005-independent-definition-blocks)). **Decided.**
-2. **Identical answers in Rust, Python and JavaScript** from one Rust core with thin bindings ([ADR-0002](ADR-0002-single-rust-core-with-thin-bindings), [ADR-0019](ADR-0019-cross-language-conformance-by-json)). **Decided.**
+2. **Identical answers in Rust, Python and JavaScript** from one Rust core with thin bindings ([ADR-0002](ADR-0002-single-rust-core-with-thin-bindings), [ADR-0019](ADR-0019-cross-language-conformance-by-json)). **Decided.** Proposed by [ADR-0041](ADR-0041-cross-language-contract), not accepted: the same identity for every language added through a stable C ABI (FR-090 to FR-093).
 3. **Correctness shown, not claimed.** Shared conformance vectors whose expected values come from cited sources or independent generators, never from fiscalclock. **Decided.**
 4. **Answers that explain themselves and errors that can be acted on.** Stable error codes, JSON paths and hints; ambiguity is an error with candidates ([ADR-0010](ADR-0010-structured-errors-ambiguity-is-an-error)). **Decided.**
 5. **Usable by software agents.** A machine-readable contract, `describe`, `infer`, `explain` and an MCP server ([ADR-0013](ADR-0013-mcp-server-in-npm-and-pypi-packages), [Agents-and-MCP](Agents-and-MCP)). **Decided**, planned for 0.6.
@@ -144,6 +144,10 @@ Each requirement names its release (from the [Roadmap](Roadmap)) and whether it 
 | FR-087 | A helper that converts an instant to a civil date given an IANA zone. | Unscheduled | No |
 | FR-088 | `upgrade()` from older spec versions. No older spec version exists yet. | Unscheduled | No |
 | FR-089 | Freeze definition format version 1 and API version 1. | 1.0 | No |
+| FR-090 | A stable C ABI, `fiscalclock.h` at ABI version 1, in `crates/ffi`, passing the JSON API's strings; the conformance stream `conformance/cases.jsonl`; a C and C++ package on GitHub Releases. Frozen with spec version 1 at 1.0. Proposed by [ADR-0041](ADR-0041-cross-language-contract), not accepted. | 0.4 | No |
+| FR-091 | Go package from a separate `fiscalclock-go` repository, and a .NET package on NuGet, both wrapping the C ABI. Proposed by [ADR-0041](ADR-0041-cross-language-contract), not accepted. | 0.5 | No |
+| FR-092 | Java and Kotlin package on Maven Central, and a Ruby package on RubyGems, both wrapping the C ABI. Proposed by [ADR-0041](ADR-0041-cross-language-contract), not accepted. | 0.6 | No |
+| FR-093 | PHP package on Packagist, wrapping the C ABI. Proposed by [ADR-0041](ADR-0041-cross-language-contract), not accepted. | 0.7 | No |
 
 ## Non-functional requirements
 
@@ -183,7 +187,7 @@ Acceptance criteria are the gates on the [Roadmap](Roadmap); this page does not 
 | 0.8.0 | Gate I | [Roadmap: Phase 8](Roadmap#phase-8-v08) |
 | 1.0.0 | none | [Roadmap: Phase 9](Roadmap#phase-9-v10) |
 
-A gate change needs an ADR. The phases and gates from 0.2.0 onwards were set by [ADR-0031](ADR-0031-themed-releases) on 15 Nov 2026, and those from 0.4.0 onwards by [ADR-0039](ADR-0039-interoperability-release-and-quality-track) on 8 Dec 2026.
+A gate change needs an ADR. The phases and gates from 0.2.0 onwards were set by [ADR-0031](ADR-0031-themed-releases) on 15 Nov 2026, and those from 0.4.0 onwards by [ADR-0039](ADR-0039-interoperability-release-and-quality-track) on 8 Dec 2026. [ADR-0041](ADR-0041-cross-language-contract), proposed on 9 Dec 2026 and not accepted, adds one item each to Gates E to I.
 
 ## Success metrics
 
@@ -266,6 +270,7 @@ Paths are on `main`. "Planned" means the test or vector does not exist yet.
 | FR-085 | [ADR-0012](ADR-0012-arrow-pycapsule-bulk-path), [ADR-0003](ADR-0003-own-date-type) | Planned (0.4) |
 | FR-086 to FR-088 | none yet | Planned |
 | FR-089 | [ADR-0001](ADR-0001-record-architecture-decisions) (a freeze needs an ADR) | Planned (1.0) |
+| FR-090 to FR-093 | [ADR-0041](ADR-0041-cross-language-contract) (Proposed) | Planned: every language replays `conformance/cases.jsonl` and its transcript equals Rust's byte for byte (Gates E to I) |
 | NFR-001 | [ADR-0019](ADR-0019-cross-language-conformance-by-json) | [`conformance/generators/check.py`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/generators/check.py), [`conformance.rs`](https://github.com/Karthik-beta/fiscalclock/blob/main/crates/core/tests/conformance.rs) |
 | NFR-002, NFR-003 | [ADR-0002](ADR-0002-single-rust-core-with-thin-bindings) | [`differential.rs`](https://github.com/Karthik-beta/fiscalclock/blob/main/crates/core/tests/differential.rs), [`properties.rs`](https://github.com/Karthik-beta/fiscalclock/blob/main/crates/core/tests/properties.rs); C01, C02 |
 | NFR-004 | [ADR-0019](ADR-0019-cross-language-conformance-by-json) | CI job `identical-output` in [`ci.yml`](https://github.com/Karthik-beta/fiscalclock/blob/main/.github/workflows/ci.yml) |
@@ -280,3 +285,5 @@ Paths are on `main`. "Planned" means the test or vector does not exist yet.
 | NFR-014 | [ADR-0014](ADR-0014-dual-mit-apache-licence) | [`LICENSE-MIT`](https://github.com/Karthik-beta/fiscalclock/blob/main/LICENSE-MIT), [`LICENSE-APACHE`](https://github.com/Karthik-beta/fiscalclock/blob/main/LICENSE-APACHE) |
 | NFR-015 | none | [`research/verification/`](https://github.com/Karthik-beta/fiscalclock/blob/main/research/verification/README.md), [Evidence](Evidence) |
 | NFR-016 | [ADR-0030](ADR-0030-type-safe-public-api-in-every-package) (Proposed) | Planned: consumer-side type checks per package |
+
+<!-- cspell:ignore Kotlin Packagist -->
