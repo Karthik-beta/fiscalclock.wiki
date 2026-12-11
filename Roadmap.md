@@ -161,11 +161,13 @@ Theme: the calendar table everywhere ([ADR-0039](ADR-0039-interoperability-relea
 
 Scope:
 
-- New dimension columns: `week_of_quarter`, `week_of_period`, `period_of_quarter`, a running number for each level (`year_seq`, `quarter_seq`, `period_seq`, `week_seq`) and lengths (`days_in_year`, `days_in_quarter`, `days_in_period`, `weeks_in_year`). Their definitions need an ADR.
-- Range operations: periods overlapping a range, period-to-date ranges and trailing N periods.
-- The JSON Schema for definitions generated from the Rust types ([ADR-0009](ADR-0009-json-schema-from-rust-types)).
-- The CLI, first with the dimension exported as CSV, Parquet and SQL `INSERT` statements. Its export formats and how design rule 1 applies to format names need an ADR.
-- The 0.4 quality-track checks.
+- New dimension columns: `week_of_quarter`, `week_of_period`, `period_of_quarter`, a running number for each level (`year_seq`, `quarter_seq`, `period_seq`, `week_seq`) and lengths (`days_in_year`, `days_in_quarter`, `days_in_period`, `weeks_in_year`). Their definitions need an ADR: [ADR-0042](ADR-0042-dimension-columns-for-0-4), **Proposed** on 11 Dec 2026 ([#175](https://github.com/Karthik-beta/fiscalclock/issues/175)).
+- Range operations: periods overlapping a range, period-to-date ranges and trailing N periods: [ADR-0043](ADR-0043-range-operations), **Proposed** on 11 Dec 2026 ([#176](https://github.com/Karthik-beta/fiscalclock/issues/176)).
+- The JSON Schema for definitions generated from the Rust types ([ADR-0009](ADR-0009-json-schema-from-rust-types); [#177](https://github.com/Karthik-beta/fiscalclock/issues/177)).
+- The CLI, first with the dimension exported as CSV, Parquet and SQL `INSERT` statements. Its export formats and how design rule 1 applies to format names need an ADR: [ADR-0044](ADR-0044-command-line-interface-and-export-formats), **Proposed** on 11 Dec 2026 ([#178](https://github.com/Karthik-beta/fiscalclock/issues/178)).
+- The 0.4 quality-track checks ([#179](https://github.com/Karthik-beta/fiscalclock/issues/179); the ADR-0040 items are [#180](https://github.com/Karthik-beta/fiscalclock/issues/180)).
+
+Tracking: the decisions are in [#174](https://github.com/Karthik-beta/fiscalclock/issues/174), and the Gate E close-out, the release candidate and the upgrade guide are in [#181](https://github.com/Karthik-beta/fiscalclock/issues/181), all in the "Phase 4: v0.4" milestone.
 
 **Gate E**:
 
