@@ -19,7 +19,7 @@ People use the results for financial reporting dates. A silently wrong boundary 
 ## Goals
 
 1. **One definition format for every calendar shape.** A calendar is JSON data with five independent blocks: `year`, `week`, `subdivision`, `naming`, `exceptions` ([ADR-0004](ADR-0004-calendar-as-data-no-presets), [ADR-0005](ADR-0005-independent-definition-blocks)). **Decided.**
-2. **Identical answers in Rust, Python and JavaScript** from one Rust core with thin bindings ([ADR-0002](ADR-0002-single-rust-core-with-thin-bindings), [ADR-0019](ADR-0019-cross-language-conformance-by-json)). **Decided.** Proposed by [ADR-0041](ADR-0041-cross-language-contract), not accepted: the same identity for every language added through a stable C ABI (FR-090 to FR-093).
+2. **Identical answers in Rust, Python and JavaScript** from one Rust core with thin bindings ([ADR-0002](ADR-0002-single-rust-core-with-thin-bindings), [ADR-0019](ADR-0019-cross-language-conformance-by-json)). **Decided.** Accepted in [ADR-0041](ADR-0041-cross-language-contract) on 11 Dec 2026: the same identity for every language added through a stable C ABI (FR-090 to FR-093).
 3. **Correctness shown, not claimed.** Shared conformance vectors whose expected values come from cited sources or independent generators, never from fiscalclock. **Decided.**
 4. **Answers that explain themselves and errors that can be acted on.** Stable error codes, JSON paths and hints; ambiguity is an error with candidates ([ADR-0010](ADR-0010-structured-errors-ambiguity-is-an-error)). **Decided.**
 5. **Usable by software agents.** A machine-readable contract, `describe`, `infer`, `explain` and an MCP server ([ADR-0013](ADR-0013-mcp-server-in-npm-and-pypi-packages), [Agents-and-MCP](Agents-and-MCP)). **Decided**, planned for 0.6.
@@ -144,10 +144,10 @@ Each requirement names its release (from the [Roadmap](Roadmap)) and whether it 
 | FR-087 | A helper that converts an instant to a civil date given an IANA zone. | Unscheduled | No |
 | FR-088 | `upgrade()` from older spec versions. No older spec version exists yet. | Unscheduled | No |
 | FR-089 | Freeze definition format version 1 and API version 1. | 1.0 | No |
-| FR-090 | A stable C ABI, `fiscalclock.h` at ABI version 1, in `crates/ffi`, passing the JSON API's strings; the conformance stream `conformance/cases.jsonl`; a C and C++ package on GitHub Releases. Frozen with spec version 1 at 1.0. Proposed by [ADR-0041](ADR-0041-cross-language-contract), not accepted. | 0.4 | No |
-| FR-091 | Go package from a separate `fiscalclock-go` repository, and a .NET package on NuGet, both wrapping the C ABI. Proposed by [ADR-0041](ADR-0041-cross-language-contract), not accepted. | 0.5 | No |
-| FR-092 | Java and Kotlin package on Maven Central, and a Ruby package on RubyGems, both wrapping the C ABI. Proposed by [ADR-0041](ADR-0041-cross-language-contract), not accepted. | 0.6 | No |
-| FR-093 | PHP package on Packagist, wrapping the C ABI. Proposed by [ADR-0041](ADR-0041-cross-language-contract), not accepted. | 0.7 | No |
+| FR-090 | The conformance stream `conformance/cases.jsonl` (0.4); a stable C ABI, `fiscalclock.h` at ABI version 1, in `crates/ffi`, passing the JSON API's strings, and a C and C++ package on GitHub Releases (0.5). Frozen with spec version 1 at 1.0. Accepted in [ADR-0041](ADR-0041-cross-language-contract), amended on 11 Dec 2026. | 0.4 and 0.5 | No |
+| FR-091 | Go package from a separate `fiscalclock-go` repository, and a .NET package on NuGet, both wrapping the C ABI. Accepted in [ADR-0041](ADR-0041-cross-language-contract). | 0.5 | No |
+| FR-092 | Java and Kotlin package on Maven Central, and a Ruby package on RubyGems, both wrapping the C ABI. Accepted in [ADR-0041](ADR-0041-cross-language-contract). | 0.6 | No |
+| FR-093 | PHP package on Packagist, wrapping the C ABI. Accepted in [ADR-0041](ADR-0041-cross-language-contract). | 0.7 | No |
 
 ## Non-functional requirements
 
@@ -187,7 +187,7 @@ Acceptance criteria are the gates on the [Roadmap](Roadmap); this page does not 
 | 0.8.0 | Gate I | [Roadmap: Phase 8](Roadmap#phase-8-v08) |
 | 1.0.0 | none | [Roadmap: Phase 9](Roadmap#phase-9-v10) |
 
-A gate change needs an ADR. The phases and gates from 0.2.0 onwards were set by [ADR-0031](ADR-0031-themed-releases) on 15 Nov 2026, and those from 0.4.0 onwards by [ADR-0039](ADR-0039-interoperability-release-and-quality-track) on 8 Dec 2026. [ADR-0041](ADR-0041-cross-language-contract), proposed on 9 Dec 2026 and not accepted, adds one item each to Gates E to I.
+A gate change needs an ADR. The phases and gates from 0.2.0 onwards were set by [ADR-0031](ADR-0031-themed-releases) on 15 Nov 2026, and those from 0.4.0 onwards by [ADR-0039](ADR-0039-interoperability-release-and-quality-track) on 8 Dec 2026. [ADR-0041](ADR-0041-cross-language-contract), accepted on 11 Dec 2026 with the C ABI moved to 0.5, adds one item each to Gates E to I, and [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track), accepted the same day, adds adversarial testing to them.
 
 ## Success metrics
 

@@ -6,7 +6,7 @@ Last reviewed: 8 Dec 2026
 
 ## Status
 
-**Proposed** on 8 Dec 2026. Not accepted and not implemented. It changes gates on the [Roadmap](Roadmap), which needs an ADR ([ADR-0001](ADR-0001-record-architecture-decisions)). It amends [ADR-0039](ADR-0039-interoperability-release-and-quality-track) and does not replace it: ADR-0039's phases, themes, quality checks and gate items stay as they are, and this ADR adds to them and changes one sentence, "cargo-mutants and Kani … are not gate items", for cargo-mutants only.
+**Accepted** on 11 Dec 2026 by the maintainer ([issue #174](https://github.com/Karthik-beta/fiscalclock/issues/174)); proposed on 8 Dec 2026. Its 0.4 items are tracked in [issue #180](https://github.com/Karthik-beta/fiscalclock/issues/180). It changes gates on the [Roadmap](Roadmap), which needs an ADR ([ADR-0001](ADR-0001-record-architecture-decisions)). It amends [ADR-0039](ADR-0039-interoperability-release-and-quality-track) and does not replace it: ADR-0039's phases, themes, quality checks and gate items stay as they are, and this ADR adds to them and changes one sentence, "cargo-mutants and Kani … are not gate items", for cargo-mutants only.
 
 The audit behind it is on the [Testing-Strategy](Testing-Strategy) page.
 

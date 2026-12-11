@@ -10,7 +10,7 @@ fiscalclock is an open-source fiscal calendar engine. You describe your organisa
 
 - All logic lives in one Rust core, the crate `fiscalclock` in [`crates/core`](https://github.com/Karthik-beta/fiscalclock/blob/main/crates/core/README.md).
 - Thin Python and npm packages call the core's JSON API and return its JSON unchanged, so the same definition gives byte-identical results in Rust, Python and JavaScript. See [Architecture](Architecture).
-- Proposed by [ADR-0041](ADR-0041-cross-language-contract), not accepted: a stable C ABI, `fiscalclock.h`, that passes the same JSON across a C boundary, and packages built on it for C and C++, .NET, Java and Kotlin, Go, Ruby and PHP before 1.0, each checked byte for byte against Rust. See [The bindings track](Roadmap#the-bindings-track).
+- Accepted in [ADR-0041](ADR-0041-cross-language-contract) (11 Dec 2026): a stable C ABI from 0.5, `fiscalclock.h`, that passes the same JSON across a C boundary, and packages built on it for C and C++, .NET, Java and Kotlin, Go, Ruby and PHP before 1.0, each checked byte for byte against Rust. See [The bindings track](Roadmap#the-bindings-track).
 - There are no built-in calendars. Well-known calendars such as NRF 4-5-4 appear only as example definitions in the documentation and the test vectors ([ADR-0004](ADR-0004-calendar-as-data-no-presets)).
 - Results are used for financial reporting dates, so every behaviour is backed by a cited source or an independent check. See [Testing-Strategy](Testing-Strategy) and [Evidence](Evidence).
 

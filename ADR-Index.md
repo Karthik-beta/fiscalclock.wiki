@@ -49,11 +49,11 @@ ADRs follow the MADR layout described in [ADR-0001](ADR-0001-record-architecture
 | 0037 | [Eras, and no `TEMPLATES_AMBIGUOUS` in spec version 1](ADR-0037-eras-and-templates-ambiguous) | Accepted (maintainer decision, 21 Nov 2026) | 0.3 (eras) |
 | 0038 | [`exceptions.overrides` is deferred](ADR-0038-exceptions-overrides-deferred) | Accepted (maintainer decision, 21 Nov 2026) | Not scheduled |
 | 0039 | [Order the releases before 1.0 for adoption, and add a quality track](ADR-0039-interoperability-release-and-quality-track) | Accepted (8 Dec 2026) | 0.4 to 1.0 |
-| 0040 | [Add adversarial testing to the quality track, and make mutation testing a gate item](ADR-0040-adversarial-testing-in-the-quality-track) | Proposed (8 Dec 2026); would amend ADR-0039 | 0.4 to 1.0 |
-| 0041 | [Cross-language contract](ADR-0041-cross-language-contract) | Proposed (9 Dec 2026); would add to ADR-0039 | 0.4 to 1.0 |
-| 0042 | [Dimension columns for positions, running numbers and lengths](ADR-0042-dimension-columns-for-0-4) | Proposed (11 Dec 2026) | 0.4 |
-| 0043 | [Range operations: overlapping periods, period-to-date and trailing periods](ADR-0043-range-operations) | Proposed (11 Dec 2026) | 0.4 |
-| 0044 | [Command-line interface and its export formats](ADR-0044-command-line-interface-and-export-formats) | Proposed (11 Dec 2026) | 0.4 |
+| 0040 | [Add adversarial testing to the quality track, and make mutation testing a gate item](ADR-0040-adversarial-testing-in-the-quality-track) | Accepted (11 Dec 2026); amends ADR-0039 | 0.4 to 1.0 |
+| 0041 | [Cross-language contract](ADR-0041-cross-language-contract) | Accepted (11 Dec 2026), C ABI moved to 0.5; adds to ADR-0039 | 0.4 to 1.0 |
+| 0042 | [Dimension columns for positions, running numbers and lengths](ADR-0042-dimension-columns-for-0-4) | Accepted (11 Dec 2026) | 0.4 |
+| 0043 | [Range operations: overlapping periods, period-to-date and trailing periods](ADR-0043-range-operations) | Accepted (11 Dec 2026) | 0.4 |
+| 0044 | [Command-line interface and its export formats](ADR-0044-command-line-interface-and-export-formats) | Accepted (11 Dec 2026) | 0.4 |
 
 ## Contradictions in the source documents
 

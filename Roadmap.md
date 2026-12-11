@@ -4,7 +4,7 @@ fiscalclock is built in ten phases, Phase 0 to Phase 9, and each of the first ni
 
 Last reviewed: 9 Dec 2026
 
-**Status of this page: Proposed.** The research proposal described six phases and five gates but did not include their content. The maintainer asked for this roadmap to be drafted so that 0.1.0 could be built and published, and it will be revised after 0.1.0 ships. Changes to a gate need an ADR (see [ADR-0001](ADR-0001-record-architecture-decisions)). [ADR-0031](ADR-0031-themed-releases) (Accepted by the maintainer on 15 Nov 2026) split the old Phase 2 into three themed releases, set Gate C, and moved the later phases back by two numbers. [ADR-0039](ADR-0039-interoperability-release-and-quality-track) (Accepted by the maintainer on 8 Dec 2026) ordered the releases from 0.4 for adoption, added 0.7 and 0.8, set Gates E to I, added a quality track, and moved the finance workflows and most integrations to 1.x releases. The research behind it is [Roadmap to 1.0: proposal](Roadmap-to-1.0-Proposal). [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track) (**Proposed** on 8 Dec 2026, not accepted) would add adversarial testing to the quality track and gates E to I; its items are marked "Proposed by ADR-0040" below and are not part of any gate until it is accepted. [ADR-0041](ADR-0041-cross-language-contract) (**Proposed** on 9 Dec 2026, not accepted) adds the bindings track and one item each to Gates E to I; until it is accepted, those items are marked "Proposed by ADR-0041" below.
+**Status of this page: Proposed.** The research proposal described six phases and five gates but did not include their content. The maintainer asked for this roadmap to be drafted so that 0.1.0 could be built and published, and it will be revised after 0.1.0 ships. Changes to a gate need an ADR (see [ADR-0001](ADR-0001-record-architecture-decisions)). [ADR-0031](ADR-0031-themed-releases) (Accepted by the maintainer on 15 Nov 2026) split the old Phase 2 into three themed releases, set Gate C, and moved the later phases back by two numbers. [ADR-0039](ADR-0039-interoperability-release-and-quality-track) (Accepted by the maintainer on 8 Dec 2026) ordered the releases from 0.4 for adoption, added 0.7 and 0.8, set Gates E to I, added a quality track, and moved the finance workflows and most integrations to 1.x releases. The research behind it is [Roadmap to 1.0: proposal](Roadmap-to-1.0-Proposal). [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track) (Accepted by the maintainer on 11 Dec 2026) adds adversarial testing to the quality track and gates E to I; its items are marked "Added by ADR-0040" below. [ADR-0041](ADR-0041-cross-language-contract) (Accepted by the maintainer on 11 Dec 2026, amended so that the C ABI and the C and C++ package come in 0.5 rather than 0.4) adds the bindings track and one item each to Gates E to I, marked "Added by ADR-0041" below. [ADR-0042](ADR-0042-dimension-columns-for-0-4), [ADR-0043](ADR-0043-range-operations) and [ADR-0044](ADR-0044-command-line-interface-and-export-formats) (Accepted by the maintainer on 11 Dec 2026) define the 0.4 features.
 
 Each phase has a [milestone](https://github.com/Karthik-beta/fiscalclock/milestones) with the same title, whose description is this page's theme and closing gate. The milestones were retitled to match this page on 8 Dec 2026. Issues are tracked on the [fiscalclock Roadmap project](https://github.com/users/Karthik-beta/projects/6). As of 31 Oct 2026 the project is not yet public, so the project link works only for the maintainer. Terms follow the [Glossary](Glossary).
 
@@ -131,7 +131,7 @@ From 0.4, each release adds checks that its gate and every later gate keep ([ADR
 
 cargo-mutants and Kani run weekly or on release candidates from 0.4. They are not gate items: surviving mutants and failed proofs are filed as issues.
 
-**Proposed by [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track), not accepted.** If accepted, the track would also add the checks below, and cargo-mutants would become a gate item from 0.5. The [Testing-Strategy](Testing-Strategy) page gives each method's status and plan.
+**Added by [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track)** (accepted on 11 Dec 2026). The track also adds the checks below, and cargo-mutants is a gate item from 0.5. The [Testing-Strategy](Testing-Strategy) page gives each method's status and plan.
 
 | Release | Checks proposed |
 | --- | --- |
@@ -143,12 +143,12 @@ cargo-mutants and Kani run weekly or on release candidates from 0.4. They are no
 
 ## The bindings track
 
-From 0.4, releases add languages through one C ABI and one conformance stream ([ADR-0041](ADR-0041-cross-language-contract)):
+From 0.4, releases add one conformance stream, and from 0.5 languages through one C ABI ([ADR-0041](ADR-0041-cross-language-contract)):
 
 | Release | Added |
 | --- | --- |
-| 0.4 | The C ABI (`fiscalclock.h`, ABI version 1), the conformance stream `conformance/cases.jsonl` with one checker, and the C and C++ package on GitHub Releases |
-| 0.5 | Go (from a separate fiscalclock-go repository) and .NET (NuGet) |
+| 0.4 | The conformance stream `conformance/cases.jsonl` with one checker |
+| 0.5 | The C ABI (`fiscalclock.h`, ABI version 1) and the C and C++ package on GitHub Releases; Go (from a separate fiscalclock-go repository) and .NET (NuGet) |
 | 0.6 | Java and Kotlin (Maven Central) and Ruby (RubyGems) |
 | 0.7 | PHP (Packagist) |
 | 1.0 | The C ABI and the JSON contract frozen at version 1 |
@@ -175,10 +175,10 @@ Tracking: the decisions are in [#174](https://github.com/Karthik-beta/fiscalcloc
 2. Every conformance vector's definition validates against the generated JSON Schema.
 3. The CLI's CSV export equals `dimension` byte for byte for the NRF, Apple and Vishay vectors.
 4. The 0.4 quality-track checks run in CI.
-5. The C ABI passes the full conformance stream byte for byte from C, and its header is generated and checked in CI. Proposed by [ADR-0041](ADR-0041-cross-language-contract), not accepted.
+5. `conformance/cases.jsonl` is generated from the conformance vectors and checked in CI, and the Rust, Python and JavaScript suites replay it with identical bytes. Added by [ADR-0041](ADR-0041-cross-language-contract) (amended: the C ABI item moves to Gate F).
 6. All earlier gate checks still pass.
 
-Proposed by [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track), not accepted:
+Added by [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track):
 
 - The `coverage` job fails below a floor set from the 0.4.0 release candidate's measured line and region coverage of `crates/core/src`.
 - The weekly `deep-properties` run, at 100 times the pull-request case counts, passed before the tag.
@@ -210,10 +210,10 @@ Scope:
 3. Every conformance vector's definition validates against the published JSON Schema.
 4. Every registry entry has a cited source and passes its own vectors.
 5. The `fiscalyear` module reproduces the examples in `fiscalyear` 0.4.0's documentation, with each difference listed and explained.
-6. The Go and .NET packages pass the full conformance stream byte for byte on Linux, macOS and Windows. Proposed by [ADR-0041](ADR-0041-cross-language-contract), not accepted.
+6. The C ABI passes the full conformance stream byte for byte from C, and its header is generated and checked in CI; the Go and .NET packages pass the full conformance stream byte for byte on Linux, macOS and Windows. Added by [ADR-0041](ADR-0041-cross-language-contract).
 7. All earlier gate checks still pass.
 
-Proposed by [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track), not accepted: cargo-mutants exits with 0 on `date.rs`, `timeline.rs`, `calendar.rs`, `definition.rs` and `label.rs` on the release candidate; the Hypothesis and fast-check properties pass; the Kani harnesses for `date.rs` pass; the MCP, `describe` and `infer` fuzz targets meet the per-target fuzz item.
+Added by [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track): cargo-mutants exits with 0 on `date.rs`, `timeline.rs`, `calendar.rs`, `definition.rs` and `label.rs` on the release candidate; the Hypothesis and fast-check properties pass; the Kani harnesses for `date.rs` pass; the MCP, `describe` and `infer` fuzz targets meet the per-target fuzz item.
 
 ## Phase 6: v0.6
 
@@ -235,10 +235,10 @@ Scope:
 2. The add-a-calendar form and validation action have taken one entry from an issue to a merged registry entry.
 3. Every guide's code runs in the website's example tests, and its output matches a cited vector.
 4. Every claim on the comparison page is reproduced by a script that the docs workflow runs.
-5. The Java, Kotlin and Ruby packages pass the full conformance stream byte for byte on Linux, macOS and Windows. Proposed by [ADR-0041](ADR-0041-cross-language-contract), not accepted.
+5. The Java, Kotlin and Ruby packages pass the full conformance stream byte for byte on Linux, macOS and Windows. Added by [ADR-0041](ADR-0041-cross-language-contract).
 6. All earlier gate checks still pass.
 
-Proposed by [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track), not accepted: the soak tests show no growth in WebAssembly linear memory or Python reference counts between 10,000 and 1,000,000 calls after warm-up; the benchmark job fails on a regression larger than the threshold set from the spread measured in 0.4 and 0.5.
+Added by [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track): the soak tests show no growth in WebAssembly linear memory or Python reference counts between 10,000 and 1,000,000 calls after warm-up; the benchmark job fails on a regression larger than the threshold set from the spread measured in 0.4 and 0.5.
 
 ## Phase 7: v0.7
 
@@ -259,10 +259,10 @@ Scope:
 4. Equivalent-day vectors cover both modes, including `NO_COUNTERPART` for week 53 under `same_position`.
 5. Mapping vectors cover calendars with different year types and confirm that overlap days sum to the period's length.
 6. A fuzz run of at least 24 CPU hours over the release's parsers finds no panic, hang or unbounded allocation.
-7. The PHP package passes the full conformance stream byte for byte on Linux, macOS and Windows. Proposed by [ADR-0041](ADR-0041-cross-language-contract), not accepted.
+7. The PHP package passes the full conformance stream byte for byte on Linux, macOS and Windows. Added by [ADR-0041](ADR-0041-cross-language-contract).
 8. All earlier gate checks still pass.
 
-Proposed by [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track), not accepted: item 6 would move to Gate E and apply per target; the properties of `split`, `allocate`, `map`, `comparable` and `equivalent_day` pass in Rust, Python and JavaScript; their fuzz targets and the bulk-path targets meet the per-target fuzz item.
+Added by [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track): item 6 moves to Gate E and apply per target; the properties of `split`, `allocate`, `map`, `comparable` and `equivalent_day` pass in Rust, Python and JavaScript; their fuzz targets and the bulk-path targets meet the per-target fuzz item.
 
 ## Phase 8: v0.8
 
@@ -273,11 +273,11 @@ Scope: every public item in every package listed with a decision (keep, rename o
 **Gate I**:
 
 1. The API review is published, and cargo-semver-checks and the bindings' type checks pass against it.
-2. A `1.0.0-rc` has been published to every registry the project uses, those of the bindings track included, with a fixed period for feedback. Proposed by [ADR-0041](ADR-0041-cross-language-contract), not accepted; until it is accepted, this item reads "to all three registries".
-3. Every language passes the full conformance stream byte for byte. Proposed by [ADR-0041](ADR-0041-cross-language-contract), not accepted.
+2. A `1.0.0-rc` has been published to every registry the project uses, those of the bindings track included, with a fixed period for feedback. Added by [ADR-0041](ADR-0041-cross-language-contract).
+3. Every language passes the full conformance stream byte for byte. Added by [ADR-0041](ADR-0041-cross-language-contract).
 4. All earlier gate checks still pass.
 
-Proposed by [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track), not accepted: cargo-mutants exits with 0 on every module of `crates/core` on the release candidate, and every ADR-0040 check passed on the `1.0.0-rc` commit.
+Added by [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track): cargo-mutants exits with 0 on every module of `crates/core` on the release candidate, and every ADR-0040 check passed on the `1.0.0-rc` commit.
 
 ## Phase 9: v1.0
 

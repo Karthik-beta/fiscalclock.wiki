@@ -6,7 +6,7 @@ Last reviewed: 9 Dec 2026
 
 ## Status
 
-**Proposed** on 9 Dec 2026. Not accepted and not implemented. The maintainer decided its content on 9 Dec 2026; this page records it for acceptance. It changes gates on the [Roadmap](Roadmap), which needs an ADR ([ADR-0001](ADR-0001-record-architecture-decisions)). It adds to [ADR-0039](ADR-0039-interoperability-release-and-quality-track) and does not replace it: ADR-0039's phases, themes, quality track and gate items stay as they are, except Gate I's item 2, which this ADR widens from three registries to every registry the project uses.
+**Accepted** on 11 Dec 2026 by the maintainer ([issue #174](https://github.com/Karthik-beta/fiscalclock/issues/174)), with one amendment: the C ABI and the C and C++ package come in 0.5 instead of 0.4, and 0.4 keeps only the conformance stream and its checker, because 0.4 already adds a CLI and a JSON Schema and ABI version 1 cannot be withdrawn once published. The sections below include the amendment. Proposed on 9 Dec 2026. It changes gates on the [Roadmap](Roadmap), which needs an ADR ([ADR-0001](ADR-0001-record-architecture-decisions)). It adds to [ADR-0039](ADR-0039-interoperability-release-and-quality-track) and does not replace it: ADR-0039's phases, themes, quality track and gate items stay as they are, except Gate I's item 2, which this ADR widens from three registries to every registry the project uses.
 
 Discussion: the Design decisions category of Discussions does not exist yet, and no issue is linked yet ([ADR-Index](ADR-Index#how-to-propose-a-new-adr)).
 
@@ -145,8 +145,8 @@ Each package is built and tested on Linux (x86_64 and arm64), macOS (arm64) and 
 
 | Release | Added |
 | --- | --- |
-| 0.4 | The C ABI, `conformance/cases.jsonl` with one checker, and the C and C++ package |
-| 0.5 | Go and .NET |
+| 0.4 | `conformance/cases.jsonl` with one checker |
+| 0.5 | The C ABI, the C and C++ package, Go and .NET |
 | 0.6 | Java and Kotlin, and Ruby |
 | 0.7 | PHP |
 | 1.0 | The C ABI and the JSON contract frozen at version 1 |
@@ -155,8 +155,8 @@ Each package is built and tested on Linux (x86_64 and arm64), macOS (arm64) and 
 
 Each item below is added to its gate just before "All earlier gate checks still pass":
 
-- **Gate E (0.4):** the C ABI passes the full conformance stream byte for byte from C, and its header is generated and checked in CI.
-- **Gate F (0.5):** the Go and .NET packages pass the full conformance stream byte for byte on Linux, macOS and Windows.
+- **Gate E (0.4):** `conformance/cases.jsonl` is generated from the conformance vectors and checked in CI, and the Rust, Python and JavaScript suites replay it with identical bytes.
+- **Gate F (0.5):** the C ABI passes the full conformance stream byte for byte from C, and its header is generated and checked in CI; the Go and .NET packages pass the full conformance stream byte for byte on Linux, macOS and Windows.
 - **Gate G (0.6):** the Java, Kotlin and Ruby packages pass the full conformance stream byte for byte on Linux, macOS and Windows.
 - **Gate H (0.7):** the PHP package passes the full conformance stream byte for byte on Linux, macOS and Windows.
 - **Gate I (0.8):** item 2 becomes "A `1.0.0-rc` has been published to every registry the project uses, those of the bindings track included, with a fixed period for feedback", and a new item requires that every language passes the full conformance stream byte for byte.

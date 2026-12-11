@@ -6,7 +6,7 @@ Last reviewed: 11 Dec 2026
 
 ## Status
 
-**Proposed** on 11 Dec 2026. Not accepted and not implemented. It is discussed on [issue #174](https://github.com/Karthik-beta/fiscalclock/issues/174), because the Design decisions category of Discussions does not exist yet. [Issue #175](https://github.com/Karthik-beta/fiscalclock/issues/175) builds it once accepted. The [Roadmap](Roadmap#phase-4-v04) names the columns for 0.4 and asks for an ADR that defines them.
+**Accepted** on 11 Dec 2026 by the maintainer, as recommended in [issue #174](https://github.com/Karthik-beta/fiscalclock/issues/174). It was proposed the same day and discussed on [issue #174](https://github.com/Karthik-beta/fiscalclock/issues/174), because the Design decisions category of Discussions does not exist yet. [Issue #175](https://github.com/Karthik-beta/fiscalclock/issues/175) builds it. The [Roadmap](Roadmap#phase-4-v04) names the columns for 0.4 and asks for an ADR that defines them.
 
 ## Context
 
