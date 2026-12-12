@@ -6,7 +6,7 @@ Last reviewed: 11 Dec 2026
 
 ## Status
 
-**Accepted** on 11 Dec 2026 by the maintainer, as recommended in [issue #174](https://github.com/Karthik-beta/fiscalclock/issues/174). It was proposed the same day and discussed on [issue #174](https://github.com/Karthik-beta/fiscalclock/issues/174), because the Design decisions category of Discussions does not exist yet. [Issue #178](https://github.com/Karthik-beta/fiscalclock/issues/178) builds it. The [Roadmap](Roadmap#phase-4-v04) asks for an ADR on the CLI's export formats and on how design rule 1 applies to format names.
+**Accepted** on 11 Dec 2026 by the maintainer, as recommended in [issue #174](https://github.com/Karthik-beta/fiscalclock/issues/174). Amended by the maintainer on 12 Dec 2026 to write SQL dates as text instead of `DATE` literals (see Option B), found while building [issue #178](https://github.com/Karthik-beta/fiscalclock/issues/178). It was proposed the same day and discussed on [issue #174](https://github.com/Karthik-beta/fiscalclock/issues/174), because the Design decisions category of Discussions does not exist yet. [Issue #178](https://github.com/Karthik-beta/fiscalclock/issues/178) builds it. The [Roadmap](Roadmap#phase-4-v04) asks for an ADR on the CLI's export formats and on how design rule 1 applies to format names.
 
 ## Context
 
@@ -56,7 +56,7 @@ Last reviewed: 11 Dec 2026
 
 - It uses only `CREATE TABLE` (optional) and `INSERT INTO … VALUES` statements.
 - Types are limited to `DATE`, `INTEGER`, `BOOLEAN` and `VARCHAR`.
-- Dates are written as `DATE 'YYYY-MM-DD'`, booleans as `TRUE` and `FALSE`, and nulls as `NULL`.
+- Dates are written as the text `'YYYY-MM-DD'`, booleans as `TRUE` and `FALSE`, and nulls as `NULL`. A database with a `DATE` column type, such as DuckDB, converts the text when it inserts it; SQLite stores it as text, its usual form for dates. (Amended on 12 Dec 2026: the first version wrote `DATE 'YYYY-MM-DD'`, which SQLite rejects as a syntax error, as SQLite 3.50.4 does for `INSERT INTO t VALUES (DATE '2024-02-04')`; that would have broken the requirement that the output loads into SQLite.)
 - Pro: one output to test, loaded in CI into SQLite and DuckDB.
 - Con: an engine that rejects one of these forms needs its own work later.
 
