@@ -54,6 +54,7 @@ ADRs follow the MADR layout described in [ADR-0001](ADR-0001-record-architecture
 | 0042 | [Dimension columns for positions, running numbers and lengths](ADR-0042-dimension-columns-for-0-4) | Accepted (11 Dec 2026) | 0.4 |
 | 0043 | [Range operations: overlapping periods, period-to-date and trailing periods](ADR-0043-range-operations) | Accepted (11 Dec 2026) | 0.4 |
 | 0044 | [Command-line interface and its export formats](ADR-0044-command-line-interface-and-export-formats) | Accepted (11 Dec 2026) | 0.4 |
+| 0045 | [Limits on label text](ADR-0045-limits-on-label-text) | Accepted (17 Dec 2026) | 0.4 |
 
 ## Contradictions in the source documents
 
