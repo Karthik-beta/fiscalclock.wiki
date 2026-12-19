@@ -2,13 +2,13 @@
 
 fiscalclock is built in ten phases, Phase 0 to Phase 9, and each of the first nine ends at a gate: a list of checks that must all pass before the next release is published. Each release from 0.2.0 has one theme. The gates measure correctness evidence, not feature counts. No dates are set.
 
-Last reviewed: 9 Dec 2026
+Last reviewed: 19 Dec 2026
 
 **Status of this page: Proposed.** The research proposal described six phases and five gates but did not include their content. The maintainer asked for this roadmap to be drafted so that 0.1.0 could be built and published, and it will be revised after 0.1.0 ships. Changes to a gate need an ADR (see [ADR-0001](ADR-0001-record-architecture-decisions)). [ADR-0031](ADR-0031-themed-releases) (Accepted by the maintainer on 15 Nov 2026) split the old Phase 2 into three themed releases, set Gate C, and moved the later phases back by two numbers. [ADR-0039](ADR-0039-interoperability-release-and-quality-track) (Accepted by the maintainer on 8 Dec 2026) ordered the releases from 0.4 for adoption, added 0.7 and 0.8, set Gates E to I, added a quality track, and moved the finance workflows and most integrations to 1.x releases. The research behind it is [Roadmap to 1.0: proposal](Roadmap-to-1.0-Proposal). [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track) (Accepted by the maintainer on 11 Dec 2026) adds adversarial testing to the quality track and gates E to I; its items are marked "Added by ADR-0040" below. [ADR-0041](ADR-0041-cross-language-contract) (Accepted by the maintainer on 11 Dec 2026, amended so that the C ABI and the C and C++ package come in 0.5 rather than 0.4) adds the bindings track and one item each to Gates E to I, marked "Added by ADR-0041" below. [ADR-0042](ADR-0042-dimension-columns-for-0-4), [ADR-0043](ADR-0043-range-operations) and [ADR-0044](ADR-0044-command-line-interface-and-export-formats) (Accepted by the maintainer on 11 Dec 2026) define the 0.4 features.
 
 Each phase has a [milestone](https://github.com/Karthik-beta/fiscalclock/milestones) with the same title, whose description is this page's theme and closing gate. The milestones were retitled to match this page on 8 Dec 2026. Issues are tracked on the [fiscalclock Roadmap project](https://github.com/users/Karthik-beta/projects/6). As of 31 Oct 2026 the project is not yet public, so the project link works only for the maintainer. Terms follow the [Glossary](Glossary).
 
-## Where things stand (6 Dec 2026)
+## Where things stand (19 Dec 2026)
 
 - **Phase 0: Foundations is complete.** Every Gate A check passes on `main`, and the [Phase 0 tracking issue](https://github.com/Karthik-beta/fiscalclock/issues/1) and milestone are closed. The Vishay filing check ([#14](https://github.com/Karthik-beta/fiscalclock/issues/14)) moved to Phase 2, because its vector needs `stub`; since ADR-0031 it belongs to Phase 3.
 - **Phase 1: v0.1 is complete.** Every Gate B check passes, and the [Phase 1 tracking issue](https://github.com/Karthik-beta/fiscalclock/issues/2) and milestone are closed. 0.1.0 was released on 31 Oct 2026 ([v0.1.0](https://github.com/Karthik-beta/fiscalclock/releases/tag/v0.1.0)) to crates.io, PyPI and npm, and all three registries now use trusted publishing.
@@ -17,7 +17,8 @@ Each phase has a [milestone](https://github.com/Karthik-beta/fiscalclock/milesto
   1. The cited vectors [`vishay-10q-quarter-ends`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/vectors/cited/vishay-10q-quarter-ends.json), [`care-com-10q-rule-conflict`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/vectors/cited/care-com-10q-rule-conflict.json) and [`japan-era-fiscal-years`](https://github.com/Karthik-beta/fiscalclock/blob/main/conformance/vectors/cited/japan-era-fiscal-years.json) pass in Rust, Python and JavaScript in the `ci` run on the release commit.
   2. [`fuzz.yml` run 47606242978](https://github.com/Karthik-beta/fiscalclock/actions/runs/47606242978) fuzzed the three targets for 24.07 CPU hours over the 0.3.0 code with nothing found, as recorded in [`fuzz/README.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/fuzz/README.md#cpu-hours-so-far).
   3. Every earlier gate check runs in `ci` and `docs`, which passed on the release commit. The `v0.2.0` tag's conformance vectors, run against the 0.3.0 core, pass 11,296 of 11,303 cases; the 7 that differ expect errors for features that 0.3.0 implements, as the [changelog](https://github.com/Karthik-beta/fiscalclock/blob/main/CHANGELOG.md) records.
-- **Phase 4: v0.4 is next.** Its theme is the calendar table everywhere.
+- **Phase 4: v0.4 shipped.** [0.4.0](https://github.com/Karthik-beta/fiscalclock/releases/tag/v0.4.0) was released on 19 Dec 2026 to crates.io, PyPI and npm. [Gate E release evidence](#gate-e-release-evidence) records the checks, and the [Phase 4 milestone](https://github.com/Karthik-beta/fiscalclock/milestone/5) is closed.
+- **Phase 5: v0.5 is next.** Its theme is agents and discovery. The C ABI and its bindings are part of this phase under [ADR-0041](ADR-0041-cross-language-contract). See the [Phase 5 milestone](https://github.com/Karthik-beta/fiscalclock/milestone/7).
 
 ## Summary
 
@@ -161,13 +162,13 @@ Theme: the calendar table everywhere ([ADR-0039](ADR-0039-interoperability-relea
 
 Scope:
 
-- New dimension columns: `week_of_quarter`, `week_of_period`, `period_of_quarter`, a running number for each level (`year_seq`, `quarter_seq`, `period_seq`, `week_seq`) and lengths (`days_in_year`, `days_in_quarter`, `days_in_period`, `weeks_in_year`). Their definitions need an ADR: [ADR-0042](ADR-0042-dimension-columns-for-0-4), **Proposed** on 11 Dec 2026 ([#175](https://github.com/Karthik-beta/fiscalclock/issues/175)).
-- Range operations: periods overlapping a range, period-to-date ranges and trailing N periods: [ADR-0043](ADR-0043-range-operations), **Proposed** on 11 Dec 2026 ([#176](https://github.com/Karthik-beta/fiscalclock/issues/176)).
+- [ADR-0042](ADR-0042-dimension-columns-for-0-4) defines `week_of_quarter`, `week_of_period`, `period_of_quarter`, the running numbers `year_seq`, `quarter_seq`, `period_seq` and `week_seq`, and the lengths `days_in_year`, `days_in_quarter`, `days_in_period` and `weeks_in_year` ([#175](https://github.com/Karthik-beta/fiscalclock/issues/175)).
+- [ADR-0043](ADR-0043-range-operations) defines the range operations for periods overlapping a range, period-to-date ranges and trailing N periods ([#176](https://github.com/Karthik-beta/fiscalclock/issues/176)).
 - The JSON Schema for definitions generated from the Rust types ([ADR-0009](ADR-0009-json-schema-from-rust-types); [#177](https://github.com/Karthik-beta/fiscalclock/issues/177)).
-- The CLI, first with the dimension exported as CSV, Parquet and SQL `INSERT` statements. Its export formats and how design rule 1 applies to format names need an ADR: [ADR-0044](ADR-0044-command-line-interface-and-export-formats), **Proposed** on 11 Dec 2026 ([#178](https://github.com/Karthik-beta/fiscalclock/issues/178)).
+- [ADR-0044](ADR-0044-command-line-interface-and-export-formats) defines the CLI and its CSV, Parquet and SQL `INSERT` exports for the date dimension ([#178](https://github.com/Karthik-beta/fiscalclock/issues/178)).
 - The 0.4 quality-track checks ([#179](https://github.com/Karthik-beta/fiscalclock/issues/179); the ADR-0040 items are [#180](https://github.com/Karthik-beta/fiscalclock/issues/180)).
 
-Tracking: the decisions are in [#174](https://github.com/Karthik-beta/fiscalclock/issues/174), and the Gate E close-out, the release candidate and the upgrade guide are in [#181](https://github.com/Karthik-beta/fiscalclock/issues/181), all in the "Phase 4: v0.4" milestone.
+The maintainer accepted the Phase 4 decisions in [#174](https://github.com/Karthik-beta/fiscalclock/issues/174). [#181](https://github.com/Karthik-beta/fiscalclock/issues/181) tracks the Gate E close-out, release candidate and upgrade guide.
 
 **Gate E**:
 
@@ -187,6 +188,19 @@ Added by [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track):
 - The previous release's vectors pass against the new core, except cases the changelog lists with their issue.
 - Each fuzz target has run for at least 8 CPU hours on the release candidate, 24 in total, with nothing found and no reproducible crash issue open.
 - No issue labelled `type: bug` and `priority: p0` is open.
+
+### Gate E release evidence
+
+The [0.4.0 release](https://github.com/Karthik-beta/fiscalclock/releases/tag/v0.4.0) came from `ddf7ce0`. The corresponding [CI](https://github.com/Karthik-beta/fiscalclock/actions/runs/50468610797) and [docs](https://github.com/Karthik-beta/fiscalclock/actions/runs/50468610824) runs passed.
+
+1. The Rust, Python and JavaScript conformance jobs passed the dimension and range oracle vectors in the stable CI run.
+2. The [docs verification job](https://github.com/Karthik-beta/fiscalclock/actions/runs/50468610824/job/155724274006) checked the definitions against the generated schema.
+3. The [CLI job](https://github.com/Karthik-beta/fiscalclock/actions/runs/50468610797/job/155724309964) verified the three byte-for-byte CSV comparisons.
+4. The stable run passed [coverage](https://github.com/Karthik-beta/fiscalclock/actions/runs/50468610797/job/155724309960) and [CPython 3.14t](https://github.com/Karthik-beta/fiscalclock/actions/runs/50468610797/job/155724310032). [#205](https://github.com/Karthik-beta/fiscalclock/pull/205) records the coverage floors and remaining quality checks. On [RC3](https://github.com/Karthik-beta/fiscalclock/releases/tag/v0.4.0-rc.3), [deep properties](https://github.com/Karthik-beta/fiscalclock/actions/runs/50448170627) passed, [fuzzing](https://github.com/Karthik-beta/fiscalclock/actions/runs/50447413622) recorded 41.81 CPU hours across five targets with zero crashes, timeouts or out-of-memory findings, and [mutation testing](https://github.com/Karthik-beta/fiscalclock/actions/runs/50447427280) reported zero missed mutants.
+5. The [identical-output job](https://github.com/Karthik-beta/fiscalclock/actions/runs/50468610797/job/155725011314) compared the Rust, Python and JavaScript transcripts byte for byte.
+6. The stable [aggregate CI check](https://github.com/Karthik-beta/fiscalclock/actions/runs/50468610797/job/155726422263) and docs run passed the earlier checks.
+
+The maintainer approved an exception to the seven-day RC3 waiting period for this release in [#207](https://github.com/Karthik-beta/fiscalclock/pull/207). Hosted jobs separately verified the [RC3](https://github.com/Karthik-beta/fiscalclock/actions/runs/50460695282) and [stable](https://github.com/Karthik-beta/fiscalclock/actions/runs/50470634520) registry files and provenance. The website moved to the stable packages in [#208](https://github.com/Karthik-beta/fiscalclock/pull/208).
 
 ## Phase 5: v0.5
 
