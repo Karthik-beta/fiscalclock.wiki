@@ -219,7 +219,7 @@ Scope:
 
 **Gate F**:
 
-1. The MCP server passes the conformance checks of the MCP specification revision current at release, and every tool's output validates against its output schema.
+1. The MCP server passes the conformance checks of the MCP specification revision current at release that apply to a stdio server that offers only tools, and every tool's output validates against its output schema. [ADR-0048](ADR-0048-mcp-server) lists the scenarios that run and the eight checks that do not apply.
 2. `infer` returns the correct definition first, or tied for first with every definition the dates cannot tell apart, for every cited definition in `conformance/vectors/cited/` whose shape it covers, given its reported period end dates. Each cited definition outside that shape is listed with the reason. Changed by [ADR-0046](ADR-0046-scope-of-0-5).
 3. Every conformance vector's definition validates against the published JSON Schema.
 4. Moved to Gate G by [ADR-0046](ADR-0046-scope-of-0-5).
