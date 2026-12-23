@@ -2,7 +2,7 @@
 
 fiscalclock gets a stable C ABI, `fiscalclock.h` at ABI version 1, in a new crate `crates/ffi`. It passes the strings of the existing JSON layer ([`spec/api-v1.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/spec/api-v1.md), `fiscalclock::json`) across a C boundary, and every new language wraps it. Six languages ship before 1.0: C and C++, .NET, Java and Kotlin, Go, Ruby and PHP. R, Swift, Elixir and Dart come in 1.x releases. Every language replays one conformance stream, `conformance/cases.jsonl`, and must return the same bytes as Rust.
 
-Last reviewed: 9 Dec 2026
+Last reviewed: 23 Dec 2026
 
 ## Status
 
@@ -93,6 +93,7 @@ A new crate, `crates/ffi`, exports these C functions, declared in `fiscalclock.h
 | `fiscalclock_calendar_new(definition, &errors)` | A calendar handle, or NULL with the errors as JSON in `errors` |
 | `fiscalclock_calendar_call(calendar, op, args)` | The result of operation `op` on the calendar as JSON |
 | `fiscalclock_call(definition, op, args)` | The result of operation `op` on a definition as JSON, without a handle |
+| `fiscalclock_infer(args)` | The candidate definitions for known period ends as JSON ([ADR-0047](ADR-0047-describe-and-infer)); added on 23 Dec 2026, before ABI version 1 was released |
 | `fiscalclock_calendar_free(calendar)` | Nothing; frees the handle |
 | `fiscalclock_string_free(s)` | Nothing; frees a string the library returned |
 
