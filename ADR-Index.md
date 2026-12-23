@@ -60,6 +60,7 @@ ADRs follow the MADR layout described in [ADR-0001](ADR-0001-record-architecture
 | 0049 | [`fiscalyear` compatibility module](ADR-0049-fiscalyear-compatibility-module) | Accepted (delegation, 23 Dec 2026) | 0.5 |
 | 0050 | [Usage guide for coding agents](ADR-0050-usage-guide-for-coding-agents) | Accepted (delegation, 23 Dec 2026) | 0.5 |
 | 0051 | [dbt package](ADR-0051-dbt-package) | Accepted (delegation, 23 Dec 2026) | 0.6 |
+| 0052 | [pandas accessor](ADR-0052-pandas-accessor) | Accepted (delegation, 23 Dec 2026) | 0.6 |
 
 ## Contradictions in the source documents
 
