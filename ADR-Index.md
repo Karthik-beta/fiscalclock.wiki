@@ -2,7 +2,7 @@
 
 This page lists every Architecture Decision Record for fiscalclock, with its status and the release it concerns, and explains how to propose a new one.
 
-Last reviewed: 8 Dec 2026
+Last reviewed: 23 Dec 2026
 
 ADRs follow the MADR layout described in [ADR-0001](ADR-0001-record-architecture-decisions). **Accepted** decisions are **Decided**; **Proposed** decisions are open and are not implemented. "Delegation" means the maintainer asked for the roadmap and 0.1.0 to be decided and built without them; those ADRs were accepted on 31 Oct 2026 and may be revisited. 0.1.0 was released on 31 Oct 2026 ([v0.1.0](https://github.com/Karthik-beta/fiscalclock/releases/tag/v0.1.0)). ADRs 0022, 0024 and 0027 were accepted under the same delegation on 1 Nov 2026. [ADR-0031](ADR-0031-themed-releases), accepted by the maintainer on 15 Nov 2026, split the old 0.2 plan into 0.2, 0.3 and 0.4 and moved the later releases back by two numbers; the Release column below follows it.
 
@@ -55,6 +55,7 @@ ADRs follow the MADR layout described in [ADR-0001](ADR-0001-record-architecture
 | 0043 | [Range operations: overlapping periods, period-to-date and trailing periods](ADR-0043-range-operations) | Accepted (11 Dec 2026) | 0.4 |
 | 0044 | [Command-line interface and its export formats](ADR-0044-command-line-interface-and-export-formats) | Accepted (11 Dec 2026) | 0.4 |
 | 0045 | [Limits on label text](ADR-0045-limits-on-label-text) | Accepted (17 Dec 2026) | 0.4 |
+| 0046 | [Release 0.5 without the Go and .NET packages and the registry](ADR-0046-scope-of-0-5) | Accepted (delegation, 23 Dec 2026); amends ADR-0039 and ADR-0041 | 0.5, 0.6 |
 
 ## Contradictions in the source documents
 

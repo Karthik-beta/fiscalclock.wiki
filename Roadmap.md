@@ -2,7 +2,7 @@
 
 fiscalclock is built in ten phases, Phase 0 to Phase 9, and each of the first nine ends at a gate: a list of checks that must all pass before the next release is published. Each release from 0.2.0 has one theme. The gates measure correctness evidence, not feature counts. No dates are set.
 
-Last reviewed: 19 Dec 2026
+Last reviewed: 23 Dec 2026
 
 **Status of this page: Proposed.** The research proposal described six phases and five gates but did not include their content. The maintainer asked for this roadmap to be drafted so that 0.1.0 could be built and published, and it will be revised after 0.1.0 ships. Changes to a gate need an ADR (see [ADR-0001](ADR-0001-record-architecture-decisions)). [ADR-0031](ADR-0031-themed-releases) (Accepted by the maintainer on 15 Nov 2026) split the old Phase 2 into three themed releases, set Gate C, and moved the later phases back by two numbers. [ADR-0039](ADR-0039-interoperability-release-and-quality-track) (Accepted by the maintainer on 8 Dec 2026) ordered the releases from 0.4 for adoption, added 0.7 and 0.8, set Gates E to I, added a quality track, and moved the finance workflows and most integrations to 1.x releases. The research behind it is [Roadmap to 1.0: proposal](Roadmap-to-1.0-Proposal). [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track) (Accepted by the maintainer on 11 Dec 2026) adds adversarial testing to the quality track and gates E to I; its items are marked "Added by ADR-0040" below. [ADR-0041](ADR-0041-cross-language-contract) (Accepted by the maintainer on 11 Dec 2026, amended so that the C ABI and the C and C++ package come in 0.5 rather than 0.4) adds the bindings track and one item each to Gates E to I, marked "Added by ADR-0041" below. [ADR-0042](ADR-0042-dimension-columns-for-0-4), [ADR-0043](ADR-0043-range-operations) and [ADR-0044](ADR-0044-command-line-interface-and-export-formats) (Accepted by the maintainer on 11 Dec 2026) define the 0.4 features.
 
@@ -18,7 +18,7 @@ Each phase has a [milestone](https://github.com/Karthik-beta/fiscalclock/milesto
   2. [`fuzz.yml` run 47606242978](https://github.com/Karthik-beta/fiscalclock/actions/runs/47606242978) fuzzed the three targets for 24.07 CPU hours over the 0.3.0 code with nothing found, as recorded in [`fuzz/README.md`](https://github.com/Karthik-beta/fiscalclock/blob/main/fuzz/README.md#cpu-hours-so-far).
   3. Every earlier gate check runs in `ci` and `docs`, which passed on the release commit. The `v0.2.0` tag's conformance vectors, run against the 0.3.0 core, pass 11,296 of 11,303 cases; the 7 that differ expect errors for features that 0.3.0 implements, as the [changelog](https://github.com/Karthik-beta/fiscalclock/blob/main/CHANGELOG.md) records.
 - **Phase 4: v0.4 shipped.** [0.4.0](https://github.com/Karthik-beta/fiscalclock/releases/tag/v0.4.0) was released on 19 Dec 2026 to crates.io, PyPI and npm. [Gate E release evidence](#gate-e-release-evidence) records the checks, and the [Phase 4 milestone](https://github.com/Karthik-beta/fiscalclock/milestone/5) is closed.
-- **Phase 5: v0.5 is next.** Its theme is agents and discovery. The C ABI and its bindings are part of this phase under [ADR-0041](ADR-0041-cross-language-contract). See the [Phase 5 milestone](https://github.com/Karthik-beta/fiscalclock/milestone/7).
+- **Phase 5: v0.5 is next.** Its theme is agents and discovery. The C ABI and its C package are part of this phase ([ADR-0041](ADR-0041-cross-language-contract)). [ADR-0046](ADR-0046-scope-of-0-5) moves the Go and .NET packages and the definition registry to 0.6, so that 0.5 can be released sooner. See the [Phase 5 milestone](https://github.com/Karthik-beta/fiscalclock/milestone/7).
 
 ## Summary
 
@@ -29,8 +29,8 @@ Each phase has a [milestone](https://github.com/Karthik-beta/fiscalclock/milesto
 | Phase 2: v0.2 | 0.2.0 | Calendars that change: year-rule history with optional transition periods | Gate C |
 | Phase 3: v0.3 | 0.3.0 | Irregular shapes: table years, `stub`, anchored periods, special periods, eras | Gate D |
 | Phase 4: v0.4 | 0.4.0 | The calendar table everywhere: new dimension columns, range operations, the JSON Schema, the CLI exporting the dimension | Gate E |
-| Phase 5: v0.5 | 0.5.0 | Agents and discovery: MCP server, `describe`, `infer`, the published schema, the registry, the `fiscalyear` compatibility module | Gate F |
-| Phase 6: v0.6 | 0.6.0 | Where people already work: dbt package, warehouse and notebook recipes, conda-forge, pandas accessor, registry contributions, guides | Gate G |
+| Phase 5: v0.5 | 0.5.0 | Agents and discovery: MCP server, `describe`, `infer`, the published schema, the `fiscalyear` compatibility module, the C ABI | Gate F |
+| Phase 6: v0.6 | 0.6.0 | Where people already work: dbt package, warehouse and notebook recipes, conda-forge, pandas accessor, the registry and its contributions, Go and .NET packages, guides | Gate G |
 | Phase 7: v0.7 | 0.7.0 | Comparisons and amounts: comparable periods, equivalent day, cross-calendar mapping, proration, bulk paths | Gate H |
 | Phase 8: v0.8 | 0.8.0 | The 1.0 API review and a release candidate | Gate I |
 | Phase 9: v1.0 | 1.0.0 | Stability: format freeze, second implementation in CI, complete documentation | none |
@@ -211,7 +211,7 @@ Scope:
 - The MCP server, shipped through the npm and PyPI packages ([ADR-0013](ADR-0013-mcp-server-in-npm-and-pypi-packages)) and listed in the [MCP registry](https://modelcontextprotocol.io/registry/quickstart); the CLI's remaining commands.
 - `describe` and `infer`.
 - The JSON Schema published at a versioned URL.
-- The definition registry in a separate repository ([ADR-0027](ADR-0027-registry-location-and-reviewers)), seeded from the cited definitions in `conformance/`.
+- The C ABI and its C package ([ADR-0041](ADR-0041-cross-language-contract)).
 - A usage guide written for coding agents; its form needs an ADR.
 - The `fiscalyear` compatibility module.
 
@@ -220,11 +220,11 @@ Scope:
 **Gate F**:
 
 1. The MCP server passes the conformance checks of the MCP specification revision current at release, and every tool's output validates against its output schema.
-2. `infer` ranks the correct definition first for every registry entry, given that entry's reported period end dates.
+2. `infer` returns the correct definition first, or tied for first with every definition the dates cannot tell apart, for every cited definition in `conformance/vectors/cited/` whose shape it covers, given its reported period end dates. Each cited definition outside that shape is listed with the reason. Changed by [ADR-0046](ADR-0046-scope-of-0-5).
 3. Every conformance vector's definition validates against the published JSON Schema.
-4. Every registry entry has a cited source and passes its own vectors.
+4. Moved to Gate G by [ADR-0046](ADR-0046-scope-of-0-5).
 5. The `fiscalyear` module reproduces the examples in `fiscalyear` 0.4.0's documentation, with each difference listed and explained.
-6. The C ABI passes the full conformance stream byte for byte from C, and its header is generated and checked in CI; the Go and .NET packages pass the full conformance stream byte for byte on Linux, macOS and Windows. Added by [ADR-0041](ADR-0041-cross-language-contract).
+6. The C ABI passes the full conformance stream byte for byte from C, and its header is generated and checked in CI. Added by [ADR-0041](ADR-0041-cross-language-contract); its Go and .NET part moved to Gate G by [ADR-0046](ADR-0046-scope-of-0-5).
 7. All earlier gate checks still pass.
 
 Added by [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track): cargo-mutants exits with 0 on `date.rs`, `timeline.rs`, `calendar.rs`, `definition.rs` and `label.rs` on the release candidate; the Hypothesis and fast-check properties pass; the Kani harnesses for `date.rs` pass; the MCP, `describe` and `infer` fuzz targets meet the per-target fuzz item.
@@ -239,6 +239,7 @@ Scope:
 - Tested recipes for Snowflake Python UDFs, Databricks and Fabric notebooks, and Power BI's Python step, using the existing wheel.
 - A conda-forge feedstock and prebuilt CLI binaries.
 - The pandas accessor.
+- The definition registry in a separate repository ([ADR-0027](ADR-0027-registry-location-and-reviewers)), seeded from the cited definitions in `conformance/`, and the Go and .NET packages (both moved from 0.5 by [ADR-0046](ADR-0046-scope-of-0-5)).
 - The registry opened to contributors: an issue form, a validation action, one test file per entry, and a guide for contributors.
 - Guides: choosing where the 53rd week goes, parsing labels such as "FY26 Q3", date tables for DuckDB, Postgres and Snowflake, and moving from a DAX pattern, dbt-date or fiscal-calendar.
 - The comparison page (quality track).
@@ -249,8 +250,9 @@ Scope:
 2. The add-a-calendar form and validation action have taken one entry from an issue to a merged registry entry.
 3. Every guide's code runs in the website's example tests, and its output matches a cited vector.
 4. Every claim on the comparison page is reproduced by a script that the docs workflow runs.
-5. The Java, Kotlin and Ruby packages pass the full conformance stream byte for byte on Linux, macOS and Windows. Added by [ADR-0041](ADR-0041-cross-language-contract).
-6. All earlier gate checks still pass.
+5. The Go, .NET, Java, Kotlin and Ruby packages pass the full conformance stream byte for byte on Linux, macOS and Windows. Added by [ADR-0041](ADR-0041-cross-language-contract); Go and .NET moved from Gate F by [ADR-0046](ADR-0046-scope-of-0-5).
+6. Every registry entry has a cited source and passes its own vectors, and `infer` ranks its definition as Gate F item 2 requires. Moved from Gate F by [ADR-0046](ADR-0046-scope-of-0-5).
+7. All earlier gate checks still pass.
 
 Added by [ADR-0040](ADR-0040-adversarial-testing-in-the-quality-track): the soak tests show no growth in WebAssembly linear memory or Python reference counts between 10,000 and 1,000,000 calls after warm-up; the benchmark job fails on a regression larger than the threshold set from the spread measured in 0.4 and 0.5.
 
